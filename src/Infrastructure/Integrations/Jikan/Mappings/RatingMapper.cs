@@ -2,7 +2,7 @@
 
 namespace Infrastructure.Integrations.Jikan.Mappings;
 
-public static class AnimeRatingMapper
+public static class RatingMapper
 {
     public static TitleRating ToDomainModel(string? rating)
     {

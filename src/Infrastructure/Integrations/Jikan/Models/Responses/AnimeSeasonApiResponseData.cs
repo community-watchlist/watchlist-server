@@ -25,7 +25,7 @@ public record AnimeSeasonApiResponseData(
             OriginalLanguage: null,
             ExternalScore: Single.TryParse(response.Score.ToString(), out float result) ? result : null,
             ExternalScoreCount: null,
-            ReleaseDate: AnimeDateMapper.ToDateTime(response.StartDate, "YYYYMMDD"),
+            ReleaseDate: DateMapper.ToDateTime(response.StartDate, "YYYYMMDD"),
             Episodes: response.Episodes,
             MediaType: response.Type);
 }

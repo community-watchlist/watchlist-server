@@ -20,32 +20,32 @@ public record AnimeDetailsApiResponseData(
             Poster: new TitlePosterMetadata(
                 OriginalFilename: response.ImageUrl.Split('/').Last().Split('.').First(),
                 Url: response.ImageUrl),
-            TitleReleaseStatus: AnimeReleaseStatusMapper.ToDomainModel(response.Status),
+            TitleReleaseStatus: ReleaseStatusMapper.ToDomainModel(response.Status),
             FetchedAt: DateTime.UtcNow,
-            Rating: AnimeRatingMapper.ToDomainModel(response.Rating),
+            Rating: RatingMapper.ToDomainModel(response.Rating),
             BackdropImageUrl: null,
             OriginalLanguage: null,
             ExternalScore: Single.TryParse(response.Score.ToString(), out float result) ? result : null,
             ExternalScoreCount: response.ScoredBy,
-            ReleaseDate: AnimeDateMapper.ToDateTime(response.Aired.From),
+            ReleaseDate: DateMapper.ToDateTime(response.Aired.From),
             ExternalPopularity: response.Popularity,
-            Runtime: AnimeDurationMapper.ToMinutes(response.Duration, response.Episodes),
+            Runtime: DurationMapper.ToMinutes(response.Duration, response.Episodes),
             Episodes: response.Episodes,
             MediaType: response.Type,
-            AverageRuntime: AnimeDurationMapper.ToMinutes(response.Duration, response.Episodes),
+            AverageRuntime: DurationMapper.ToMinutes(response.Duration, response.Episodes),
             Aired: response.Aired.From is null && response.Aired.To is null
                 ? null
                 : AiredData.New(
-                    AnimeDateMapper.ToDateTime(response.Aired.From),
-                    AnimeDateMapper.ToDateTime(response.Aired.To)),
-            Broadcast: AnimeDateMapper.ToWeekDay(response.Broadcast.Day) is { } time 
+                    DateMapper.ToDateTime(response.Aired.From),
+                    DateMapper.ToDateTime(response.Aired.To)),
+            Broadcast: DateMapper.ToWeekDay(response.Broadcast.Day) is { } time 
                 ? BroadcastData.New(time, response.Broadcast.Time)
                 : null,
             AlternativeLinks: [Link.New("MyAnimeList", response.Url)],
             SocialLinks: response.ExternalLinks.Select(x => Link.New(x.Name, x.Url)).ToList(),
             StreamingLinks: response.ExternalLinks.Select(x => Link.New(x.Name, x.Url)).ToList(),
             Relations: response.Relations.Select(x 
-                => Relation.New(AnimeRelationMapper.ToDomainModel(x.Relation), x.Title, x.MalId.ToString())).ToList(),
+                => Relation.New(RelationMapper.ToDomainModel(x.Relation), x.Title, x.MalId.ToString())).ToList(),
             Genres: response.Genres.Select(x => new GenreMetadata(x.MalId.ToString(), "jikan-edge", x.Name)).ToList());
 }
 

@@ -20,7 +20,7 @@ public record EpisodeApiResponseData(
             FetchedAt: DateTime.UtcNow,
             Runtime: null,
             PosterUrl: null,
-            ReleaseDate: AnimeDateMapper.ToDateTime(response.Aired),
+            ReleaseDate: DateMapper.ToDateTime(response.Aired),
             ExternalScore: Single.TryParse(response.Score.ToString(), out float result) ? result : null,
             ExternalScoreCount: null,
             AlternativeLinks: response.Url != null 

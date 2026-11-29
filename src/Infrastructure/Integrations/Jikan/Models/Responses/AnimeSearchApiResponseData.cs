@@ -21,11 +21,11 @@ public record AnimeSearchApiResponseData(
                 Url: response.ImageUrl),
             TitleReleaseStatus: null,
             FetchedAt: DateTime.UtcNow,
-            Rating: AnimeRatingMapper.ToDomainModel(response.Rating),
+            Rating: RatingMapper.ToDomainModel(response.Rating),
             OriginalLanguage: null,
             ExternalScore: Single.TryParse(response.Score.ToString(), out float result) ? result : null,
             ExternalScoreCount: null,
-            ReleaseDate: AnimeDateMapper.ToDateTime(response.StartDate, "YYYY-MM"),
+            ReleaseDate: DateMapper.ToDateTime(response.StartDate, "YYYY-MM"),
             Episodes: response.Episodes,
             MediaType: response.Type);
 }
