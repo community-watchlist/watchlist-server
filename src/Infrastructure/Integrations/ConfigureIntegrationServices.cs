@@ -92,14 +92,22 @@ public static class ConfigureIntegrationServices
         services.AddHttpClient<TmdbSearchHttpClient>(httpClient =>
         {
             var baseUrl = configuration.GetSection("Integrations:TmdbApi:BaseUrl").Value;
+            var bearerToken = new System.Net.Http.Headers.AuthenticationHeaderValue(
+                "Bearer",
+                configuration.GetSection("Integrations:TmdbApi:ApiToken").Value);
             
             httpClient.BaseAddress = new Uri($"{baseUrl!.TrimEnd('/')}/search/");
+            httpClient.DefaultRequestHeaders.Authorization = bearerToken;
         });
         services.AddHttpClient<TmdbMovieHttpClient>(httpClient =>
         {
             var baseUrl = configuration.GetSection("Integrations:TmdbApi:BaseUrl").Value;
+            var bearerToken = new System.Net.Http.Headers.AuthenticationHeaderValue(
+                "Bearer",
+                configuration.GetSection("Integrations:TmdbApi:ApiToken").Value);
             
             httpClient.BaseAddress = new Uri($"{baseUrl!.TrimEnd('/')}/movie/");
+            httpClient.DefaultRequestHeaders.Authorization = bearerToken;
         });
     }
 }
