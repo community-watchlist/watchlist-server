@@ -1,4 +1,5 @@
-﻿using Application.Episodes.Dtos;
+﻿using System.Text.Json.Serialization;
+using Application.Episodes.Dtos;
 using Domain.Episodes.Attributes;
 using Infrastructure.Integrations.Jikan.Mappings;
 
@@ -9,8 +10,14 @@ public record EpisodeApiResponseData(
     ResponseMetaWithPagination Meta
 )
 {
+    [JsonPropertyName("data")] 
+    public List<EpisodeApiData> Data { get; init; } = [];
+    
+    [JsonPropertyName("meta")] 
+    public ResponseMetaWithPagination Meta { get; init; } = new();
+    
     public static EpisodeMetadata ToMetadata(EpisodeApiData response, string animeId)
-        => new EpisodeMetadata(
+        => new(
             Provider: "jikan-edge",
             ExternalId: $"{animeId}@{response.Number}",
             ExternalTitleId: animeId,
@@ -30,14 +37,32 @@ public record EpisodeApiResponseData(
         );
 }
 
-public record EpisodeApiData(
-    int Number,
-    string Title,
-    string? TitleJapanese,
-    string? Url,
-    string? Aired,
-    double? Score,
-    int? ForumReplies,
-    bool Filler,
-    bool Recap
-);
+public record EpisodeApiData
+{
+    [JsonPropertyName("number")]
+    public int Number { get; init; }
+
+    [JsonPropertyName("title")] 
+    public string Title { get; init; } = String.Empty;
+    
+    [JsonPropertyName("titleJapanese")]
+    public string? TitleJapanese { get; init; }
+    
+    [JsonPropertyName("url")]
+    public string? Url { get; init; }
+    
+    [JsonPropertyName("aired")]
+    public string? Aired { get; init; }
+    
+    [JsonPropertyName("score")]
+    public double? Score { get; init; }
+    
+    [JsonPropertyName("forumReplies")]
+    public int? ForumReplies { get; init; }
+    
+    [JsonPropertyName("filler")]
+    public bool Filler { get; init; }
+    
+    [JsonPropertyName("recap")]
+    public bool Recap { get; init; }
+}
