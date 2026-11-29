@@ -33,5 +33,6 @@ public record TitleDetailsMetadata(
 
 public record GenreMetadata(
     string ExternalId,
+    string Provider,
     string Name
 );

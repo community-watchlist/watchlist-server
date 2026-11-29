@@ -46,7 +46,7 @@ public record AnimeDetailsApiResponseData(
             StreamingLinks: response.ExternalLinks.Select(x => Link.New(x.Name, x.Url)).ToList(),
             Relations: response.Relations.Select(x 
                 => Relation.New(AnimeRelationMapper.ToDomainModel(x.Relation), x.Title, x.MalId.ToString())).ToList(),
-            Genres: response.Genres.Select(x => new GenreMetadata(x.MalId.ToString(), x.Name)).ToList());
+            Genres: response.Genres.Select(x => new GenreMetadata(x.MalId.ToString(), "jikan-edge", x.Name)).ToList());
 }
 
 public record AnimeDetailsData(
