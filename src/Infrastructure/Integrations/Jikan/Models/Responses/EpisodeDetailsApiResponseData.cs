@@ -18,7 +18,7 @@ public record EpisodeDetailsApiResponseData(
     public static EpisodeMetadata ToMetadata(EpisodeDetailsApiData response)
         => new(
             Provider: "jikan-edge",
-            ExternalId: $"{response.MalId}-{response.Episode}",
+            ExternalId: $"{response.MalId}@{response.Episode}",
             ExternalTitleId: response.MalId.ToString(),
             OriginalTitle: response.Title,
             Overview: response.Synopsis,
