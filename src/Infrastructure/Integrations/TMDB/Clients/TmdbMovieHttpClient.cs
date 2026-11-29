@@ -53,6 +53,18 @@ public class TmdbMovieHttpClient(HttpClient httpClient)
         return response.Content.ReadFromJsonAsync<ReleaseDatesApiResponseMeta>(cancellationToken).Result;
     }
     
+    public async Task<MovieApiResponseMeta?> GetRecommendationsById(string id, CancellationToken cancellationToken)
+    {
+        using var response = await httpClient.GetAsync($"{id}/recommendations", cancellationToken);
+        
+        if (!response.IsSuccessStatusCode)
+        {
+            return null;
+        }
+        
+        return response.Content.ReadFromJsonAsync<MovieApiResponseMeta>(cancellationToken).Result;
+    }
+    
     public async Task<MovieDetailsApiResponseData?> GetById(string id, CancellationToken cancellationToken)
     {
         using var response = await httpClient.GetAsync($"{id}", cancellationToken);

@@ -92,7 +92,6 @@ public record MovieDetailsApiResponseData
     public static TitleDetailsMetadata ToMetadata(
         MovieDetailsApiResponseData response,
         TitleRating rating,
-        List<Link>? streamingLinks,
         List<Relation>? recommendedMovies
         )
         => new(
@@ -125,7 +124,7 @@ public record MovieDetailsApiResponseData
             Broadcast: null,
             AlternativeLinks: [Link.New("IMDB", $"https://www.imdb.com/title/{response.ImdbId}")],
             SocialLinks: null,
-            StreamingLinks: streamingLinks,
+            StreamingLinks: null,
             Relations: recommendedMovies,
             Genres: response.Genres.Select(x => new GenreMetadata(x.Id.ToString(), "tmdb", x.Name)).ToList());
 }

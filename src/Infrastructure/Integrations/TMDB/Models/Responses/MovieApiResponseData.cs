@@ -52,6 +52,9 @@ public record MovieApiResponseData
     [JsonPropertyName("vote_count")]
     public int VoteCount { get; init; }
 
+    [JsonPropertyName("media_type")]
+    public string? MediaType { get; init; }
+    
     public static TitleMetadata ToMetadata(MovieApiResponseData response, TitleRating rating) 
         => new TitleMetadata(
             Type: TitleType.Movie,
@@ -74,5 +77,11 @@ public record MovieApiResponseData
                 ? new DateTime((DateOnly)response.ReleaseDate, new TimeOnly(0, 0, 0))
                 : null,
             Episodes: null,
-            MediaType: null);
+            MediaType: response.MediaType);
+
+    public static Relation ToTitleRelation(MovieApiResponseData response)
+        => Relation.New(
+            titleRelationType: TitleRelationType.Other,
+            originalTitle: response.OriginalTitle,
+            externalId: response.Id.ToString());
 }
