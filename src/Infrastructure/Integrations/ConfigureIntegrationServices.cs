@@ -1,4 +1,5 @@
 ﻿using Infrastructure.Integrations.Jikan.Clients;
+using Infrastructure.Integrations.TMDB.Clients;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -13,25 +14,36 @@ public static class ConfigureIntegrationServices
 
     private static void AddHttpClients(this IServiceCollection services, IConfiguration configuration)
     {
-        services.AddHttpClient<JikanAnimeHttpClient>((serviceProvider, httpClient) =>
+        services.AddHttpClient<JikanAnimeHttpClient>(httpClient =>
         {
             var baseUrl = configuration.GetSection("Integrations:JikanApi:BaseUrl").Value;
             
             httpClient.BaseAddress = new Uri($"{baseUrl!.TrimEnd('/')}/anime/");
         });
-        
-        services.AddHttpClient<JikanSeasonsHttpClient>((serviceProvider, httpClient) =>
+        services.AddHttpClient<JikanSeasonsHttpClient>(httpClient =>
         {
             var baseUrl = configuration.GetSection("Integrations:JikanApi:BaseUrl").Value;
             
             httpClient.BaseAddress = new Uri($"{baseUrl!.TrimEnd('/')}/seasons/");
         });
-        
-        services.AddHttpClient<JikanTopHttpClient>((serviceProvider, httpClient) =>
+        services.AddHttpClient<JikanTopHttpClient>(httpClient =>
         {
             var baseUrl = configuration.GetSection("Integrations:JikanApi:BaseUrl").Value;
             
             httpClient.BaseAddress = new Uri($"{baseUrl!.TrimEnd('/')}/top/");
+        });
+        
+        services.AddHttpClient<TmdbSearchHttpClient>(httpClient =>
+        {
+            var baseUrl = configuration.GetSection("Integrations:TmdbApi:BaseUrl").Value;
+            
+            httpClient.BaseAddress = new Uri($"{baseUrl!.TrimEnd('/')}/search/");
+        });
+        services.AddHttpClient<TmdbMovieHttpClient>(httpClient =>
+        {
+            var baseUrl = configuration.GetSection("Integrations:TmdbApi:BaseUrl").Value;
+            
+            httpClient.BaseAddress = new Uri($"{baseUrl!.TrimEnd('/')}/movie/");
         });
     }
 }
