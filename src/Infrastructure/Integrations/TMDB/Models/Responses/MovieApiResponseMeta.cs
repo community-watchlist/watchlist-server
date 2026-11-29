@@ -2,7 +2,7 @@
 
 namespace Infrastructure.Integrations.TMDB.Models.Responses;
 
-public record ApiResponseMeta
+public record MovieApiResponseMeta
 {
     [JsonPropertyName("page")]
     public int Page { get; init; }
