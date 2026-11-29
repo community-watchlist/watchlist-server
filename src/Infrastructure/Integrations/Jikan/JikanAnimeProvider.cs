@@ -1,4 +1,4 @@
-﻿using Application.Common.Interfaces.Integrations.Anime;
+﻿using Application.Common.Interfaces.Integrations.Titles.Anime;
 using Application.Episodes.Dtos;
 using Application.Titles.Dtos;
 using Infrastructure.Integrations.Jikan.Clients;
