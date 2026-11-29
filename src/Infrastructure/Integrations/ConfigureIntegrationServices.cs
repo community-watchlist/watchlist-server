@@ -1,4 +1,6 @@
-﻿using Infrastructure.Integrations.Jikan.Clients;
+﻿using System.Threading.RateLimiting;
+using Infrastructure.Integrations.Common.RateLimiting;
+using Infrastructure.Integrations.Jikan.Clients;
 using Infrastructure.Integrations.TMDB.Clients;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -9,29 +11,83 @@ public static class ConfigureIntegrationServices
 {
     public static void AddIntegrationServices(this IServiceCollection services, IConfiguration configuration)
     {
-        services.AddHttpClients(configuration);
+        services.AddJikanHttpClients(configuration);
+        services.AddTmdbHttpClients(configuration);
     }
 
-    private static void AddHttpClients(this IServiceCollection services, IConfiguration configuration)
+    private static void AddJikanHttpClients(this IServiceCollection services, IConfiguration configuration)
     {
+        services.AddKeyedSingleton<RateLimiter>("JikanBurst",
+            (_, _) => new TokenBucketRateLimiter(
+                new TokenBucketRateLimiterOptions
+                {
+                    TokenLimit = 27,
+                    TokensPerPeriod = 27,
+                    ReplenishmentPeriod = TimeSpan.FromSeconds(10),
+                    AutoReplenishment = true,
+                    QueueLimit = 100,
+                    QueueProcessingOrder = QueueProcessingOrder.OldestFirst
+                }));
+        
+        services.AddKeyedSingleton<RateLimiter>("JikanSustained",
+            (_, _) => new TokenBucketRateLimiter(
+                new TokenBucketRateLimiterOptions
+                {
+                    TokenLimit = 54,
+                    TokensPerPeriod = 54,
+                    ReplenishmentPeriod = TimeSpan.FromSeconds(60),
+                    AutoReplenishment = true,
+                    QueueLimit = 100,
+                    QueueProcessingOrder = QueueProcessingOrder.OldestFirst
+                }));
+
         services.AddHttpClient<JikanAnimeHttpClient>(httpClient =>
-        {
-            var baseUrl = configuration.GetSection("Integrations:JikanApi:BaseUrl").Value;
-            
-            httpClient.BaseAddress = new Uri($"{baseUrl!.TrimEnd('/')}/anime/");
-        });
+            {
+                var baseUrl = configuration.GetSection("Integrations:JikanApi:BaseUrl").Value;
+
+                httpClient.BaseAddress = new Uri($"{baseUrl!.TrimEnd('/')}/anime/");
+            })
+            .AddHttpMessageHandler(x => new RateLimitedHandler(
+                x.GetRequiredKeyedService<RateLimiter>("JikanBurst")))
+            .AddHttpMessageHandler(x => new RateLimitedHandler(
+                x.GetRequiredKeyedService<RateLimiter>("JikanSustained")));
+
         services.AddHttpClient<JikanSeasonsHttpClient>(httpClient =>
-        {
-            var baseUrl = configuration.GetSection("Integrations:JikanApi:BaseUrl").Value;
-            
-            httpClient.BaseAddress = new Uri($"{baseUrl!.TrimEnd('/')}/seasons/");
-        });
+            {
+                var baseUrl = configuration.GetSection("Integrations:JikanApi:BaseUrl").Value;
+
+                httpClient.BaseAddress = new Uri($"{baseUrl!.TrimEnd('/')}/seasons/");
+            })
+            .AddHttpMessageHandler(x => new RateLimitedHandler(
+                x.GetRequiredKeyedService<RateLimiter>("JikanBurst")))
+            .AddHttpMessageHandler(x => new RateLimitedHandler(
+                x.GetRequiredKeyedService<RateLimiter>("JikanSustained")));
+
         services.AddHttpClient<JikanTopHttpClient>(httpClient =>
-        {
-            var baseUrl = configuration.GetSection("Integrations:JikanApi:BaseUrl").Value;
-            
-            httpClient.BaseAddress = new Uri($"{baseUrl!.TrimEnd('/')}/top/");
-        });
+            {
+                var baseUrl = configuration.GetSection("Integrations:JikanApi:BaseUrl").Value;
+
+                httpClient.BaseAddress = new Uri($"{baseUrl!.TrimEnd('/')}/top/");
+            })
+            .AddHttpMessageHandler(x => new RateLimitedHandler(
+                x.GetRequiredKeyedService<RateLimiter>("JikanBurst")))
+            .AddHttpMessageHandler(x => new RateLimitedHandler(
+                x.GetRequiredKeyedService<RateLimiter>("JikanSustained")));
+    }
+
+    private static void AddTmdbHttpClients(this IServiceCollection services, IConfiguration configuration)
+    {
+        services.AddKeyedSingleton<RateLimiter>("TmdbSustained",
+            (_, _) => new TokenBucketRateLimiter(
+                new TokenBucketRateLimiterOptions
+                {
+                    TokenLimit = 36,
+                    TokensPerPeriod = 36,
+                    ReplenishmentPeriod = TimeSpan.FromSeconds(10),
+                    AutoReplenishment = true,
+                    QueueLimit = 100,
+                    QueueProcessingOrder = QueueProcessingOrder.OldestFirst
+                }));
         
         services.AddHttpClient<TmdbSearchHttpClient>(httpClient =>
         {
