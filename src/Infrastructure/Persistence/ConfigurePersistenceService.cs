@@ -6,6 +6,7 @@ using Application.Common.Interfaces.Repositories.Watchlists;
 using Infrastructure.Persistence.Repositories.Languages;
 using Infrastructure.Persistence.Repositories.Users;
 using Infrastructure.Persistence.Repositories.Watchlists;
+using Infrastructure.Persistence.Seeders;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Configuration;
@@ -34,6 +35,7 @@ public static class ConfigurePersistenceServices
                 warnings.Ignore(RelationalEventId.PendingModelChangesWarning);
             }));
 
+        services.AddScoped<LanguageSeeder>();
         services.AddScoped<ApplicationDbContextInitialiser>();
         services.AddRepositories();
     }
