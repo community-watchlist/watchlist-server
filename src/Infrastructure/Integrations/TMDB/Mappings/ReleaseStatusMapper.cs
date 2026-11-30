@@ -8,7 +8,7 @@ public static class ReleaseStatusMapper
     {
         return status?.Trim().ToLowerInvariant() switch
         {
-            "remored" => TitleReleaseStatus.NotYetReleased,
+            "removed" => TitleReleaseStatus.NotYetReleased,
             "planned" => TitleReleaseStatus.NotYetReleased,
             "in production" => TitleReleaseStatus.NotYetReleased,
             "post production" => TitleReleaseStatus.NotYetReleased,
