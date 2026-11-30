@@ -1,8 +1,11 @@
 using Application.Common.Interfaces.Queries.Languages;
 using Application.Common.Interfaces.Queries.Users;
+using Application.Common.Interfaces.Queries.Watchlists;
 using Application.Common.Interfaces.Repositories.Users;
+using Application.Common.Interfaces.Repositories.Watchlists;
 using Infrastructure.Persistence.Repositories.Languages;
 using Infrastructure.Persistence.Repositories.Users;
+using Infrastructure.Persistence.Repositories.Watchlists;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Configuration;
@@ -50,6 +53,10 @@ public static class ConfigurePersistenceServices
         services.AddScoped<UserBannerRepository>();
         services.AddScoped<IUserBannerRepository>(provider => provider.GetRequiredService<UserBannerRepository>());
 
+        services.AddScoped<WatchlistRepository>();
+        services.AddScoped<IWatchlistQueries>(provider => provider.GetRequiredService<WatchlistRepository>());
+        services.AddScoped<IWatchlistRepository>(provider => provider.GetRequiredService<WatchlistRepository>());
+        
         //TODO add future repositories
     }
 }

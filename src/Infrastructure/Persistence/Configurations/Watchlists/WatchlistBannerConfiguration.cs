@@ -30,5 +30,7 @@ public class WatchlistBannerConfiguration : IEntityTypeConfiguration<WatchlistBa
             .HasForeignKey<WatchlistBanner>(x => x.WatchlistId)
             .HasConstraintName("fk_watchlist_banners_watchlist_id")
             .OnDelete(DeleteBehavior.Cascade);
+        
+        builder.HasQueryFilter(x => x.Watchlist.User.DeletedAt == null);
     }
 }
