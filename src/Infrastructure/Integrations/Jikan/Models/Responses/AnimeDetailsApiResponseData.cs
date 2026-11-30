@@ -17,7 +17,7 @@ public record AnimeDetailsApiResponseData
     public static TitleDetailsMetadata ToMetadata(AnimeDetailsData response)
         => new(
             Type: TitleType.Anime,
-            Provider: "jikan-pull request #93 from community-watchlist/edge",
+            Provider: "jikan-edge",
             ExternalId: response.MalId.ToString(),
             OriginalTitle: response.Title,
             Overview: response.Synopsis,

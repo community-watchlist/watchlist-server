@@ -4,10 +4,7 @@ using Infrastructure.Integrations.Jikan.Mappings;
 
 namespace Infrastructure.Integrations.Jikan.Models.Responses;
 
-public record EpisodeDetailsApiResponseData(
-    EpisodeDetailsApiData Data,
-    ResponseMeta Meta
-)
+public record EpisodeDetailsApiResponseData
 {
     [JsonPropertyName("data")] 
     public EpisodeDetailsApiData Data { get; init; } = new();

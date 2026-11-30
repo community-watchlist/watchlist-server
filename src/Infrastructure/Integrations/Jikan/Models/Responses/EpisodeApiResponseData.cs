@@ -5,10 +5,7 @@ using Infrastructure.Integrations.Jikan.Mappings;
 
 namespace Infrastructure.Integrations.Jikan.Models.Responses;
 
-public record EpisodeApiResponseData(
-    List<EpisodeApiData> Data,
-    ResponseMetaWithPagination Meta
-)
+public record EpisodeApiResponseData
 {
     [JsonPropertyName("data")] 
     public List<EpisodeApiData> Data { get; init; } = [];
