@@ -3,10 +3,10 @@ using Application.Common.Interfaces.Repositories.Watchlists;
 using Application.Users.Exceptions;
 using Domain.Languages;
 using Domain.Users;
-using Domain.Users.Attributes;
 using Domain.Watchlists;
 using LanguageExt;
 using MediatR;
+using Unit = LanguageExt.Unit;
 
 namespace Application.Users.Commands;
 
@@ -17,6 +17,7 @@ public record CreateUserCommand : IRequest<Either<UserException, User>>
     public string? DisplayName { get; init; }
     public required string Email { get; init; }
     public string? Bio { get; init; }
+    public string? LanguageCode { get; init; }
 }
 
 public class CreateUserCommandHandler(
@@ -28,18 +29,27 @@ public class CreateUserCommandHandler(
         CreateUserCommand request,
         CancellationToken cancellationToken)
     {
-        var existingByClerk = await userRepository.GetByClerkId(request.ClerkId, cancellationToken);
-        if (existingByClerk.IsSome)
-        {
-            return new UserAlreadyExistsException(existingByClerk.First().Id, request.ClerkId);
-        }
-
-        var existingByUsername = await userRepository.GetByUsername(request.Username.Trim(), cancellationToken);
-        return await existingByUsername.MatchAsync(
-            u => new UserAlreadyExistsException(u.Id, request.Username),
-            () => CreateEntity(request, cancellationToken));
+        return await CheckDuplicates(request.ClerkId, request.Username.Trim(), cancellationToken)
+            .BindAsync(_ => CreateEntity(request, cancellationToken));
     }
 
+    private async Task<Either<UserException, Unit>> CheckDuplicates(
+        string clerkId,
+        string username,
+        CancellationToken cancellationToken)
+    {
+        var existingByClerk = await userRepository.GetByClerkId(clerkId, cancellationToken);
+        return await existingByClerk.MatchAsync(
+            u => new UserAlreadyExistsException(u.Id, clerkId),
+            async () =>
+            {
+                var existingByUsername = await userRepository.GetByUsername(username, cancellationToken);
+                return existingByUsername.Match<Either<UserException, Unit>>(
+                    u => new UserAlreadyExistsException(u.Id, username),
+                    () => Unit.Default);
+            });
+    }
+    
     private async Task<Either<UserException, User>> CreateEntity(
         CreateUserCommand request,
         CancellationToken cancellationToken)
@@ -48,6 +58,10 @@ public class CreateUserCommandHandler(
         {
             var userId = UserId.New();
 
+            var languageCode = !string.IsNullOrWhiteSpace(request.LanguageCode)
+                ? LanguageCode.From(request.LanguageCode)
+                : null;
+            
             var user = User.New(
                 userId,
                 request.ClerkId,
@@ -56,7 +70,7 @@ public class CreateUserCommandHandler(
                 request.DisplayName,
                 request.Email.Trim(),
                 request.Bio,
-                null,
+                languageCode,
                 null);
 
             var watchlist = Watchlist.New(WatchlistId.New(), userId);
