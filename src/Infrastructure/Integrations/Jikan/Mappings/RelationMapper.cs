@@ -2,7 +2,7 @@
 
 namespace Infrastructure.Integrations.Jikan.Mappings;
 
-public static class AnimeRelationMapper
+public static class RelationMapper
 {
     public static TitleRelationType ToDomainModel(string? relationName)
     {

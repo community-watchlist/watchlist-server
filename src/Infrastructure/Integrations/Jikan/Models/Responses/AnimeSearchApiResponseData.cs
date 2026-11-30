@@ -1,16 +1,20 @@
-﻿using Application.Titles.Dtos;
+﻿using System.Text.Json.Serialization;
+using Application.Titles.Dtos;
 using Domain.Titles;
 using Infrastructure.Integrations.Jikan.Mappings;
 
 namespace Infrastructure.Integrations.Jikan.Models.Responses;
 
-public record AnimeSearchApiResponseData(
-    List<AnimeSearchData> Data,
-    ResponseMetaWithPagination Meta
-)
+public record AnimeSearchApiResponseData
 {
+    [JsonPropertyName("data")]
+    public List<AnimeSearchData> Data { get; init; } = [];
+    
+    [JsonPropertyName("meta")]
+    public ResponseMetaWithPagination Meta { get; init; } = new();
+    
     public static TitleMetadata ToMetadata(AnimeSearchData response)
-        => new TitleMetadata(
+        => new(
             Type: TitleType.Anime,
             Provider: "jikan-edge",
             ExternalId: response.MalId.ToString(),
@@ -21,26 +25,50 @@ public record AnimeSearchApiResponseData(
                 Url: response.ImageUrl),
             TitleReleaseStatus: null,
             FetchedAt: DateTime.UtcNow,
-            Rating: AnimeRatingMapper.ToDomainModel(response.Rating),
+            Rating: RatingMapper.ToDomainModel(response.Rating),
             OriginalLanguage: null,
             ExternalScore: Single.TryParse(response.Score.ToString(), out float result) ? result : null,
             ExternalScoreCount: null,
-            ReleaseDate: AnimeDateMapper.ToDateTime(response.StartDate, "YYYY-MM"),
+            ReleaseDate: DateMapper.ToDateTime(response.StartDate, "YYYY-MM"),
             Episodes: response.Episodes,
             MediaType: response.Type);
 }
 
-public record AnimeSearchData(
-    int MalId,
-    string Url,
-    string Title,
-    string ImageUrl,
-    string? Synopsis,
-    string Type,
-    double? Score,
-    string? StartDate,
-    string? EndDate,
-    int? Members,
-    int? Episodes,
-    string? Rating
-);
+public record AnimeSearchData
+{
+    [JsonPropertyName("malId")]
+    public int MalId { get; init; }
+    
+    [JsonPropertyName("url")]
+    public string Url { get; init; } = string.Empty;
+    
+    [JsonPropertyName("title")]
+    public string Title { get; init; } = string.Empty;
+    
+    [JsonPropertyName("imageUrl")]
+    public string ImageUrl { get; init; } = string.Empty;
+    
+    [JsonPropertyName("synopsis")]
+    public string? Synopsis { get; init; }
+    
+    [JsonPropertyName("type")]
+    public string Type { get; init; } = string.Empty;
+    
+    [JsonPropertyName("score")]
+    public double? Score { get; init; }
+
+    [JsonPropertyName("startDate")] 
+    public string? StartDate { get; init; }
+
+    [JsonPropertyName("endDate")]
+    public string? EndDate { get; init; }
+    
+    [JsonPropertyName("members")]
+    public int? Members { get; init; }
+    
+    [JsonPropertyName("episodes")]
+    public int? Episodes { get; init; }
+    
+    [JsonPropertyName("rating")]
+    public string? Rating { get; init; }
+}
