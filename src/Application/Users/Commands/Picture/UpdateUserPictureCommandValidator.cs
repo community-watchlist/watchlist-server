@@ -8,6 +8,6 @@ public class UpdateUserPictureCommandValidator : AbstractValidator<UpdateUserPic
     {
         RuleFor(x => x.UserId).NotEmpty().WithMessage("User Id is required");
         RuleFor(x => x.OriginalFileName).NotEmpty().MaximumLength(255);
-        RuleFor(x => x.FileUrl).NotNull().MaximumLength(255);
+        RuleFor(x => x.FileUrl).NotNull().MaximumLength(2048);
     }
 }
