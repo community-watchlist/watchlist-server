@@ -43,21 +43,7 @@ public class CreateTitleCommandHandler(
     {
         var slug = SlugGenerator.Generate(title);
         var titleSlugs = await titlePropertiesRepository.GetAllSlugs(slug, cancellationToken);
-        int count = 1;
-        
-        while (titleSlugs.Contains(slug))
-        {
-            slug = slug.TrimEnd('-');
-            if (slug.EndsWith($"-{count - 1}"))
-            {
-                slug = slug.Substring(0, slug.LastIndexOf('-'));
-            }
-            slug += $"-{count}";
-            
-            count++;
-        }
-
-        return slug;
+        return SlugGenerator.GenerateWithNumber(title, titleSlugs);
     }
     
     private async Task<Either<TitleException, Title>> CreateEntity(
