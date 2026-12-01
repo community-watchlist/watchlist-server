@@ -14,12 +14,6 @@ public abstract class WatchlistException(WatchlistId watchlistId, string message
 public class WatchlistNotFoundException(WatchlistId watchlistId)
     : WatchlistException(watchlistId, $"Watchlist with id {watchlistId} not found");
 
-public class WatchlistUserNotFoundException(UserId userId)
-    : WatchlistException(WatchlistId.Empty(), $"User with id {userId} not found");
-
-public class WatchlistAlreadyExistsException(WatchlistId watchlistId, UserId userId)
-    : WatchlistException(watchlistId, $"Watchlist already exists for user {userId} under id {watchlistId}");
-
 public class WatchlistBannerNotFoundException(WatchlistId watchlistId)
     : WatchlistException(watchlistId, $"Watchlist banner for watchlist {watchlistId} not found");
 
