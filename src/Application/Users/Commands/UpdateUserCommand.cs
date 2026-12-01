@@ -60,13 +60,14 @@ public class UpdateUserCommandHandler(IUserRepository userRepository)
                 ? LanguageCode.From(request.LanguageCode)
                 : null;
 
-            var attributes = user.Attributes is not null
-                ? UpdateExistingAttributes(user.Attributes, request)
-                : UserAttributes.New(request.BirthDate, request.Website, request.Location);
+            var attributes = UserAttributes.New(
+                request.BirthDate?.Trim(),
+                request.Website?.Trim(),
+                request.Location?.Trim());
 
             user.Update(
                 request.Username.Trim(),
-                request.DisplayName,
+                request.DisplayName?.Trim(),
                 request.Email.Trim(),
                 request.Bio,
                 languageCode,
@@ -81,11 +82,5 @@ public class UpdateUserCommandHandler(IUserRepository userRepository)
         {
             return new UserUnhandledException(user.Id, exception);
         }
-    }
-
-    private static UserAttributes UpdateExistingAttributes(UserAttributes attributes, UpdateUserCommand request)
-    {
-        attributes.Update(request.BirthDate, request.Website, request.Location);
-        return attributes;
     }
 }
