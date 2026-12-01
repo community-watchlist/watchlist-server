@@ -91,6 +91,7 @@ public class UpdateTitleCommandHandler(ITitleRepository titleRepository)
             
             
             var updatedTitle = await titleRepository.Update(title, cancellationToken);
+            await titleRepository.SaveChanges(cancellationToken);
             return updatedTitle;
         }
         catch (Exception exception)
