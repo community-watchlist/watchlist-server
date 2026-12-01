@@ -1,8 +1,8 @@
 ﻿using Domain.Titles.Attributes;
 
-namespace Infrastructure.Integrations.Jikan.Mappings;
+namespace Infrastructure.Integrations.TMDB.Mappings;
 
-public static class AnimeRatingMapper
+public static class RatingMapper
 {
     public static TitleRating ToDomainModel(string? rating)
     {
@@ -10,9 +10,8 @@ public static class AnimeRatingMapper
         
         return rating.Trim().ToLowerInvariant() switch
         {
-            var value when value.StartsWith("nr") => TitleRating.NR,
-            var value when value.StartsWith("r+") => TitleRating.NC17,
-            var value when value.StartsWith("rx") => TitleRating.NC17,
+            var value when value.StartsWith("not rated") => TitleRating.NR,
+            var value when value.StartsWith("nc-17") => TitleRating.NC17,
             var value when value.StartsWith("r") => TitleRating.R,
             var value when value.StartsWith("pg-13") => TitleRating.PG13,
             var value when value.StartsWith("pg") => TitleRating.PG,

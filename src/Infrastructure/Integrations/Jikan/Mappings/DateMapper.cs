@@ -2,7 +2,7 @@
 
 namespace Infrastructure.Integrations.Jikan.Mappings;
 
-public static class AnimeDateMapper
+public static class DateMapper
 {
     public static DateTime? ToDateTime(DateOnly? dateOnly)
     {

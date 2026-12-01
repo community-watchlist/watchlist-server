@@ -2,7 +2,7 @@
 using Application.Titles.Dtos;
 using LanguageExt;
 
-namespace Application.Common.Interfaces.Integrations.Anime;
+namespace Application.Common.Interfaces.Integrations.Titles.Anime;
 
 public interface IAnimeProvider
 {

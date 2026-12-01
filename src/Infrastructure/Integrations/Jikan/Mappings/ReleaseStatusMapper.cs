@@ -2,7 +2,7 @@
 
 namespace Infrastructure.Integrations.Jikan.Mappings;
 
-public static class AnimeReleaseStatusMapper
+public static class ReleaseStatusMapper
 {
     public static TitleReleaseStatus ToDomainModel(string? releaseStatus)
     {

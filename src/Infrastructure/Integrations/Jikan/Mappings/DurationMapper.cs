@@ -1,6 +1,6 @@
 ﻿namespace Infrastructure.Integrations.Jikan.Mappings;
 
-public static class AnimeDurationMapper
+public static class DurationMapper
 {
     public static int? ToMinutes(string? duration, int? episodes)
     {
