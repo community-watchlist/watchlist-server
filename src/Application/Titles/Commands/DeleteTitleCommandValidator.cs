@@ -1,5 +1,4 @@
-﻿using Domain.Titles;
-using FluentValidation;
+﻿using FluentValidation;
 
 namespace Application.Titles.Commands;
 
