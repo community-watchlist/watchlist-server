@@ -19,11 +19,5 @@ public class UserScoreTitleNotFoundException(UserId userId, TitleId titleId)
 public class UserScoreEpisodeNotFoundException(UserId userId, EpisodeId episodeId)
     : UserScoreException(userId, $"Episode with id {episodeId} not found");
 
-public class UserScoreTitleRecordNotFoundException(UserId userId, TitleId titleId)
-    : UserScoreException(userId, $"Score for user {userId} and title {titleId} not found");
-
-public class UserScoreEpisodeRecordNotFoundException(UserId userId, EpisodeId episodeId)
-    : UserScoreException(userId, $"Score for user {userId} and episode {episodeId} not found");
-
 public class UserScoreUnhandledException(UserId userId, Exception innerException)
     : UserScoreException(userId, $"Unhandled exception for user score under user id {userId}", innerException);
