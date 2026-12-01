@@ -39,20 +39,19 @@ public class UpdateUserPictureCommandHandler(
         var existingPicture = await userPictureRepository.GetByUserId(userId, cancellationToken);
 
         return await existingPicture.MatchAsync(
-            picture => UpdateExisting(picture, userId, request, cancellationToken),
+            picture => UpdateExisting(picture, request, cancellationToken),
             () => CreateNew(userId, request, cancellationToken));
     }
 
     private async Task<Either<UserException, UserPicture>> UpdateExisting(
         UserPicture picture,
-        UserId userId,
         UpdateUserPictureCommand request,
         CancellationToken cancellationToken)
     {
         try
         {
             picture.Update(
-                userId,
+                picture.UserId,
                 request.OriginalFileName.Trim(),
                 request.FileUrl.Trim());
 
@@ -63,7 +62,7 @@ public class UpdateUserPictureCommandHandler(
         }
         catch (Exception exception)
         {
-            return new UserUnhandledException(userId, exception);
+            return new UserUnhandledException(picture.UserId, exception);
         }
     }
 

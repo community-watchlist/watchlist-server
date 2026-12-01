@@ -39,20 +39,19 @@ public class UpdateUserBannerCommandHandler(
         var existingBanner = await userBannerRepository.GetByUserId(userId, cancellationToken);
 
         return await existingBanner.MatchAsync(
-            banner => UpdateExisting(banner, userId, request, cancellationToken),
+            banner => UpdateExisting(banner, request, cancellationToken),
             () => CreateNew(userId, request, cancellationToken));
     }
 
     private async Task<Either<UserException, UserBanner>> UpdateExisting(
         UserBanner banner,
-        UserId userId,
         UpdateUserBannerCommand request,
         CancellationToken cancellationToken)
     {
         try
         {
             banner.Update(
-                userId,
+                banner.UserId,
                 request.OriginalFileName.Trim(),
                 request.FileUrl.Trim());
 
@@ -63,7 +62,7 @@ public class UpdateUserBannerCommandHandler(
         }
         catch (Exception exception)
         {
-            return new UserUnhandledException(userId, exception);
+            return new UserUnhandledException(banner.UserId, exception);
         }
     }
 
