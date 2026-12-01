@@ -16,7 +16,7 @@ public record UpdateUserCommand : IRequest<Either<UserException, User>>
     public string? DisplayName { get; init; }
     public required string Email { get; init; }
     public string? Bio { get; init; }
-    public string? LanguageCode { get; init; }
+    public required string LanguageCode { get; init; }
     public string? BirthDate { get; init; }
     public string? Website { get; init; }
     public string? Location { get; init; }
@@ -56,9 +56,7 @@ public class UpdateUserCommandHandler(IUserRepository userRepository)
     {
         try
         {
-            var languageCode = !string.IsNullOrWhiteSpace(request.LanguageCode)
-                ? LanguageCode.From(request.LanguageCode)
-                : null;
+            var languageCode = LanguageCode.From(request.LanguageCode);
 
             var attributes = UserAttributes.New(
                 request.BirthDate?.Trim(),

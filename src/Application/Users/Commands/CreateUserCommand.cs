@@ -18,7 +18,7 @@ public record CreateUserCommand : IRequest<Either<UserException, User>>
     public string? DisplayName { get; init; }
     public required string Email { get; init; }
     public string? Bio { get; init; }
-    public string? LanguageCode { get; init; }
+    public required string LanguageCode { get; init; }
 }
 
 public class CreateUserCommandHandler(
@@ -58,10 +58,6 @@ public class CreateUserCommandHandler(
         try
         {
             var userId = UserId.New();
-
-            var languageCode = !string.IsNullOrWhiteSpace(request.LanguageCode)
-                ? LanguageCode.From(request.LanguageCode)
-                : null;
             
             var user = User.New(
                 userId,
@@ -71,7 +67,7 @@ public class CreateUserCommandHandler(
                 request.DisplayName?.Trim(),
                 request.Email.Trim(),
                 request.Bio,
-                languageCode,
+                LanguageCode.English,
                 UserAttributes.Empty());
 
             var watchlist = Watchlist.New(WatchlistId.New(), userId);
