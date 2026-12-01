@@ -16,7 +16,7 @@ public record UpdateUserCommand : IRequest<Either<UserException, User>>
     public string? DisplayName { get; init; }
     public required string Email { get; init; }
     public string? Bio { get; init; }
-    public string? LanguageCode { get; init; }
+    public required string LanguageCode { get; init; }
     public string? BirthDate { get; init; }
     public string? Website { get; init; }
     public string? Location { get; init; }
@@ -56,19 +56,18 @@ public class UpdateUserCommandHandler(IUserRepository userRepository)
     {
         try
         {
-            var languageCode = !string.IsNullOrWhiteSpace(request.LanguageCode)
-                ? LanguageCode.From(request.LanguageCode)
-                : null;
+            var languageCode = LanguageCode.From(request.LanguageCode);
 
-            var attributes = user.Attributes is not null
-                ? UpdateExistingAttributes(user.Attributes, request)
-                : UserAttributes.New(request.BirthDate, request.Website, request.Location);
+            var attributes = UserAttributes.New(
+                request.BirthDate?.Trim(),
+                request.Website?.Trim(),
+                request.Location?.Trim());
 
             user.Update(
                 request.Username.Trim(),
-                request.DisplayName,
+                request.DisplayName?.Trim(),
                 request.Email.Trim(),
-                request.Bio,
+                request.Bio?.Trim(),
                 languageCode,
                 attributes);
 
@@ -81,11 +80,5 @@ public class UpdateUserCommandHandler(IUserRepository userRepository)
         {
             return new UserUnhandledException(user.Id, exception);
         }
-    }
-
-    private static UserAttributes UpdateExistingAttributes(UserAttributes attributes, UpdateUserCommand request)
-    {
-        attributes.Update(request.BirthDate, request.Website, request.Location);
-        return attributes;
     }
 }

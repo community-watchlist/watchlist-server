@@ -21,6 +21,9 @@ public class UserAttributes
         string? website, 
         string? location)
     => new(birthDate, website, location);
+    
+    public static UserAttributes Empty()
+        => new(null, null, null);
 
     public void Update(
         string? birthDate,

@@ -3,6 +3,7 @@ using Application.Common.Interfaces.Repositories.Watchlists;
 using Application.Users.Exceptions;
 using Domain.Languages;
 using Domain.Users;
+using Domain.Users.Attributes;
 using Domain.Watchlists;
 using LanguageExt;
 using MediatR;
@@ -57,21 +58,21 @@ public class CreateUserCommandHandler(
         try
         {
             var userId = UserId.New();
-
-            var languageCode = !string.IsNullOrWhiteSpace(request.LanguageCode)
-                ? LanguageCode.From(request.LanguageCode)
-                : null;
+            
+            var language = !string.IsNullOrEmpty(request.LanguageCode)
+                ? LanguageCode.From(request.LanguageCode.Trim().ToLowerInvariant())
+                : LanguageCode.English;
             
             var user = User.New(
                 userId,
                 request.ClerkId,
                 UserRole.User,
                 request.Username.Trim(),
-                request.DisplayName,
+                request.DisplayName?.Trim(),
                 request.Email.Trim(),
                 request.Bio,
-                languageCode,
-                null);
+                language,
+                UserAttributes.Empty());
 
             var watchlist = Watchlist.New(WatchlistId.New(), userId);
 
