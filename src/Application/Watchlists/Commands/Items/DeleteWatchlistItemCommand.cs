@@ -33,7 +33,9 @@ public class DeleteWatchlistItemCommandHandler(IWatchlistItemRepository watchlis
     {
         try
         {
-            await watchlistItemRepository.Delete(item, cancellationToken);
+            item.SoftDelete();
+
+            await watchlistItemRepository.Update(item, cancellationToken);
             await watchlistItemRepository.SaveChanges(cancellationToken);
 
             return item;
