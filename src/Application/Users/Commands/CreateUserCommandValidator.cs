@@ -28,9 +28,8 @@ public class CreateUserCommandValidator : AbstractValidator<CreateUserCommand>
             .MaximumLength(255);
         
         RuleFor(x => x.LanguageCode)
-            .NotEmpty()
-            .MaximumLength(10)
             .Must(LanguageCode.Contains)
+            .When(x => !string.IsNullOrWhiteSpace(x.LanguageCode))
             .WithMessage("Invalid language code.");
     }
 }

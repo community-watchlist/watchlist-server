@@ -67,7 +67,7 @@ public class UpdateUserCommandHandler(IUserRepository userRepository)
                 request.Username.Trim(),
                 request.DisplayName?.Trim(),
                 request.Email.Trim(),
-                request.Bio,
+                request.Bio?.Trim(),
                 languageCode,
                 attributes);
 
