@@ -15,6 +15,13 @@ public class TitlePosterRepository(ApplicationDbContext context) : ITitlePosterR
         return entity ?? Option<TitlePoster>.None;
     }
 
+    public async Task<Option<TitlePoster>> GetByFileName(string fileName, CancellationToken cancellationToken)
+    {
+        var entity = await context.TitlePosters
+            .FirstOrDefaultAsync(x => x.OriginalFileName == fileName, cancellationToken);
+        return entity ?? Option<TitlePoster>.None;
+    }
+
     public async Task<TitlePoster> Add(TitlePoster titlePoster, CancellationToken cancellationToken)
     {
         await context.TitlePosters.AddAsync(titlePoster, cancellationToken);
