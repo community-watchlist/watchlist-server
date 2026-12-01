@@ -14,7 +14,7 @@ public record DeleteUserScoreEpisodeCommand : IRequest<Either<UserScoreException
     public required Guid EpisodeId { get; init; }
 }
 
-public class DeleteUserScoreEpisodeHandler(
+public class DeleteUserScoreEpisodeCommandHandler(
     IUserScoreEpisodeRepository userScoreEpisodeRepository)
     : IRequestHandler<DeleteUserScoreEpisodeCommand, Either<UserScoreException, UserScoreEpisode>>
 {
