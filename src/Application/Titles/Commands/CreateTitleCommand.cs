@@ -1,12 +1,10 @@
-﻿using System.Data;
-using Application.Common.Helpers.Slugs;
+﻿using Application.Common.Helpers.Slugs;
 using Application.Common.Interfaces.Repositories.Titles;
 using Application.Titles.Exceptions;
 using Domain.Titles;
 using Domain.Titles.Properties;
 using LanguageExt;
 using MediatR;
-using Slugify;
 
 namespace Application.Titles.Commands;
 
@@ -66,7 +64,7 @@ public class CreateTitleCommandHandler(
                 externalId: request.ExternalId,
                 originalTitle: request.OriginalTitle,
                 overview: request.Overview,
-                releaseStatus: titleReleaseStatus,
+                titleReleaseStatus: titleReleaseStatus,
                 fetchedAt: DateTime.UtcNow,
                 attributes: null);
 

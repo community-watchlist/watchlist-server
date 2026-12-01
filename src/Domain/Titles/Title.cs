@@ -56,7 +56,7 @@ public class Title
         string externalId,
         string originalTitle,
         string? overview,
-        TitleReleaseStatus? releaseStatus,
+        TitleReleaseStatus? titleReleaseStatus,
         DateTime? fetchedAt,
         TitleAttributes? attributes)
         => new(
@@ -66,7 +66,7 @@ public class Title
             externalId,
             originalTitle,
             overview,
-            releaseStatus ?? TitleReleaseStatus.NotYetReleased,
+            titleReleaseStatus ?? TitleReleaseStatus.NotYetReleased,
             fetchedAt,
             DateTime.UtcNow)
         {
