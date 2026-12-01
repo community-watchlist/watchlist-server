@@ -17,7 +17,6 @@ public class CreateWatchlistItemCommandValidator : AbstractValidator<CreateWatch
         
         RuleFor(x => x.Status)
             .NotEmpty()
-            .MaximumLength(32)
             .Must(WatchlistItemStatus.Contains)
             .WithMessage("Invalid watchlist item status");
         

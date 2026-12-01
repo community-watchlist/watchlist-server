@@ -1,7 +1,6 @@
 using Application.Common.Interfaces.Repositories.Watchlists;
 using Application.Watchlists.Exceptions;
 using Domain.Watchlists;
-using FluentValidation;
 using LanguageExt;
 using MediatR;
 
@@ -24,18 +23,18 @@ public class UpdateWatchlistCommandHandler(IWatchlistRepository watchlistReposit
 
         var existingWatchlist = await watchlistRepository.GetById(watchlistId, cancellationToken);
         return await existingWatchlist.MatchAsync(
-            watchlist => UpdateEntity(watchlist, request.IsPublic, cancellationToken),
+            watchlist => UpdateEntity(watchlist, request, cancellationToken),
             () => new WatchlistNotFoundException(watchlistId));
     }
 
     private async Task<Either<WatchlistException, Watchlist>> UpdateEntity(
         Watchlist watchlist,
-        bool isPublic,
+        UpdateWatchlistCommand request,
         CancellationToken cancellationToken)
     {
         try
         {
-            watchlist.Update(isPublic);
+            watchlist.Update(request.IsPublic);
 
             await watchlistRepository.Update(watchlist, cancellationToken);
             await watchlistRepository.SaveChanges(cancellationToken);
