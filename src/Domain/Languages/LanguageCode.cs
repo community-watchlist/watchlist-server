@@ -50,4 +50,18 @@ public class LanguageCode : ValueObject
     {
         yield return Value;
     }
+    
+    private static IEnumerable<LanguageCode> AllowedCodes
+    {
+        get
+        {
+            yield return English;
+            yield return Ukrainian;
+            yield return Spanish;
+            yield return Japanese;
+        }
+    }
+
+    public static bool Contains(string? value)
+        => AllowedCodes.Any(x => x.ToString() == value);
 }
