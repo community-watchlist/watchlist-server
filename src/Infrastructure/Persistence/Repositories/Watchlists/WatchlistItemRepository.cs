@@ -1,5 +1,6 @@
 ﻿using Application.Common.Interfaces.Queries.Watchlists;
 using Application.Common.Interfaces.Repositories.Watchlists;
+using Domain.Titles;
 using Domain.Watchlists;
 using Domain.Watchlists.Items;
 using LanguageExt;
@@ -40,6 +41,19 @@ public class WatchlistItemRepository(ApplicationDbContext context) : IWatchlistI
         return entity ?? Option<WatchlistItem>.None;
     }
 
+    public async Task<Option<WatchlistItem>> GetByWatchlistAndTitle(
+        WatchlistId watchlistId,
+        TitleId titleId,
+        CancellationToken cancellationToken)
+    {
+        var entity = await context.WatchlistItems
+            .FirstOrDefaultAsync(
+                x => x.WatchlistId == watchlistId && x.TitleId == titleId,
+                cancellationToken);
+
+        return entity ?? Option<WatchlistItem>.None;
+    }
+    
     public async Task<WatchlistItem> Add(WatchlistItem watchlistItem, CancellationToken cancellationToken)
     {
         await context.WatchlistItems.AddAsync(watchlistItem, cancellationToken);
