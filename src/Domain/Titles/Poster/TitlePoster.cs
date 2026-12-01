@@ -5,34 +5,29 @@ public class TitlePoster
     public TitlePosterId Id  { get; }
     public TitleId TitleId { get; private set; }
     public string OriginalFileName { get; private set; }
-    public string FileUrl { get; private set; }
 
+    public string FilePath => $"data/posters/{Id}.jpg";
     public Title? Title { get; } = null;
 
     private TitlePoster(
         TitlePosterId id,
         TitleId titleId,
-        string originalFileName,
-        string fileUrl)
+        string originalFileName)
     {
         Id = id;
         TitleId = titleId;
         OriginalFileName = originalFileName;
-        FileUrl = fileUrl;
     }
 
     public static TitlePoster New(
         TitlePosterId id,
         TitleId titleId,
-        string originalFilename,
-        string fileUrl)
-    => new(id, titleId, originalFilename, fileUrl);
+        string originalFilename)
+    => new(id, titleId, originalFilename);
 
     public void Update(
-        string originalFilename,
-        string fileUrl)
+        string originalFilename)
     {
         OriginalFileName = originalFilename;
-        FileUrl = fileUrl;
     }
 }
