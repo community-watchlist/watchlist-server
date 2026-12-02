@@ -60,14 +60,19 @@ public class CreateTitlePosterCommandHandler(
     {
         try
         {
-            var titlePoster = TitlePoster.New(
-                TitlePosterId.New(),
-                titleId,
-                request.FileName);
+            var titlePosterId = TitlePosterId.New();
+            var fileExtension = Path.GetExtension(request.FileName);
+            var filePath = TitlePoster.LocalFilePath + titlePosterId + fileExtension;
             
-            var write = new StreamWriter(titlePoster.FilePath);
+            var write = new StreamWriter(filePath);
             await request.FileStream.CopyToAsync(write.BaseStream);
             write.FlushAsync();
+            
+            var titlePoster = TitlePoster.New(
+                titlePosterId,
+                titleId,
+                request.FileName,
+                filePath);
             
             var addedTitlePoster = await titlePosterRepository.Add(titlePoster, cancellationToken);
             await titlePosterRepository.SaveChanges(cancellationToken);
