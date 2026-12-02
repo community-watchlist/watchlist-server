@@ -31,5 +31,7 @@ public class UserPictureConfiguration : IEntityTypeConfiguration<UserPicture>
             .HasForeignKey<UserPicture>(x => x.UserId)
             .HasConstraintName("fk_user_pictures_user_id")
             .OnDelete(DeleteBehavior.Cascade);
+        
+        builder.HasQueryFilter(x => x.User.DeletedAt == null);
     }
 }

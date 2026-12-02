@@ -30,5 +30,7 @@ public class UserBannerConfiguration : IEntityTypeConfiguration<UserBanner>
             .HasForeignKey<UserBanner>(x => x.UserId)
             .HasConstraintName("fk_user_banners_user_id")
             .OnDelete(DeleteBehavior.Cascade);
+        
+        builder.HasQueryFilter(x => x.User.DeletedAt == null);
     }
 }

@@ -34,5 +34,7 @@ public class UserScoreTitleConfiguration : IEntityTypeConfiguration<UserScoreTit
             .HasForeignKey(x => x.TitleId)
             .HasConstraintName("fk_user_score_titles_title_id")
             .OnDelete(DeleteBehavior.Cascade);
+        
+        builder.HasQueryFilter(x => x.User.DeletedAt == null);
     }
 }

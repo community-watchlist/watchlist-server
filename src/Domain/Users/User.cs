@@ -59,7 +59,7 @@ public class User
         string? displayName, 
         string email, 
         string? bio, 
-        LanguageCode? languageCode,
+        LanguageCode languageCode,
         UserAttributes? attributes)
     => new(id, 
         clerkId, 
@@ -68,7 +68,7 @@ public class User
         displayName, 
         email, 
         bio,
-        languageCode ?? LanguageCode.English, 
+        languageCode, 
         DateTime.UtcNow)
     {
         Attributes = attributes
@@ -79,14 +79,14 @@ public class User
         string? displayName, 
         string email, 
         string? bio, 
-        LanguageCode? languageCode,
+        LanguageCode languageCode,
         UserAttributes? attributes)
     {
         Username = username;
         DisplayName = displayName;
         Email = email;
         Bio = bio;
-        LanguageCode = languageCode ?? LanguageCode;
+        LanguageCode = languageCode;
         Attributes = attributes;
         UpdatedAt = DateTime.UtcNow;
     }

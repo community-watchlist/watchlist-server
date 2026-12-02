@@ -79,5 +79,7 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
             attributesBuilder.Property(x => x.Website).HasJsonPropertyName("website");
             attributesBuilder.Property(x => x.Location).HasJsonPropertyName("location");
         });
+        
+        builder.HasQueryFilter(x => x.DeletedAt == null);
     }
 }

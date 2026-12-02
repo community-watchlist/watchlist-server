@@ -45,4 +45,19 @@ public sealed class WatchlistItemStatus : ValueObject
     {
         yield return Value;
     }
+    
+    private static IEnumerable<WatchlistItemStatus> AllowedStatuses
+    {
+        get
+        {
+            yield return Watching;
+            yield return Completed;
+            yield return OnHold;
+            yield return Dropped;
+            yield return Planned;
+        }
+    }
+
+    public static bool Contains(string? value)
+        => AllowedStatuses.Any(x => x.ToString() == value);
 }

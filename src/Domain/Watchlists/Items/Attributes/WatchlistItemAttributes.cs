@@ -17,6 +17,9 @@ public class WatchlistItemAttributes
         DateTime? startedAt, 
         DateTime? finishedAt)
     => new(startedAt, finishedAt);
+    
+    public static WatchlistItemAttributes Empty()
+        => new(null, null);
 
     public void Update(
         DateTime? startedAt,
