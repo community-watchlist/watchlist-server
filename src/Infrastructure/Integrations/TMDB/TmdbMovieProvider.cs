@@ -10,6 +10,7 @@ namespace Infrastructure.Integrations.TMDB;
 public class TmdbMovieProvider(TmdbMovieHttpClient movieHttpClient, TmdbSearchHttpClient searchHttpClient)
     : IMovieProvider
 {
+    private const int QueryLimit = 20;
     private const string Provider = "tmdb";
     
     public async Task<IReadOnlyList<TitleMetadata>> GetPopular(CancellationToken cancellationToken)
@@ -20,7 +21,7 @@ public class TmdbMovieProvider(TmdbMovieHttpClient movieHttpClient, TmdbSearchHt
             return [];
 
         var results = new List<TitleMetadata>();
-        foreach (var item in response.Results)
+        foreach (var item in response.Results.Take(QueryLimit))
         {
             var ratingResponse = await movieHttpClient.GetReleaseDatesById(item.Id.ToString(), cancellationToken);
             var rating = ratingResponse == null 
@@ -40,7 +41,7 @@ public class TmdbMovieProvider(TmdbMovieHttpClient movieHttpClient, TmdbSearchHt
             return [];
 
         var results = new List<TitleMetadata>();
-        foreach (var item in response.Results)
+        foreach (var item in response.Results.Take(QueryLimit))
         {
             var ratingResponse = await movieHttpClient.GetReleaseDatesById(item.Id.ToString(), cancellationToken);
             var rating = ratingResponse == null 
@@ -60,7 +61,7 @@ public class TmdbMovieProvider(TmdbMovieHttpClient movieHttpClient, TmdbSearchHt
             return [];
 
         var results = new List<TitleMetadata>();
-        foreach (var item in response.Results)
+        foreach (var item in response.Results.Take(QueryLimit))
         {
             var ratingResponse = await movieHttpClient.GetReleaseDatesById(item.Id.ToString(), cancellationToken);
             var rating = ratingResponse == null 
@@ -80,7 +81,7 @@ public class TmdbMovieProvider(TmdbMovieHttpClient movieHttpClient, TmdbSearchHt
             return [];
 
         var results = new List<TitleMetadata>();
-        foreach (var item in response.Results)
+        foreach (var item in response.Results.Take(QueryLimit))
         {
             var ratingResponse = await movieHttpClient.GetReleaseDatesById(item.Id.ToString(), cancellationToken);
             var rating = ratingResponse == null 
