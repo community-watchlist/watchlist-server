@@ -3,11 +3,10 @@ using FluentValidation;
 
 namespace Application.Titles.Commands;
 
-public class SearchTitleWithProviderCommandValidator : AbstractValidator<SearchTitleWithProviderCommand>
+public class GetTopRatedTitlesWithProviderCommandValidator : AbstractValidator<GetTopRatedTitlesWithProviderCommand>
 {
-    public SearchTitleWithProviderCommandValidator()
+    public GetTopRatedTitlesWithProviderCommandValidator()
     {
-        RuleFor(x => x.Query).NotEmpty().MaximumLength(255);
         RuleFor(x => x.TitleType)
             .Must(TitleType.Contains)
             .WithMessage("Title type must be one of the allowed values");

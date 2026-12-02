@@ -11,7 +11,7 @@ using Unit = LanguageExt.Unit;
 
 namespace Application.Titles.Commands;
 
-public record SearchTitleWithProviderCommand : IRequest<Either<TitleException, IReadOnlyList<Title>>>
+public record GetSearchTitlesWithProviderCommand : IRequest<Either<TitleException, IReadOnlyList<Title>>>
 {
     public required string Query { get; init; }
     public required string TitleType { get; init; }
@@ -22,10 +22,10 @@ public class SearchTitleWithProviderCommandHandler(
     ITitlePosterRepository titlePosterRepository,
     IMovieProvider movieProvider,
     IAnimeProvider animeProvider)
-    : IRequestHandler<SearchTitleWithProviderCommand, Either<TitleException, IReadOnlyList<Title>>>
+    : IRequestHandler<GetSearchTitlesWithProviderCommand, Either<TitleException, IReadOnlyList<Title>>>
 {
     public async Task<Either<TitleException, IReadOnlyList<Title>>> Handle(
-        SearchTitleWithProviderCommand request,
+        GetSearchTitlesWithProviderCommand request,
         CancellationToken cancellationToken)
     {
         var titleType = TitleType.From(request.TitleType);
