@@ -1,10 +1,12 @@
-﻿using Application.Common.Interfaces.Integrations.Titles.Anime;
+﻿using Application.Common.Helpers.Slugs;
+using Application.Common.Interfaces.Integrations.Titles.Anime;
 using Application.Common.Interfaces.Integrations.Titles.Movies;
 using Application.Common.Interfaces.Repositories.Titles;
 using Application.Titles.Dtos;
 using Application.Titles.Exceptions;
 using Domain.Titles;
 using Domain.Titles.Poster;
+using Domain.Titles.Properties;
 using LanguageExt;
 using MediatR;
 using Unit = LanguageExt.Unit;
@@ -19,6 +21,7 @@ public record GetTopRatedTitlesWithProviderCommand : IRequest<Either<TitleExcept
 public class GetTopRatedTitlesWithProviderCommandHandler(
     ITitleRepository titleRepository,
     ITitlePosterRepository titlePosterRepository,
+    ITitlePropertiesRepository titlePropertiesRepository,
     IMovieProvider movieProvider,
     IAnimeProvider animeProvider)
     : IRequestHandler<GetTopRatedTitlesWithProviderCommand, Either<TitleException, IReadOnlyList<Title>>>
@@ -50,6 +53,13 @@ public class GetTopRatedTitlesWithProviderCommandHandler(
             
             _ => []
         };
+    }
+    
+    private async Task<string> CreateSlug(string title, CancellationToken cancellationToken)
+    {
+        var slug = SlugGenerator.Generate(title);
+        var titleSlugs = await titlePropertiesRepository.GetAllSlugs(slug, cancellationToken);
+        return SlugGenerator.GenerateWithNumber(title, titleSlugs);
     }
 
     private async Task<Either<TitleException, IReadOnlyList<Title>>> UpsertTitles(
@@ -85,6 +95,7 @@ public class GetTopRatedTitlesWithProviderCommandHandler(
         try
         {
             var title = TitleMetadata.ToDomainModel(titleMetadata);
+            var slug = await CreateSlug(title.OriginalTitle, cancellationToken);
             
             var newTitle = Title.New(
                 id: TitleId.New(),
@@ -97,6 +108,14 @@ public class GetTopRatedTitlesWithProviderCommandHandler(
                 fetchedAt: title.FetchedAt,
                 attributes: title.Attributes);
             
+            var titleProperties = TitleProperties.New(
+                id: TitlePropertiesId.New(),
+                titleId: title.Id,
+                slug: slug,
+                scoreAverage: null,
+                scoreCount: null,
+                views: null);
+
             return await titleRepository.Add(newTitle, cancellationToken);
             
         }
