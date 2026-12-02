@@ -33,7 +33,7 @@ public class RefreshTitleCommandHandler(
         CancellationToken cancellationToken)
     {
         var titleId = new TitleId(request.TitleId);
-        var title = titleRepository.GetById(titleId, null, cancellationToken);
+        var title = await titleRepository.GetById(titleId, null, cancellationToken);
 
         return await title.MatchAsync(
             async t =>
