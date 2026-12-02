@@ -30,6 +30,15 @@ public class UserRepository(ApplicationDbContext context) : IUserQueries, IUserR
             .FirstOrDefaultAsync(x => x.ClerkId == clerkId, cancellationToken);
         return entity ?? Option<User>.None;
     }
+    
+    public async Task<Option<User>> GetByClerkIdWithDeleted(string clerkId, CancellationToken cancellationToken)
+    {
+        var entity = await context.Users
+            .IgnoreQueryFilters()
+            .AsNoTracking()
+            .FirstOrDefaultAsync(x => x.ClerkId == clerkId, cancellationToken);
+        return entity ?? Option<User>.None;
+    }
 
     public async Task<Option<User>> GetByUsername(string username, CancellationToken cancellationToken)
     {
