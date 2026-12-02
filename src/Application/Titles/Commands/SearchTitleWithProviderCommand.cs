@@ -1,0 +1,201 @@
+﻿using Application.Common.Interfaces.Integrations.Titles.Anime;
+using Application.Common.Interfaces.Integrations.Titles.Movies;
+using Application.Common.Interfaces.Repositories.Titles;
+using Application.Titles.Dtos;
+using Application.Titles.Exceptions;
+using Domain.Titles;
+using Domain.Titles.Poster;
+using LanguageExt;
+using MediatR;
+using Unit = LanguageExt.Unit;
+
+namespace Application.Titles.Commands;
+
+public record SearchTitleWithProviderCommand : IRequest<Either<TitleException, IReadOnlyList<Title>>>
+{
+    public required string Query { get; init; }
+    public required string TitleType { get; init; }
+}
+
+public class SearchTitleWithProviderCommandHandler(
+    ITitleRepository titleRepository,
+    ITitlePosterRepository titlePosterRepository,
+    IMovieProvider movieProvider,
+    IAnimeProvider animeProvider)
+    : IRequestHandler<SearchTitleWithProviderCommand, Either<TitleException, IReadOnlyList<Title>>>
+{
+    public async Task<Either<TitleException, IReadOnlyList<Title>>> Handle(
+        SearchTitleWithProviderCommand request,
+        CancellationToken cancellationToken)
+    {
+        var titleType = TitleType.From(request.TitleType);
+        var titleMetadata = await GetSearchTitleMetadata(titleType, request.Query, cancellationToken);
+
+        return await UpsertTitles(titleMetadata, cancellationToken);
+    }
+    
+    private async Task<IReadOnlyList<TitleMetadata>> GetSearchTitleMetadata(
+        TitleType titleType,
+        string query,
+        CancellationToken cancellationToken)
+    {
+        return titleType switch
+        {
+            var type when type.Equals(TitleType.Movie)
+                => await movieProvider.GetBySearch(query, cancellationToken),
+
+            var type when type.Equals(TitleType.Anime)
+                => await animeProvider.GetBySearch(query, cancellationToken),
+
+            var type when type.Equals(TitleType.Series) 
+                => throw new NotImplementedException(), // TODO: implement series provider
+            
+            _ => []
+        };
+    }
+
+    private async Task<Either<TitleException, IReadOnlyList<Title>>> UpsertTitles(
+        IReadOnlyList<TitleMetadata> titleMetadata,
+        CancellationToken cancellationToken)
+    {
+        List<Either<TitleException, Title>> resultTitles = []; 
+        
+        foreach (var title in titleMetadata)
+        {
+            var existingTitle = 
+                await titleRepository.GetByExternalId(title.ExternalId, title.Provider, cancellationToken);
+
+            var changedTitle = await existingTitle.MatchAsync(
+                et => UpdateTitle(et, title, cancellationToken),
+                () => CreateTitle(title, cancellationToken));
+
+            await changedTitle.MatchAsync(
+                t => UpsertTitlePoster(t.Id, title.Poster, cancellationToken),
+                e => e);
+            
+            resultTitles.Add(changedTitle);
+        }
+        await titleRepository.SaveChanges(cancellationToken);
+        
+        return resultTitles.Sequence().Map(x => (IReadOnlyList<Title>)x.ToList());
+    }
+
+    private async Task<Either<TitleException, Title>> CreateTitle(
+        TitleMetadata titleMetadata,
+        CancellationToken cancellationToken)
+    {
+        try
+        {
+            var title = TitleMetadata.ToDomainModel(titleMetadata);
+            
+            var newTitle = Title.New(
+                id: TitleId.New(),
+                type: title.Type,
+                provider: title.Provider,
+                externalId: title.ExternalId,
+                originalTitle: title.OriginalTitle,
+                overview: title.Overview,
+                titleReleaseStatus: title.TitleReleaseStatus,
+                fetchedAt: title.FetchedAt,
+                attributes: title.Attributes);
+            
+            return await titleRepository.Add(newTitle, cancellationToken);
+            
+        }
+        catch (Exception exception)
+        {
+            throw new TitleUnhadledException(TitleId.Empty(), exception);
+        }
+    } 
+    
+    private async Task<Either<TitleException, Title>> UpdateTitle(
+        Title existingTitle,
+        TitleMetadata titleMetadata,
+        CancellationToken cancellationToken)
+    {
+        try
+        {
+            var title = TitleMetadata.ToDomainModel(titleMetadata);
+            
+            existingTitle.Update(
+                title.Type,
+                title.Provider,
+                title.ExternalId,
+                title.OriginalTitle,
+                title.Overview,
+                title.TitleReleaseStatus,
+                title.FetchedAt,
+                title.Attributes);
+            
+            return await titleRepository.Update(existingTitle, cancellationToken);
+        }
+        catch (Exception exception)
+        {
+            throw new TitleUnhadledException(TitleId.Empty(), exception);
+        }
+    } 
+    
+    private async Task<Either<TitleException, Unit>> UpsertTitlePoster(
+        TitleId titleId,
+        TitlePosterMetadata? titlePosterMetadata,
+        CancellationToken cancellationToken)
+    {
+        if (titlePosterMetadata == null)
+        {
+            return Unit.Default;
+        }
+        var poster = await titlePosterRepository.GetByTitleId(titleId, cancellationToken);
+
+        return await poster.MatchAsync(
+            p => UpdateTitlePoster(p, titlePosterMetadata, cancellationToken),
+            () => CreateTitlePoster(titleId, titlePosterMetadata, cancellationToken));
+    }
+    
+    private async Task<Either<TitleException, Unit>> CreateTitlePoster(
+        TitleId titleId,
+        TitlePosterMetadata titlePosterMetadata,
+        CancellationToken cancellationToken)
+    {
+        try
+        {
+            var titlePoster = TitlePoster.New(
+                TitlePosterId.New(),
+                titleId,
+                titlePosterMetadata.OriginalFilename,
+                titlePosterMetadata.Url);
+            
+            await titlePosterRepository.Add(titlePoster, cancellationToken);
+            return Unit.Default;
+        }
+        catch (Exception exception)
+        {
+            throw new TitleUnhadledException(titleId, exception);
+        }
+    }
+    
+    private async Task<Either<TitleException, Unit>> UpdateTitlePoster(
+        TitlePoster titlePoster,
+        TitlePosterMetadata titlePosterMetadata,
+        CancellationToken cancellationToken)
+    {
+        try
+        {
+            // Remove old image from the filesystem if present
+            if (File.Exists(titlePoster.FileUrl))
+            {
+                File.Delete(titlePoster.FileUrl);
+            }
+            
+            titlePoster.Update(
+                titlePosterMetadata.OriginalFilename,
+                titlePosterMetadata.Url);
+            
+            await titlePosterRepository.Update(titlePoster, cancellationToken);
+            return Unit.Default;
+        }
+        catch (Exception exception)
+        {
+            throw new TitleUnhadledException(titlePoster.TitleId, exception);
+        }
+    }
+}
