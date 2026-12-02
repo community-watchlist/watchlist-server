@@ -2,6 +2,7 @@
 using Application.Common.Interfaces.Integrations.Titles.Movies;
 using Application.Common.Interfaces.Repositories.Genres;
 using Application.Common.Interfaces.Repositories.Titles;
+using Application.Common.Interfaces.Repositories.Users;
 using Application.Genres.Dtos;
 using Application.Titles.Dtos;
 using Application.Titles.Exceptions;
@@ -25,6 +26,8 @@ public class GetTitleWithProviderCommandHandler(
     ITitlePosterRepository titlePosterRepository,
     IGenreRepository genreRepository,
     ITitleGenreRepository titleGenreRepository,
+    ITitlePropertiesRepository titlePropertiesRepository,
+    IUserScoreTitleRepository userScoreTitleRepository,
     IMovieProvider movieProvider,
     IAnimeProvider animeProvider)
     : IRequestHandler<GetTitleWithProviderCommand, Either<TitleException, Title>>
@@ -95,6 +98,8 @@ public class GetTitleWithProviderCommandHandler(
                 parsedTitle.FetchedAt,
                 parsedTitle.Attributes);
 
+            await UpdateTitleProperties(title.Id, cancellationToken);
+
             var updatedTitle = await titleRepository.Update(title, cancellationToken);
             await titleRepository.SaveChanges(cancellationToken);
             return updatedTitle;
@@ -103,6 +108,34 @@ public class GetTitleWithProviderCommandHandler(
         {
             throw new TitleUnhadledException(title.Id, exception);
         }
+    }
+
+    private async Task<Either<TitleException, Unit>> UpdateTitleProperties(
+        TitleId titleId,
+        CancellationToken cancellationToken)
+    {
+        var titleProperties = await titlePropertiesRepository.GetByTitleId(titleId, cancellationToken);
+        var userScores = await userScoreTitleRepository.GetByTitleId(titleId, cancellationToken);
+        return await titleProperties.MatchAsync(async tp =>
+            {
+                try
+                {
+                    tp.Update(
+                        slug: tp.Slug,
+                        scoreAverage: userScores.Average(score => score.Score),
+                        userScores.Count,
+                        tp.Views
+                        );
+
+                    await titlePropertiesRepository.Update(tp, cancellationToken);
+                    return Unit.Default;
+                }
+                catch (Exception exception)
+                {
+                    throw new TitleUnhadledException(titleId, exception);
+                }
+            },
+            () => Unit.Default);
     }
 
     private async Task<Either<TitleException, Unit>> UpsertTitlePoster(

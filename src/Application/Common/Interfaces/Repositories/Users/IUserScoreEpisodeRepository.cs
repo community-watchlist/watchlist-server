@@ -11,6 +11,7 @@ public interface IUserScoreEpisodeRepository
         UserId userId,
         EpisodeId episodeId,
         CancellationToken cancellationToken);
+    Task<IReadOnlyList<UserScoreEpisode>> GetAllByEpisodeId(EpisodeId episodeId, CancellationToken cancellationToken);
     Task<UserScoreEpisode> Add(UserScoreEpisode userScoreEpisode, CancellationToken cancellationToken);
     Task<UserScoreEpisode> Update(UserScoreEpisode userScoreEpisode, CancellationToken cancellationToken);
     Task Delete(UserScoreEpisode userScoreEpisode, CancellationToken cancellationToken);
