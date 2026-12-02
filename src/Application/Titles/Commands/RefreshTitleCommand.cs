@@ -54,7 +54,7 @@ public class RefreshTitleCommandHandler(
             var type when type.Equals(TitleType.Anime)
                 => await animeProvider.GetAnimeById(externalId, provider, cancellationToken),
 
-            var type when type.Equals(TitleType.Movie) 
+            var type when type.Equals(TitleType.Series) 
                 => throw new NotImplementedException(), // TODO: implement series provider
             
             _ => null
@@ -68,35 +68,18 @@ public class RefreshTitleCommandHandler(
     {
         try
         {
-            var attributes = TitleAttributes.New(
-                titleMetadata.Rating,
-                titleMetadata.BackdropImageUrl,
-                titleMetadata.OriginalLanguage,
-                titleMetadata.ExternalScore,
-                titleMetadata.ExternalScoreCount,
-                titleMetadata.ReleaseDate,
-                titleMetadata.ExternalPopularity,
-                titleMetadata.Runtime,
-                titleMetadata.Episodes,
-                titleMetadata.MediaType,
-                titleMetadata.AverageRuntime,
-                titleMetadata.Aired,
-                titleMetadata.Broadcast,
-                titleMetadata.AlternativeLinks,
-                titleMetadata.SocialLinks,
-                titleMetadata.StreamingLinks,
-                titleMetadata.Relations
-            );
-
+            var parsedTitle = TitleDetailsMetadata.ToDomainModel(titleMetadata);
+            
             title.Update(
                 title.Type,
-                titleMetadata.Provider,
-                titleMetadata.ExternalId,
-                titleMetadata.OriginalTitle,
-                titleMetadata.Overview,
-                titleMetadata.TitleReleaseStatus,
-                titleMetadata.FetchedAt,
-                attributes);
+                parsedTitle.Provider,
+                parsedTitle.ExternalId,
+                parsedTitle.OriginalTitle,
+                parsedTitle.Overview,
+                parsedTitle.TitleReleaseStatus,
+                parsedTitle.FetchedAt,
+                parsedTitle.Attributes);
+            
 
             var updatedTitle = await titleRepository.Update(title, cancellationToken);
             await titleRepository.SaveChanges(cancellationToken);

@@ -18,4 +18,34 @@ public record TitleMetadata(
     int? ExternalScoreCount,
     DateTime? ReleaseDate,
     int? Episodes,
-    string? MediaType);
+    string? MediaType)
+{
+    public static Title ToDomainModel(TitleMetadata metadata)
+        => Title.New(
+            id: TitleId.New(),
+            type: metadata.Type,
+            provider: metadata.Provider,
+            externalId: metadata.ExternalId,
+            originalTitle: metadata.OriginalTitle,
+            overview: metadata.Overview,
+            titleReleaseStatus: metadata.TitleReleaseStatus,
+            fetchedAt: metadata.FetchedAt,
+            attributes: TitleAttributes.New(
+                rating: metadata.Rating,
+                backdropImageUrl: null,
+                originalLanguage: metadata.OriginalLanguage,
+                externalScore: metadata.ExternalScore,
+                externalScoreCount: metadata.ExternalScoreCount,
+                releaseDate: metadata.ReleaseDate,
+                externalPopularity: null,
+                runtime: null,
+                episodes: metadata.Episodes,
+                mediaType: metadata.MediaType,
+                averageRuntime: null,
+                aired: null,
+                broadcast: null,
+                alternativeLinks: null,
+                socialLinks: null,
+                streamingLinks: null,
+                relations: null));
+}
