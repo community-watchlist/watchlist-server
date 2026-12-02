@@ -29,8 +29,5 @@ public class TitlePosterConfiguration : IEntityTypeConfiguration<TitlePoster>
         builder.Property(x => x.OriginalFileName)
             .HasColumnType("varchar(255)")
             .IsRequired();
-        
-        builder.HasIndex(x => x.OriginalFileName)
-            .IsUnique();
     }
 }

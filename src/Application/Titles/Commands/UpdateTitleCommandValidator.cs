@@ -7,7 +7,7 @@ public class UpdateTitleCommandValidator : AbstractValidator<UpdateTitleCommand>
 {
     public UpdateTitleCommandValidator()
     {
-        RuleFor(x => x.TitleId).NotNull().NotEmpty();
+        RuleFor(x => x.TitleId).NotEmpty();
         RuleFor(c => c.TitleType)
             .Must(TitleType.Contains)
             .WithMessage("Title type must be one of the allowed values");

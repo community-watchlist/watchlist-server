@@ -6,7 +6,6 @@ public class RefreshTitleCommandValidator : AbstractValidator<RefreshTitleComman
 {
     public RefreshTitleCommandValidator()
     {
-        RuleFor(x => x.TitleId)
-            .NotEmpty();
+        RuleFor(x => x.TitleId).NotEmpty();
     }
 }

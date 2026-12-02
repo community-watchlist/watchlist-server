@@ -6,7 +6,6 @@ public class DeleteTitleCommandValidator : AbstractValidator<DeleteTitleCommand>
 {
     public DeleteTitleCommandValidator()
     {
-        RuleFor(x => x.TitleId)
-            .NotEmpty();
+        RuleFor(x => x.TitleId).NotEmpty();
     }
 }
