@@ -6,8 +6,8 @@ using Scalar.AspNetCore;
 
 
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.SetupServices();
-builder.Services.AddAuthServices(builder.Configuration);
+builder.Services.SetupServices(builder.Configuration);
+builder.Services.AddAuthServices(builder.Configuration, builder.Environment);
 builder.Services.AddApplicationServices();
 builder.Services.AddInfrastructureServices(builder.Configuration);
 builder.Services.AddEndpointsApiExplorer();
