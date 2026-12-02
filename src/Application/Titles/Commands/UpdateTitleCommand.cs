@@ -85,7 +85,7 @@ public class UpdateTitleCommandHandler(ITitleRepository titleRepository)
                 originalTitle: request.OriginalTitle,
                 overview: request.Overview,
                 titleReleaseStatus: titleReleaseStatus,
-                fetchedAt: DateTime.UtcNow,
+                fetchedAt: title.FetchedAt,
                 attributes: attributes);
             
             var updatedTitle = await titleRepository.Update(title, cancellationToken);

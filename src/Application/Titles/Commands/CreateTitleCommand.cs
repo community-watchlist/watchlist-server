@@ -65,7 +65,7 @@ public class CreateTitleCommandHandler(
                 originalTitle: request.OriginalTitle,
                 overview: request.Overview,
                 titleReleaseStatus: titleReleaseStatus,
-                fetchedAt: DateTime.UtcNow,
+                fetchedAt: null,
                 attributes: null);
 
             var titleProperties = TitleProperties.New(
