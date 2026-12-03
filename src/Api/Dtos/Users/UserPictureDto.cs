@@ -12,8 +12,8 @@ public record UserPictureDto(
             Id: picture.Id.Value,
             OriginalFileName: picture.OriginalFileName,
             FileUrl: picture.FileUrl);
-    
-    public record UpdateUserPictureDto(
-        string OriginalFileName,
-        string FileUrl);
 }
+
+public record UpdateUserPictureDto(
+    string OriginalFileName,
+    string FileUrl);

@@ -12,8 +12,8 @@ public record UserBannerDto(
             Id: banner.Id.Value,
             OriginalFileName: banner.OriginalFileName,
             FileUrl: banner.FileUrl);
-    
-    public record UpdateUserBannerDto(
-        string OriginalFileName,
-        string FileUrl);
 }
+
+public record UpdateUserBannerDto(
+    string OriginalFileName,
+    string FileUrl);

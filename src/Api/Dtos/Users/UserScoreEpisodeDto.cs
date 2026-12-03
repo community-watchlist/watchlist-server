@@ -12,6 +12,6 @@ public record UserScoreEpisodeDto(
             UserId: score.UserId.Value,
             EpisodeId: score.EpisodeId.Value,
             Score: score.Score);
-
-    public record UpdateUserScoreEpisodeDto(float Score);
 }
+
+public record UpdateUserScoreEpisodeDto(float Score);

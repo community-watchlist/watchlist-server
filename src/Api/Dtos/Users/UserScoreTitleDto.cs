@@ -12,6 +12,6 @@ public record UserScoreTitleDto(
             UserId: score.UserId.Value,
             TitleId: score.TitleId.Value,
             Score: score.Score);
-
-    public record UpdateUserScoreTitleDto(float Score);
 }
+
+public record UpdateUserScoreTitleDto(float Score);
