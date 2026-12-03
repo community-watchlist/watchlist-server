@@ -5,6 +5,8 @@ using Application.Common.Interfaces.Queries.Users;
 using Application.Users.Commands;
 using Application.Users.Commands.Banner;
 using Application.Users.Commands.Picture;
+using Application.Users.Commands.UserScores.UserScoreEpisodes;
+using Application.Users.Commands.UserScores.UserScoreTitles;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -18,7 +20,7 @@ public class UsersController(
     ISender sender,
     IUserQueries userQueries) : ControllerBase
 {
-    [Tags("User")]
+    [Tags("Users")]
     [HttpGet("me")]
     public async Task<ActionResult<UserDto>> GetMe(CancellationToken cancellationToken)
     {
@@ -30,7 +32,7 @@ public class UsersController(
             () => NotFound());
     }
 
-    [Tags("User")]
+    [Tags("Users")]
     [HttpPut("me")]
     public async Task<ActionResult<UserDto>> UpdateMe(
         [FromBody] UpdateUserDto request,
@@ -58,7 +60,7 @@ public class UsersController(
             e => e.ToObjectResult());
     }
     
-    [Tags("User")]
+    [Tags("Users")]
     [HttpDelete("me")]
     public async Task<IActionResult> DeleteMe(CancellationToken cancellationToken)
     {
@@ -72,7 +74,7 @@ public class UsersController(
             e => e.ToObjectResult());
     }
 
-    [Tags("User Picture")]
+    [Tags("User Pictures")]
     [HttpPut("me/picture")]
     public async Task<ActionResult<UserPictureDto>> UpdatePicture(
         [FromBody] UserPictureDto.UpdateUserPictureDto request,
@@ -94,7 +96,7 @@ public class UsersController(
             e => e.ToObjectResult());
     }
     
-    [Tags("User Picture")]
+    [Tags("User Pictures")]
     [HttpDelete("me/picture")]
     public async Task<IActionResult> DeletePicture(CancellationToken cancellationToken)
     {
@@ -108,7 +110,7 @@ public class UsersController(
             e => e.ToObjectResult());
     }
 
-    [Tags("User Banner")]
+    [Tags("User Banners")]
     [HttpPut("me/banner")]
     public async Task<ActionResult<UserBannerDto>> UpdateBanner(
         [FromBody] UserBannerDto.UpdateUserBannerDto request,
@@ -130,7 +132,7 @@ public class UsersController(
             e => e.ToObjectResult());
     }
 
-    [Tags("User Banner")]
+    [Tags("User Banners")]
     [HttpDelete("me/banner")]
     public async Task<IActionResult> DeleteBanner(CancellationToken cancellationToken)
     {
@@ -144,7 +146,7 @@ public class UsersController(
             e => e.ToObjectResult());
     }
 
-    [Tags("User")]
+    [Tags("Users")]
     [AllowAnonymous]
     [HttpGet("{username}")]
     public async Task<ActionResult<UserDto>> GetByUsername(
@@ -156,5 +158,91 @@ public class UsersController(
         return user.Match<ActionResult<UserDto>>(
             u => UserDto.FromDomainModel(u),
             () => NotFound());
+    }
+    
+    [Tags("UserTitleScores")]
+    [HttpPut("me/scores/title/{id:guid}")]
+    public async Task<ActionResult<UserScoreTitleDto>> UpdateTitleScore(
+        [FromRoute] Guid id,
+        [FromBody] UserScoreTitleDto.UpdateUserScoreTitleDto request,
+        CancellationToken cancellationToken)
+    {
+        var userId = HttpContext.GetUserId();
+
+        var input = new UpdateUserScoreTitleCommand
+        {
+            UserId = userId.Value,
+            TitleId = id,
+            Score = request.Score
+        };
+
+        var result = await sender.Send(input, cancellationToken);
+
+        return result.Match<ActionResult<UserScoreTitleDto>>(
+            score => UserScoreTitleDto.FromDomainModel(score),
+            e => e.ToObjectResult());
+    }
+
+    [Tags("UserTitleScores")]
+    [HttpDelete("me/scores/title/{id:guid}")]
+    public async Task<IActionResult> DeleteTitleScore(
+        [FromRoute] Guid id,
+        CancellationToken cancellationToken)
+    {
+        var userId = HttpContext.GetUserId();
+        var input = new DeleteUserScoreTitleCommand
+        {
+            UserId = userId.Value,
+            TitleId = id
+        };
+
+        var result = await sender.Send(input, cancellationToken);
+
+        return result.Match<IActionResult>(
+            _ => NoContent(),
+            e => e.ToObjectResult());
+    }
+
+    [Tags("UserEpisodeScores")]
+    [HttpPut("me/scores/episode/{id:guid}")]
+    public async Task<ActionResult<UserScoreEpisodeDto>> UpdateEpisodeScore(
+        [FromRoute] Guid id,
+        [FromBody] UserScoreEpisodeDto.UpdateUserScoreEpisodeDto request,
+        CancellationToken cancellationToken)
+    {
+        var userId = HttpContext.GetUserId();
+
+        var input = new UpdateUserScoreEpisodeCommand
+        {
+            UserId = userId.Value,
+            EpisodeId = id,
+            Score = request.Score
+        };
+
+        var result = await sender.Send(input, cancellationToken);
+
+        return result.Match<ActionResult<UserScoreEpisodeDto>>(
+            score => UserScoreEpisodeDto.FromDomainModel(score),
+            e => e.ToObjectResult());
+    }
+
+    [Tags("UserEpisodeScores")]
+    [HttpDelete("me/scores/episode/{id:guid}")]
+    public async Task<IActionResult> DeleteEpisodeScore(
+        [FromRoute] Guid id,
+        CancellationToken cancellationToken)
+    {
+        var userId = HttpContext.GetUserId();
+        var input = new DeleteUserScoreEpisodeCommand
+        {
+            UserId = userId.Value,
+            EpisodeId = id
+        };
+
+        var result = await sender.Send(input, cancellationToken);
+
+        return result.Match<IActionResult>(
+            _ => NoContent(),
+            e => e.ToObjectResult());
     }
 }
