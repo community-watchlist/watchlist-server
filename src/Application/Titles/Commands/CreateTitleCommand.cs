@@ -2,6 +2,7 @@
 using Application.Common.Interfaces.Repositories.Titles;
 using Application.Titles.Exceptions;
 using Domain.Titles;
+using Domain.Titles.Attributes;
 using Domain.Titles.Properties;
 using LanguageExt;
 using MediatR;
@@ -66,7 +67,7 @@ public class CreateTitleCommandHandler(
                 overview: request.Overview,
                 titleReleaseStatus: titleReleaseStatus,
                 fetchedAt: null,
-                attributes: null);
+                attributes: TitleAttributes.Empty());
 
             var titleProperties = TitleProperties.New(
                 id: TitlePropertiesId.New(),
