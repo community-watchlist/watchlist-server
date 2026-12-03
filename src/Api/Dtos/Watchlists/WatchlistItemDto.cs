@@ -13,7 +13,7 @@ public record WatchlistItemDto(
     string? Notes,
     DateTime CreatedAt,
     DateTime? UpdatedAt,
-    WatchlistItemDto.WatchlistItemAttributesDto? Attributes)
+    WatchlistItemAttributesDto? Attributes)
 {
     public static WatchlistItemDto FromDomainModel(WatchlistItem item)
         => new(
@@ -30,30 +30,32 @@ public record WatchlistItemDto(
                 ? WatchlistItemAttributesDto.FromDomainModel(item.Attributes)
                 : null);
 
-    public record WatchlistItemAttributesDto(
-        DateTime? StartedAt,
-        DateTime? FinishedAt)
-    {
-        public static WatchlistItemAttributesDto FromDomainModel(WatchlistItemAttributes attributes)
-            => new(
-                StartedAt: attributes.StartedAt,
-                FinishedAt: attributes.FinishedAt);
-    }
-
-    public record CreateWatchlistItemDto(
-        Guid TitleId,
-        string Status,
-        int? Progress,
-        string? Tags,
-        string? Notes,
-        DateTime? StartedAt,
-        DateTime? FinishedAt);
-
-    public record UpdateWatchlistItemDto(
-        string Status,
-        int? Progress,
-        string? Tags,
-        string? Notes,
-        DateTime? StartedAt,
-        DateTime? FinishedAt);
+   
 }
+
+public record WatchlistItemAttributesDto(
+    DateTime? StartedAt,
+    DateTime? FinishedAt)
+{
+    public static WatchlistItemAttributesDto FromDomainModel(WatchlistItemAttributes attributes)
+        => new(
+            StartedAt: attributes.StartedAt,
+            FinishedAt: attributes.FinishedAt);
+}
+
+public record CreateWatchlistItemDto(
+    Guid TitleId,
+    string Status,
+    int? Progress,
+    string? Tags,
+    string? Notes,
+    DateTime? StartedAt,
+    DateTime? FinishedAt);
+
+public record UpdateWatchlistItemDto(
+    string Status,
+    int? Progress,
+    string? Tags,
+    string? Notes,
+    DateTime? StartedAt,
+    DateTime? FinishedAt);  

@@ -14,8 +14,8 @@ public record WatchlistBannerDto(
             WatchlistId: banner.WatchlistId.Value,
             OriginalFileName: banner.OriginalFileName,
             FileUrl: banner.FileUrl);
-
-    public record UpdateWatchlistBannerDto(
-        string OriginalFileName,
-        string FileUrl);
 }
+
+public record UpdateWatchlistBannerDto(
+    string OriginalFileName,
+    string FileUrl);

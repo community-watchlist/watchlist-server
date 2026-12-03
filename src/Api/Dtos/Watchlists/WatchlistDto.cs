@@ -18,6 +18,6 @@ public record WatchlistDto(
             Banner: watchlist.Banner is not null
                 ? WatchlistBannerDto.FromDomainModel(watchlist.Banner)
                 : null);
-
-    public record UpdateWatchlistDto(bool IsPublic);
 }
+
+public record UpdateWatchlistDto(bool IsPublic);
