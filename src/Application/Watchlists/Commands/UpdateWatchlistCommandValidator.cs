@@ -6,8 +6,8 @@ public class UpdateWatchlistCommandValidator : AbstractValidator<UpdateWatchlist
 {
     public UpdateWatchlistCommandValidator()
     {
-        RuleFor(x => x.WatchlistId)
+        RuleFor(x => x.UserId)
             .NotEmpty()
-            .WithMessage("Watchlist Id is required");
+            .WithMessage("User Id is required");
     }
 }

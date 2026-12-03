@@ -1,5 +1,6 @@
 using Application.Common.Interfaces.Repositories.Watchlists;
 using Application.Watchlists.Exceptions;
+using Domain.Users;
 using Domain.Watchlists;
 using LanguageExt;
 using MediatR;
@@ -8,7 +9,7 @@ namespace Application.Watchlists.Commands;
 
 public record UpdateWatchlistCommand : IRequest<Either<WatchlistException, Watchlist>>
 {
-    public required Guid WatchlistId { get; init; }
+    public required Guid UserId { get; init; }
     public required bool IsPublic { get; init; }
 }
 
@@ -19,12 +20,12 @@ public class UpdateWatchlistCommandHandler(IWatchlistRepository watchlistReposit
         UpdateWatchlistCommand request,
         CancellationToken cancellationToken)
     {
-        var watchlistId = new WatchlistId(request.WatchlistId);
+        var userId = new UserId(request.UserId);
 
-        var existingWatchlist = await watchlistRepository.GetById(watchlistId, cancellationToken);
+        var existingWatchlist = await watchlistRepository.GetByUserId(userId, cancellationToken);
         return await existingWatchlist.MatchAsync(
             watchlist => UpdateEntity(watchlist, request, cancellationToken),
-            () => new WatchlistNotFoundException(watchlistId));
+            () => new WatchlistUnhandledException(WatchlistId.Empty()));
     }
 
     private async Task<Either<WatchlistException, Watchlist>> UpdateEntity(
