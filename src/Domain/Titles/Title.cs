@@ -21,6 +21,8 @@ public class Title
     public DateTime? FetchedAt { get; private set; }
     public TitleAttributes? Attributes { get; private set; }
 
+    public bool IsStale => FetchedAt == null || FetchedAt < DateTime.UtcNow.AddDays(-1);
+    public bool IsDetailed => Attributes != null && Attributes.BackdropImageUrl != null;
     public TitleProperties? Properties { get; } = null;
     public TitlePoster? Poster { get; } = null;
     public ICollection<TitleGenre>? TitleGenres { get; } = null;
@@ -56,7 +58,7 @@ public class Title
         string externalId,
         string originalTitle,
         string? overview,
-        TitleReleaseStatus? releaseStatus,
+        TitleReleaseStatus? titleReleaseStatus,
         DateTime? fetchedAt,
         TitleAttributes? attributes)
         => new(
@@ -66,7 +68,7 @@ public class Title
             externalId,
             originalTitle,
             overview,
-            releaseStatus ?? TitleReleaseStatus.NotYetReleased,
+            titleReleaseStatus ?? TitleReleaseStatus.NotYetReleased,
             fetchedAt,
             DateTime.UtcNow)
         {

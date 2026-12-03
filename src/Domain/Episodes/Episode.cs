@@ -20,6 +20,7 @@ public class Episode
     public DateTime? FetchedAt { get; private set; }
     public EpisodeAttributes? Attributes { get; private set; }
 
+    public bool IsStale => FetchedAt == null || FetchedAt < DateTime.UtcNow.AddDays(-1);
     public Title? Title { get; } = null;
     public EpisodeProperties? EpisodeProperties { get; } = null;
     public ICollection<EpisodeTranslation>? EpisodeTranslations { get; } = null;

@@ -13,7 +13,9 @@ public class JikanAnimeProvider(
     JikanTopHttpClient topHttpClient)
     : IAnimeProvider
 {
+    private const int QueryLimit = 20;
     private const string Provider = "jikan-edge";
+    
     
     public async Task<IReadOnlyList<TitleMetadata>> GetCurrentSeason(CancellationToken cancellationToken)
     {
@@ -22,7 +24,7 @@ public class JikanAnimeProvider(
         if (response == null)
             return [];
         
-        return response.Data.Select(AnimeSeasonApiResponseData.ToMetadata).ToList();
+        return response.Data.Select(AnimeSeasonApiResponseData.ToMetadata).Take(QueryLimit).ToList();
     }
 
     public async Task<IReadOnlyList<TitleMetadata>> GetAnimeBySeason(string year, string season, CancellationToken cancellationToken)
@@ -32,7 +34,7 @@ public class JikanAnimeProvider(
         if (response == null)
             return [];
         
-        return response.Data.Select(AnimeSeasonApiResponseData.ToMetadata).ToList();
+        return response.Data.Select(AnimeSeasonApiResponseData.ToMetadata).Take(QueryLimit).ToList();
     }
 
     public async Task<IReadOnlyList<TitleMetadata>> GetTopRated(CancellationToken cancellationToken)
@@ -42,7 +44,7 @@ public class JikanAnimeProvider(
         if (response == null)
             return [];
         
-        return response.Data.Select(AnimeTopApiResponseData.ToMetadata).ToList();
+        return response.Data.Select(AnimeTopApiResponseData.ToMetadata).Take(QueryLimit).ToList();
     }
 
     public async Task<IReadOnlyList<TitleMetadata>> GetUpcomingSeason(CancellationToken cancellationToken)
@@ -52,7 +54,7 @@ public class JikanAnimeProvider(
         if (response == null)
             return [];
         
-        return response.Data.Select(AnimeSeasonApiResponseData.ToMetadata).ToList();
+        return response.Data.Select(AnimeSeasonApiResponseData.ToMetadata).Take(QueryLimit).ToList();
     }
 
     public async Task<IReadOnlyList<TitleMetadata>> GetBySearch(string query, CancellationToken cancellationToken)
@@ -62,7 +64,7 @@ public class JikanAnimeProvider(
         if (response == null)
             return [];
         
-        return response.Data.Select(AnimeSearchApiResponseData.ToMetadata).ToList();
+        return response.Data.Select(AnimeSearchApiResponseData.ToMetadata).Take(QueryLimit).ToList();
     }
 
     public async Task<Option<TitleDetailsMetadata>> GetAnimeById(string animeId, string provider, CancellationToken cancellationToken)
