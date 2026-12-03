@@ -6,9 +6,9 @@ public class UpdateWatchlistBannerCommandValidator : AbstractValidator<UpdateWat
 {
     public UpdateWatchlistBannerCommandValidator()
     {
-        RuleFor(x => x.WatchlistId)
+        RuleFor(x => x.UserId)
             .NotEmpty()
-            .WithMessage("Watchlist Id is required");
+            .WithMessage("User Id is required");
         RuleFor(x => x.OriginalFileName)
             .NotEmpty()
             .MaximumLength(255);

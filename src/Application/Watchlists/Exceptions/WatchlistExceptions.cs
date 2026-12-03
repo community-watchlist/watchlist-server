@@ -26,5 +26,5 @@ public class WatchlistItemNotFoundException(WatchlistId watchlistId, WatchlistIt
 public class WatchlistItemAlreadyExistsException(WatchlistId watchlistId, TitleId titleId)
     : WatchlistException(watchlistId, $"Title {titleId} already exists in watchlist {watchlistId}");
 
-public class WatchlistUnhandledException(WatchlistId watchlistId, Exception innerException)
+public class WatchlistUnhandledException(WatchlistId watchlistId, Exception? innerException = null)
     : WatchlistException(watchlistId, $"Unhandled exception for watchlist under id {watchlistId}", innerException);
