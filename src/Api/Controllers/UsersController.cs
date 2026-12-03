@@ -9,6 +9,7 @@ using Application.Users.Commands.Banner;
 using Application.Users.Commands.Picture;
 using Application.Users.Commands.UserScores.UserScoreEpisodes;
 using Application.Users.Commands.UserScores.UserScoreTitles;
+using Application.Watchlists.Commands;
 using Application.Watchlists.Commands.Banner;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
@@ -262,6 +263,27 @@ public class UsersController(
             () => NotFound());
     }
 
+    [Tags("Watchlists")]
+    [HttpPut("me/watchlist")]
+    public async Task<ActionResult<WatchlistDto>> UpdateMyWatchlist(
+        [FromBody] UpdateWatchlistDto request,
+        CancellationToken cancellationToken)
+    {
+        var userId = HttpContext.GetUserId();
+
+        var input = new UpdateWatchlistCommand
+        {
+            UserId = userId.Value,
+            IsPublic = request.IsPublic
+        };
+
+        var result = await sender.Send(input, cancellationToken);
+
+        return result.Match<ActionResult<WatchlistDto>>(
+            w => WatchlistDto.FromDomainModel(w),
+            e => e.ToObjectResult());
+    }
+    
     [Tags("Watchlist Banners")]
     [HttpPut("me/watchlist/banner")]
     public async Task<ActionResult<WatchlistBannerDto>> UpdateWatchlistBanner(
