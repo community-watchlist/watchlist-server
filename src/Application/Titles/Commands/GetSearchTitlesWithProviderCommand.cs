@@ -8,6 +8,7 @@ using Domain.Titles;
 using Domain.Titles.Poster;
 using Domain.Titles.Properties;
 using LanguageExt;
+using LanguageExt.UnsafeValueAccess;
 using MediatR;
 using Unit = LanguageExt.Unit;
 
@@ -75,6 +76,12 @@ public class SearchTitleWithProviderCommandHandler(
             var existingTitle = 
                 await titleRepository.GetByExternalId(title.ExternalId, title.Provider, cancellationToken);
 
+            if (existingTitle.IsSome && !existingTitle.ValueUnsafe().IsStale)
+            {
+                resultTitles.Add(existingTitle.ValueUnsafe());
+                continue;
+            }
+            
             var changedTitle = await existingTitle.MatchAsync(
                 et => UpdateTitle(et, title, cancellationToken),
                 () => CreateTitle(title, cancellationToken));
@@ -118,8 +125,8 @@ public class SearchTitleWithProviderCommandHandler(
                 scoreCount: null,
                 views: null);
             
+            await titlePropertiesRepository.Add(titleProperties, cancellationToken);
             return await titleRepository.Add(newTitle, cancellationToken);
-            
         }
         catch (Exception exception)
         {
