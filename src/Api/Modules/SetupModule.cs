@@ -4,20 +4,23 @@ namespace Api.Modules;
 
 public static class SetupModule
 {
-    public static void SetupServices(this IServiceCollection services)
+    public static void SetupServices(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddControllers(options =>
             options.Filters.Add<ValidationExceptionFilter>());
-        services.AddCors();
+        AddCorsPolicy(services, configuration);
     }
-
-    private static void AddCors(this IServiceCollection services)
+    
+    private static void AddCorsPolicy(this IServiceCollection services, IConfiguration configuration)
     {
+        var allowedOrigins = configuration
+            .GetSection("Cors:AllowedOrigins")
+            .Get<string[]>() ?? [];
+
         services.AddCors(options =>
             options.AddDefaultPolicy(policy =>
-                policy.SetIsOriginAllowed(_ => true)
+                policy.WithOrigins(allowedOrigins)
                     .AllowAnyHeader()
-                    .AllowAnyMethod()
-                    .AllowCredentials()));
+                    .AllowAnyMethod()));
     }
 }
