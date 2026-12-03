@@ -6,6 +6,10 @@ public class DeleteWatchlistItemCommandValidator : AbstractValidator<DeleteWatch
 {
     public DeleteWatchlistItemCommandValidator()
     {
+        RuleFor(x => x.UserId)
+            .NotEmpty()
+            .WithMessage("User Id is required");
+        
         RuleFor(x => x.WatchlistItemId)
             .NotEmpty()
             .WithMessage("WatchlistItemId is required");

@@ -2,6 +2,7 @@ using Application.Common.Interfaces.Repositories.Titles;
 using Application.Common.Interfaces.Repositories.Watchlists;
 using Application.Watchlists.Exceptions;
 using Domain.Titles;
+using Domain.Users;
 using Domain.Watchlists;
 using Domain.Watchlists.Items;
 using Domain.Watchlists.Items.Attributes;
@@ -13,7 +14,7 @@ namespace Application.Watchlists.Commands.Items;
 
 public record CreateWatchlistItemCommand : IRequest<Either<WatchlistException, WatchlistItem>>
 {
-    public required Guid WatchlistId { get; init; }
+    public required Guid UserId { get; init; }
     public required Guid TitleId { get; init; }
     public required string Status { get; init; }
     public int? Progress { get; init; }
@@ -33,15 +34,15 @@ public class CreateWatchlistItemCommandHandler(
         CreateWatchlistItemCommand request,
         CancellationToken cancellationToken)
     {
-        var watchlistId = new WatchlistId(request.WatchlistId);
+        var userId = new UserId(request.UserId);
         var titleId = new TitleId(request.TitleId);
 
-        var existingWatchlist = await watchlistRepository.GetById(watchlistId, cancellationToken);
+        var existingWatchlist = await watchlistRepository.GetByUserId(userId, cancellationToken);
         return await existingWatchlist.MatchAsync(
             watchlist => CheckTitleExists(watchlist.Id, titleId, cancellationToken)
                 .BindAsync(_ => CheckDuplicate(watchlist.Id, titleId, cancellationToken))
                 .BindAsync(_ => CreateEntity(watchlist.Id, titleId, request, cancellationToken)),
-            () => new WatchlistNotFoundException(watchlistId));
+            () => new WatchlistUnhandledException(WatchlistId.Empty()));
     }
 
     private async Task<Either<WatchlistException, Unit>> CheckTitleExists(
