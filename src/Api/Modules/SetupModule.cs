@@ -8,6 +8,11 @@ public static class SetupModule
     {
         services.AddControllers(options =>
             options.Filters.Add<ValidationExceptionFilter>());
+        AddCorsPolicy(services, configuration);
+    }
+    
+    private static void AddCorsPolicy(this IServiceCollection services, IConfiguration configuration)
+    {
         var allowedOrigins = configuration
             .GetSection("Cors:AllowedOrigins")
             .Get<string[]>() ?? [];
