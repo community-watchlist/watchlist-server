@@ -1,12 +1,15 @@
 using Api.Dtos.Users;
+using Api.Dtos.Watchlists;
 using Api.Extensions;
 using Api.Modules.Errors;
 using Application.Common.Interfaces.Queries.Users;
+using Application.Common.Interfaces.Queries.Watchlists;
 using Application.Users.Commands;
 using Application.Users.Commands.Banner;
 using Application.Users.Commands.Picture;
 using Application.Users.Commands.UserScores.UserScoreEpisodes;
 using Application.Users.Commands.UserScores.UserScoreTitles;
+using Application.Watchlists.Commands.Banner;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -18,7 +21,8 @@ namespace Api.Controllers;
 [ApiController]
 public class UsersController(
     ISender sender,
-    IUserQueries userQueries) : ControllerBase
+    IUserQueries userQueries,
+    IWatchlistQueries watchlistQueries) : ControllerBase
 {
     [Tags("Users")]
     [HttpGet("me")]
@@ -77,7 +81,7 @@ public class UsersController(
     [Tags("User Pictures")]
     [HttpPut("me/picture")]
     public async Task<ActionResult<UserPictureDto>> UpdatePicture(
-        [FromBody] UserPictureDto.UpdateUserPictureDto request,
+        [FromBody] UpdateUserPictureDto request,
         CancellationToken cancellationToken)
     {
         var userId = HttpContext.GetUserId();
@@ -113,7 +117,7 @@ public class UsersController(
     [Tags("User Banners")]
     [HttpPut("me/banner")]
     public async Task<ActionResult<UserBannerDto>> UpdateBanner(
-        [FromBody] UserBannerDto.UpdateUserBannerDto request,
+        [FromBody] UpdateUserBannerDto request,
         CancellationToken cancellationToken)
     {
         var userId = HttpContext.GetUserId();
@@ -164,7 +168,7 @@ public class UsersController(
     [HttpPut("me/scores/title/{id:guid}")]
     public async Task<ActionResult<UserScoreTitleDto>> UpdateTitleScore(
         [FromRoute] Guid id,
-        [FromBody] UserScoreTitleDto.UpdateUserScoreTitleDto request,
+        [FromBody] UpdateUserScoreTitleDto request,
         CancellationToken cancellationToken)
     {
         var userId = HttpContext.GetUserId();
@@ -207,7 +211,7 @@ public class UsersController(
     [HttpPut("me/scores/episode/{id:guid}")]
     public async Task<ActionResult<UserScoreEpisodeDto>> UpdateEpisodeScore(
         [FromRoute] Guid id,
-        [FromBody] UserScoreEpisodeDto.UpdateUserScoreEpisodeDto request,
+        [FromBody] UpdateUserScoreEpisodeDto request,
         CancellationToken cancellationToken)
     {
         var userId = HttpContext.GetUserId();
@@ -245,4 +249,53 @@ public class UsersController(
             _ => NoContent(),
             e => e.ToObjectResult());
     }
+    
+    [Tags("Watchlists")]
+    [HttpGet("me/watchlist")]
+    public async Task<ActionResult<WatchlistDto>> GetWatchlist(CancellationToken cancellationToken)
+    {
+        var userId = HttpContext.GetUserId();
+        var watchlist = await watchlistQueries.GetByUserId(userId, cancellationToken);
+
+        return watchlist.Match<ActionResult<WatchlistDto>>(
+            w => WatchlistDto.FromDomainModel(w),
+            () => NotFound());
+    }
+
+    [Tags("Watchlist Banners")]
+    [HttpPut("me/watchlist/banner")]
+    public async Task<ActionResult<WatchlistBannerDto>> UpdateWatchlistBanner(
+        [FromBody] UpdateWatchlistBannerDto request,
+        CancellationToken cancellationToken)
+    {
+        var userId = HttpContext.GetUserId();
+
+        var input = new UpdateWatchlistBannerCommand
+        {
+            UserId = userId.Value,
+            OriginalFileName = request.OriginalFileName,
+            FileUrl = request.FileUrl
+        };
+        
+        var result = await sender.Send(input, cancellationToken);
+
+        return result.Match<ActionResult<WatchlistBannerDto>>(
+            w => WatchlistBannerDto.FromDomainModel(w),
+            e => e.ToObjectResult());
+    }
+    
+    [Tags("Watchlist Banners")]
+    [HttpDelete("me/watchlist/banner")]
+    public async Task<ActionResult> DeleteWatchlistBanner(CancellationToken cancellationToken)
+    {
+        var userId = HttpContext.GetUserId();
+        var input = new DeleteWatchlistBannerCommand { UserId = userId.Value };
+        
+        var result = await sender.Send(input, cancellationToken);
+        
+        return result.Match<ActionResult>(
+            _ => NoContent(),
+            e => e.ToObjectResult());
+    }
+
 }
