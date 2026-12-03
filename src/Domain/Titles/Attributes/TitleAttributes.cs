@@ -148,6 +148,20 @@ public class TitleAttributes
         StreamingLinks = streamingLinks;
         Relations = relations;
     }
+
+    public static TitleAttributes Empty()
+        => new(
+            TitleRating.NR,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null);
 }
 
 public class AiredData
