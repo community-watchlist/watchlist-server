@@ -36,6 +36,7 @@ public class DeleteUserCommandHandler(IUserRepository userRepository)
             user.SoftDelete();
         
             await userRepository.Update(user, cancellationToken);
+            await userRepository.SaveChanges(cancellationToken);
             return user;
         }
         catch(Exception exception)
