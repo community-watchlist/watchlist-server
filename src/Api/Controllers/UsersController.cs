@@ -23,7 +23,8 @@ namespace Api.Controllers;
 public class UsersController(
     ISender sender,
     IUserQueries userQueries,
-    IWatchlistQueries watchlistQueries) : ControllerBase
+    IWatchlistQueries watchlistQueries,
+    IWatchlistItemQueries watchlistItemQueries) : ControllerBase
 {
     [Tags("Users")]
     [HttpGet("me")]
@@ -319,5 +320,18 @@ public class UsersController(
             _ => NoContent(),
             e => e.ToObjectResult());
     }
+    
+    [Tags("Watchlist")]
+    [AllowAnonymous]
+    [HttpGet("{username}/watchlist")]
+    public async Task<ActionResult<WatchlistDto>> GetUserWatchlist(
+        [FromRoute] string username,
+        CancellationToken cancellationToken)
+    {
+        var watchlist = await watchlistQueries.GetByUsername(username, cancellationToken);
 
+        return watchlist.Match<ActionResult<WatchlistDto>>(
+            w => WatchlistDto.FromDomainModel(w),
+            () => NotFound());
+    }
 }
