@@ -56,4 +56,6 @@ public class TitleReleaseStatus : ValueObject
             yield return Finished;
         }
     }
+    
+    public static bool Contains(string value) => AllowedTypes.Any(x => x.Value == value);
 }

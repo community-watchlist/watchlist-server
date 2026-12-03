@@ -11,6 +11,7 @@ public interface IUserScoreTitleRepository
         UserId userid, 
         TitleId titleid, 
         CancellationToken cancellationToken);
+    Task<IReadOnlyList<UserScoreTitle>> GetByTitleId(TitleId titleid, CancellationToken cancellationToken);
     Task<UserScoreTitle> Add(UserScoreTitle userScoreTitle, CancellationToken cancellationToken);
     Task<UserScoreTitle> Update(UserScoreTitle userScoreTitle, CancellationToken cancellationToken);
     Task Delete(UserScoreTitle userScoreTitle, CancellationToken cancellationToken);
