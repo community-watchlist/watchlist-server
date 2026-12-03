@@ -18,6 +18,7 @@ public class UsersController(
     ISender sender,
     IUserQueries userQueries) : ControllerBase
 {
+    [Tags("User")]
     [HttpGet("me")]
     public async Task<ActionResult<UserDto>> GetMe(CancellationToken cancellationToken)
     {
@@ -29,6 +30,7 @@ public class UsersController(
             () => NotFound());
     }
 
+    [Tags("User")]
     [HttpPut("me")]
     public async Task<ActionResult<UserDto>> UpdateMe(
         [FromBody] UpdateUserDto request,
@@ -55,7 +57,8 @@ public class UsersController(
             u => UserDto.FromDomainModel(u),
             e => e.ToObjectResult());
     }
-
+    
+    [Tags("User")]
     [HttpDelete("me")]
     public async Task<IActionResult> DeleteMe(CancellationToken cancellationToken)
     {
@@ -69,6 +72,7 @@ public class UsersController(
             e => e.ToObjectResult());
     }
 
+    [Tags("User Picture")]
     [HttpPut("me/picture")]
     public async Task<ActionResult<UserPictureDto>> UpdatePicture(
         [FromBody] UserPictureDto.UpdateUserPictureDto request,
@@ -89,7 +93,8 @@ public class UsersController(
             p => UserPictureDto.FromDomainModel(p),
             e => e.ToObjectResult());
     }
-
+    
+    [Tags("User Picture")]
     [HttpDelete("me/picture")]
     public async Task<IActionResult> DeletePicture(CancellationToken cancellationToken)
     {
@@ -103,6 +108,7 @@ public class UsersController(
             e => e.ToObjectResult());
     }
 
+    [Tags("User Banner")]
     [HttpPut("me/banner")]
     public async Task<ActionResult<UserBannerDto>> UpdateBanner(
         [FromBody] UserBannerDto.UpdateUserBannerDto request,
@@ -124,6 +130,7 @@ public class UsersController(
             e => e.ToObjectResult());
     }
 
+    [Tags("User Banner")]
     [HttpDelete("me/banner")]
     public async Task<IActionResult> DeleteBanner(CancellationToken cancellationToken)
     {
@@ -137,6 +144,7 @@ public class UsersController(
             e => e.ToObjectResult());
     }
 
+    [Tags("User")]
     [AllowAnonymous]
     [HttpGet("{username}")]
     public async Task<ActionResult<UserDto>> GetByUsername(
