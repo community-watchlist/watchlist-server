@@ -1,9 +1,15 @@
+using Application.Common.Interfaces.Queries.Episodes;
 using Application.Common.Interfaces.Queries.Languages;
+using Application.Common.Interfaces.Queries.Titles;
 using Application.Common.Interfaces.Queries.Users;
 using Application.Common.Interfaces.Queries.Watchlists;
+using Application.Common.Interfaces.Repositories.Episodes;
+using Application.Common.Interfaces.Repositories.Titles;
 using Application.Common.Interfaces.Repositories.Users;
 using Application.Common.Interfaces.Repositories.Watchlists;
+using Infrastructure.Persistence.Repositories.Episodes;
 using Infrastructure.Persistence.Repositories.Languages;
+using Infrastructure.Persistence.Repositories.Titles;
 using Infrastructure.Persistence.Repositories.Users;
 using Infrastructure.Persistence.Repositories.Watchlists;
 using Infrastructure.Persistence.Seeders;
@@ -58,6 +64,29 @@ public static class ConfigurePersistenceServices
         services.AddScoped<WatchlistRepository>();
         services.AddScoped<IWatchlistQueries>(provider => provider.GetRequiredService<WatchlistRepository>());
         services.AddScoped<IWatchlistRepository>(provider => provider.GetRequiredService<WatchlistRepository>());
+        
+        services.AddScoped<WatchlistItemRepository>();
+        services.AddScoped<IWatchlistItemQueries>(provider => provider.GetRequiredService<WatchlistItemRepository>());
+        services.AddScoped<IWatchlistItemRepository>(provider => provider.GetRequiredService<WatchlistItemRepository>());
+
+        services.AddScoped<WatchlistBannerRepository>();
+        services.AddScoped<IWatchlistBannerRepository>(provider => provider.GetRequiredService<WatchlistBannerRepository>());
+        
+        services.AddScoped<UserScoreTitleRepository>();
+        services.AddScoped<IUserScoreTitleQueries>(provider => provider.GetRequiredService<UserScoreTitleRepository>());
+        services.AddScoped<IUserScoreTitleRepository>(provider => provider.GetRequiredService<UserScoreTitleRepository>());
+        
+        services.AddScoped<UserScoreEpisodeRepository>();
+        services.AddScoped<IUserScoreEpisodeQueries>(provider => provider.GetRequiredService<UserScoreEpisodeRepository>());
+        services.AddScoped<IUserScoreEpisodeRepository>(provider => provider.GetRequiredService<UserScoreEpisodeRepository>());
+
+        services.AddScoped<TitleRepository>();
+        services.AddScoped<ITitleQueries>(provider => provider.GetRequiredService<TitleRepository>());
+        services.AddScoped<ITitleRepository>(provider => provider.GetRequiredService<TitleRepository>());
+
+        services.AddScoped<EpisodeRepository>();
+        services.AddScoped<IEpisodeQueries>(provider => provider.GetRequiredService<EpisodeRepository>());
+        services.AddScoped<IEpisodeRepository>(provider => provider.GetRequiredService<EpisodeRepository>());
         
         //TODO add future repositories
     }
