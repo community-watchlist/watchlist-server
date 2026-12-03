@@ -11,6 +11,8 @@ using Application.Users.Commands.UserScores.UserScoreEpisodes;
 using Application.Users.Commands.UserScores.UserScoreTitles;
 using Application.Watchlists.Commands;
 using Application.Watchlists.Commands.Banner;
+using Application.Watchlists.Commands.Items;
+using Domain.Watchlists.Items;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -333,5 +335,106 @@ public class UsersController(
         return watchlist.Match<ActionResult<WatchlistDto>>(
             w => WatchlistDto.FromDomainModel(w),
             () => NotFound());
+    }
+    
+    [Tags("Watchlist Item")]
+    [HttpGet("me/watchlist/items")]
+    public async Task<ActionResult<IReadOnlyList<WatchlistItemDto>>> GetMyWatchlistItems(
+        CancellationToken cancellationToken)
+    {
+        var userId = HttpContext.GetUserId();
+        var items = await watchlistItemQueries.GetAllByUserId(userId, cancellationToken);
+    
+        return items.Select(WatchlistItemDto.FromDomainModel).ToList();
+    }
+
+    [Tags("Watchlist Item")]
+    [HttpGet("me/watchlist/items/{id:guid}")]
+    public async Task<ActionResult<WatchlistItemDto>> GetMyWatchlistItemById(
+        [FromRoute] Guid id,
+        CancellationToken cancellationToken)
+    {
+        var userId = HttpContext.GetUserId();
+        var item = await watchlistItemQueries.GetByIdAndUserId(new WatchlistItemId(id), userId, cancellationToken);
+    
+        return item.Match<ActionResult<WatchlistItemDto>>(
+            i => WatchlistItemDto.FromDomainModel(i),
+            () => NotFound());
+    }
+
+    [Tags("Watchlist Item")]
+    [HttpPost("me/watchlist/items")]
+    public async Task<ActionResult<WatchlistItemDto>> CreateMyWatchlistItem(
+        [FromBody] CreateWatchlistItemDto request,
+        CancellationToken cancellationToken)
+    {
+        var userId = HttpContext.GetUserId();
+
+        var input = new CreateWatchlistItemCommand
+        {
+            UserId = userId.Value,
+            TitleId = request.TitleId,
+            Status = request.Status,
+            Progress = request.Progress,
+            Tags = request.Tags,
+            Notes = request.Notes,
+            StartedAt = request.StartedAt,
+            FinishedAt = request.FinishedAt
+        };
+
+        var result = await sender.Send(input, cancellationToken);
+
+        return result.Match<ActionResult<WatchlistItemDto>>(
+            item => WatchlistItemDto.FromDomainModel(item),
+            e => e.ToObjectResult());
+    }
+    
+    [Tags("Watchlist Item")]
+    [HttpPut("me/watchlist/items/{id:guid}")]
+    public async Task<ActionResult<WatchlistItemDto>> UpdateMyWatchlistItem(
+        [FromRoute] Guid id,
+        [FromBody] UpdateWatchlistItemDto request,
+        CancellationToken cancellationToken)
+    {
+        var userId = HttpContext.GetUserId();
+
+        var input = new UpdateWatchlistItemCommand
+        {
+            UserId = userId.Value,
+            WatchlistItemId = id,
+            Status = request.Status,
+            Progress = request.Progress,
+            Tags = request.Tags,
+            Notes = request.Notes,
+            StartedAt = request.StartedAt,
+            FinishedAt = request.FinishedAt
+        };
+
+        var result = await sender.Send(input, cancellationToken);
+
+        return result.Match<ActionResult<WatchlistItemDto>>(
+            item => WatchlistItemDto.FromDomainModel(item),
+            e => e.ToObjectResult());
+    }
+
+    [Tags("Watchlist Item")]
+    [HttpDelete("me/watchlist/items/{id:guid}")]
+    public async Task<IActionResult> DeleteMyWatchlistItem(
+        [FromRoute] Guid id,
+        CancellationToken cancellationToken)
+    {
+        var userId = HttpContext.GetUserId();
+
+        var input = new DeleteWatchlistItemCommand
+        {
+            UserId = userId.Value,
+            WatchlistItemId = id
+        };
+
+        var result = await sender.Send(input, cancellationToken);
+
+        return result.Match<IActionResult>(
+            _ => NoContent(),
+            e => e.ToObjectResult());
     }
 }
