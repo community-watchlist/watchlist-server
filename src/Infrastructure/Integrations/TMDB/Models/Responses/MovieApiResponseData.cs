@@ -60,7 +60,7 @@ public record MovieApiResponseData
             Type: TitleType.Movie,
             Provider: "tmdb",
             ExternalId: response.Id.ToString(),
-            OriginalTitle: response.OriginalTitle,
+            OriginalTitle: response.Title,
             Overview: response.Overview,
             Poster: response.PosterPath != null
                 ? new TitlePosterMetadata(

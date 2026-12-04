@@ -32,6 +32,15 @@ public class TitlePropertiesRepository(ApplicationDbContext context) : ITitlePro
             .FirstOrDefaultAsync(x => x.TitleId == titleId, cancellationToken);
         return entity ?? Option<TitleProperties>.None;
     }
+    
+    public async Task<IReadOnlyList<string>> GetAllSlugs(string slug, CancellationToken cancellationToken)
+    {
+        return await context.TitleProperties
+            .AsNoTracking()
+            .Where(x => x.Slug.StartsWith(slug))
+            .Select(x => x.Slug)
+            .ToListAsync(cancellationToken);
+    }
 
     public async Task<TitleProperties> Add(TitleProperties titleProperties, CancellationToken cancellationToken)
     {

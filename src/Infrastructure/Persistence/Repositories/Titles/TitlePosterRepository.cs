@@ -8,6 +8,13 @@ namespace Infrastructure.Persistence.Repositories.Titles;
 
 public class TitlePosterRepository(ApplicationDbContext context) : ITitlePosterRepository
 {
+    public async Task<Option<TitlePoster>> GetById(TitlePosterId titlePosterId, CancellationToken cancellationToken)
+    {
+        var entity = await context.TitlePosters
+            .FirstOrDefaultAsync(x => x.Id == titlePosterId, cancellationToken);
+        return entity ?? Option<TitlePoster>.None;
+    }
+    
     public async Task<Option<TitlePoster>> GetByTitleId(TitleId titleId, CancellationToken cancellationToken)
     {
         var entity = await context.TitlePosters

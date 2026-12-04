@@ -50,4 +50,6 @@ public class TitleType : ValueObject
             yield return Anime;
         }
     }
+
+    public static bool Contains(string value) => AllowedTypes.Any(x => x.Value == value);
 }

@@ -1,4 +1,5 @@
 ﻿using System.Text.Json.Serialization;
+using Application.Genres.Dtos;
 using Application.Titles.Dtos;
 using Domain.Titles;
 using Domain.Titles.Attributes;

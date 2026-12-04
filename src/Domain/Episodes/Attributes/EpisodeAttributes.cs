@@ -60,6 +60,9 @@ public class EpisodeAttributes
         AlternativeLinks = alternativeLinks;
         StreamingLinks = streamingLinks;
     }
+
+    public static EpisodeAttributes Empty()
+        => new(null, null, null, null, null);
 }
 
 public class Link

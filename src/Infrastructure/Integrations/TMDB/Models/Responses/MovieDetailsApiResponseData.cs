@@ -1,4 +1,5 @@
 ﻿using System.Text.Json.Serialization;
+using Application.Genres.Dtos;
 using Application.Titles.Dtos;
 using Domain.Titles;
 using Domain.Titles.Attributes;
@@ -98,7 +99,7 @@ public record MovieDetailsApiResponseData
             Type: TitleType.Movie,
             Provider: "tmdb",
             ExternalId: response.Id.ToString(),
-            OriginalTitle: response.OriginalTitle,
+            OriginalTitle: response.Title,
             Overview: response.Overview,
             Poster: response.PosterPath != null
                 ? new TitlePosterMetadata(

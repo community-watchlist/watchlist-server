@@ -1,4 +1,5 @@
-﻿using Domain.Titles;
+﻿using Application.Genres.Dtos;
+using Domain.Titles;
 using Domain.Titles.Attributes;
 
 namespace Application.Titles.Dtos;
@@ -29,10 +30,34 @@ public record TitleDetailsMetadata(
     List<Link>? SocialLinks,
     List<Link>? StreamingLinks,
     List<Relation>? Relations,
-    List<GenreMetadata> Genres);
-
-public record GenreMetadata(
-    string ExternalId,
-    string Provider,
-    string Name
-);
+    List<GenreMetadata> Genres)
+{
+    public static Title ToDomainModel(TitleDetailsMetadata metadata)
+        => Title.New(
+            id: TitleId.New(),
+            type: metadata.Type,
+            provider: metadata.Provider,
+            externalId: metadata.ExternalId,
+            originalTitle: metadata.OriginalTitle,
+            overview: metadata.Overview,
+            titleReleaseStatus: metadata.TitleReleaseStatus,
+            fetchedAt: metadata.FetchedAt,
+            attributes: TitleAttributes.New(
+                rating: metadata.Rating,
+                backdropImageUrl: metadata.BackdropImageUrl,
+                originalLanguage: metadata.OriginalLanguage,
+                externalScore: metadata.ExternalScore,
+                externalScoreCount: metadata.ExternalScoreCount,
+                releaseDate: metadata.ReleaseDate,
+                externalPopularity: metadata.ExternalPopularity,
+                runtime: metadata.Runtime,
+                episodes: metadata.Episodes,
+                mediaType: metadata.MediaType,
+                averageRuntime: metadata.AverageRuntime,
+                aired: metadata.Aired,
+                broadcast: metadata.Broadcast,
+                alternativeLinks: metadata.AlternativeLinks,
+                socialLinks: metadata.SocialLinks,
+                streamingLinks: metadata.StreamingLinks,
+                relations: metadata.Relations));
+}

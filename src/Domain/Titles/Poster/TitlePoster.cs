@@ -6,7 +6,8 @@ public class TitlePoster
     public TitleId TitleId { get; private set; }
     public string OriginalFileName { get; private set; }
     public string FileUrl { get; private set; }
-
+    
+    public static string LocalFileStoragePath => $"data/posters/";
     public Title? Title { get; } = null;
 
     private TitlePoster(
