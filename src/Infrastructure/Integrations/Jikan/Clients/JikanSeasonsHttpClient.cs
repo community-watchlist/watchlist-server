@@ -7,7 +7,7 @@ public class JikanSeasonsHttpClient(HttpClient httpClient)
 {
     public async Task<AnimeSeasonApiResponseData?> GetCurrentSeason(CancellationToken cancellationToken)
     {
-        using var response = await httpClient.GetAsync("seasons/now", cancellationToken);
+        using var response = await httpClient.GetAsync("/seasons/now", cancellationToken);
 
         if (!response.IsSuccessStatusCode)
         {
@@ -19,7 +19,7 @@ public class JikanSeasonsHttpClient(HttpClient httpClient)
     
     public async Task<AnimeSeasonApiResponseData?> GetAnimeBySeason(string year, string season, CancellationToken cancellationToken)
     {
-        using var response = await httpClient.GetAsync($"{year}/{season}", cancellationToken);
+        using var response = await httpClient.GetAsync($"/{year}/{season}", cancellationToken);
 
         if (!response.IsSuccessStatusCode)
         {
@@ -31,7 +31,7 @@ public class JikanSeasonsHttpClient(HttpClient httpClient)
     
     public async Task<AnimeSeasonApiResponseData?> GetUpcomingSeason(CancellationToken cancellationToken)
     {
-        using var response = await httpClient.GetAsync("upcoming", cancellationToken);
+        using var response = await httpClient.GetAsync("/upcoming", cancellationToken);
 
         if (!response.IsSuccessStatusCode)
         {

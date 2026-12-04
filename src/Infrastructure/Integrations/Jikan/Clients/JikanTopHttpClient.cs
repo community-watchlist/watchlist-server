@@ -7,7 +7,7 @@ public class JikanTopHttpClient(HttpClient httpClient)
 {
     public async Task<AnimeTopApiResponseData?> GetTopRated(CancellationToken cancellationToken)
     {
-        using var response = await httpClient.GetAsync("anime", cancellationToken);
+        using var response = await httpClient.GetAsync("/anime", cancellationToken);
 
         if (!response.IsSuccessStatusCode)
         {

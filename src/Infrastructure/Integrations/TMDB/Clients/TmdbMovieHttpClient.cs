@@ -7,7 +7,7 @@ public class TmdbMovieHttpClient(HttpClient httpClient)
 {
     public async Task<MovieApiResponseMeta?> GetPopular(CancellationToken cancellationToken)
     {
-        using var response = await httpClient.GetAsync("popular", cancellationToken);
+        using var response = await httpClient.GetAsync("/popular", cancellationToken);
         
         if (!response.IsSuccessStatusCode)
         {
@@ -19,7 +19,7 @@ public class TmdbMovieHttpClient(HttpClient httpClient)
     
     public async Task<MovieApiResponseMeta?> GetTopRated(CancellationToken cancellationToken)
     {
-        using var response = await httpClient.GetAsync("top_rated", cancellationToken);
+        using var response = await httpClient.GetAsync("/top_rated", cancellationToken);
         
         if (!response.IsSuccessStatusCode)
         {
@@ -31,7 +31,7 @@ public class TmdbMovieHttpClient(HttpClient httpClient)
     
     public async Task<MovieApiResponseMeta?> GetUpcoming(CancellationToken cancellationToken)
     {
-        using var response = await httpClient.GetAsync("upcoming", cancellationToken);
+        using var response = await httpClient.GetAsync("/upcoming", cancellationToken);
         
         if (!response.IsSuccessStatusCode)
         {
@@ -43,7 +43,7 @@ public class TmdbMovieHttpClient(HttpClient httpClient)
 
     public async Task<ReleaseDatesApiResponseMeta?> GetReleaseDatesById(string id, CancellationToken cancellationToken)
     {
-        using var response = await httpClient.GetAsync($"{id}/release_dates", cancellationToken);
+        using var response = await httpClient.GetAsync($"/{id}/release_dates", cancellationToken);
         
         if (!response.IsSuccessStatusCode)
         {
@@ -55,7 +55,7 @@ public class TmdbMovieHttpClient(HttpClient httpClient)
     
     public async Task<MovieApiResponseMeta?> GetRecommendationsById(string id, CancellationToken cancellationToken)
     {
-        using var response = await httpClient.GetAsync($"{id}/recommendations", cancellationToken);
+        using var response = await httpClient.GetAsync($"/{id}/recommendations", cancellationToken);
         
         if (!response.IsSuccessStatusCode)
         {
@@ -67,7 +67,7 @@ public class TmdbMovieHttpClient(HttpClient httpClient)
     
     public async Task<MovieDetailsApiResponseData?> GetById(string id, CancellationToken cancellationToken)
     {
-        using var response = await httpClient.GetAsync($"{id}", cancellationToken);
+        using var response = await httpClient.GetAsync($"/{id}", cancellationToken);
         
         if (!response.IsSuccessStatusCode)
         {
