@@ -45,7 +45,7 @@ public static class ConfigureIntegrationServices
             {
                 var baseUrl = configuration.GetSection("Integrations:JikanApi:BaseLink").Value;
 
-                httpClient.BaseAddress = new Uri($"{baseUrl!.TrimEnd('/')}/anime");
+                httpClient.BaseAddress = new Uri($"{baseUrl!.TrimEnd('/')}/anime/");
             })
             .AddHttpMessageHandler(x => new RateLimitedHandler(
                 x.GetRequiredKeyedService<RateLimiter>("JikanBurst")))
@@ -56,7 +56,7 @@ public static class ConfigureIntegrationServices
             {
                 var baseUrl = configuration.GetSection("Integrations:JikanApi:BaseLink").Value;
 
-                httpClient.BaseAddress = new Uri($"{baseUrl!.TrimEnd('/')}/seasons");
+                httpClient.BaseAddress = new Uri($"{baseUrl!.TrimEnd('/')}/seasons/");
             })
             .AddHttpMessageHandler(x => new RateLimitedHandler(
                 x.GetRequiredKeyedService<RateLimiter>("JikanBurst")))
@@ -67,7 +67,7 @@ public static class ConfigureIntegrationServices
             {
                 var baseUrl = configuration.GetSection("Integrations:JikanApi:BaseLink").Value;
 
-                httpClient.BaseAddress = new Uri($"{baseUrl!.TrimEnd('/')}/top");
+                httpClient.BaseAddress = new Uri($"{baseUrl!.TrimEnd('/')}/top/");
             })
             .AddHttpMessageHandler(x => new RateLimitedHandler(
                 x.GetRequiredKeyedService<RateLimiter>("JikanBurst")))
@@ -96,7 +96,7 @@ public static class ConfigureIntegrationServices
                 "Bearer",
                 configuration.GetSection("Integrations:TmdbApi:ApiToken").Value);
             
-            httpClient.BaseAddress = new Uri($"{baseUrl!.TrimEnd('/')}/search");
+            httpClient.BaseAddress = new Uri($"{baseUrl!.TrimEnd('/')}/search/");
             httpClient.DefaultRequestHeaders.Authorization = bearerToken;
         });
         services.AddHttpClient<TmdbMovieHttpClient>(httpClient =>
@@ -106,7 +106,7 @@ public static class ConfigureIntegrationServices
                 "Bearer",
                 configuration.GetSection("Integrations:TmdbApi:ApiToken").Value);
             
-            httpClient.BaseAddress = new Uri($"{baseUrl!.TrimEnd('/')}/movie");
+            httpClient.BaseAddress = new Uri($"{baseUrl!.TrimEnd('/')}/movie/");
             httpClient.DefaultRequestHeaders.Authorization = bearerToken;
         });
     }

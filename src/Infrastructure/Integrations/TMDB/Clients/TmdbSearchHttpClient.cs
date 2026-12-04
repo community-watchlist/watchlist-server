@@ -7,7 +7,7 @@ public class TmdbSearchHttpClient(HttpClient httpClient)
 {
     public async Task<MovieApiResponseMeta?> SearchMovie(string query, CancellationToken cancellationToken)
     {
-        using var response = await httpClient.GetAsync($"/movie?query={query}", cancellationToken);
+        using var response = await httpClient.GetAsync($"movie?query={query}", cancellationToken);
 
         if (!response.IsSuccessStatusCode)
         {

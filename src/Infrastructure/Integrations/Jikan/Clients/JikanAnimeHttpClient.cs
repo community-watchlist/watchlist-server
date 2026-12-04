@@ -7,7 +7,7 @@ public class JikanAnimeHttpClient(HttpClient httpClient)
 {
     public async Task<AnimeSearchApiResponseData?> GetBySearch(string query, CancellationToken cancellationToken)
     {
-        using var response = await httpClient.GetAsync($"?q={query}", cancellationToken);
+        using var response = await httpClient.GetAsync($"../anime?q={query}", cancellationToken);
 
         if (!response.IsSuccessStatusCode)
         {
@@ -19,7 +19,7 @@ public class JikanAnimeHttpClient(HttpClient httpClient)
     
     public async Task<AnimeDetailsApiResponseData?> GetAnimeById(string id, CancellationToken cancellationToken)
     {
-        using var response = await httpClient.GetAsync($"/{id}", cancellationToken);
+        using var response = await httpClient.GetAsync($"{id}", cancellationToken);
 
         if (!response.IsSuccessStatusCode)
         {
@@ -31,7 +31,7 @@ public class JikanAnimeHttpClient(HttpClient httpClient)
     
     public async Task<EpisodeApiResponseData?> GetEpisodesByAnimeId(string animeId, CancellationToken cancellationToken)
     {
-        using var response = await httpClient.GetAsync($"/{animeId}/episodes", cancellationToken);
+        using var response = await httpClient.GetAsync($"{animeId}/episodes", cancellationToken);
 
         if (!response.IsSuccessStatusCode)
         {
@@ -43,7 +43,7 @@ public class JikanAnimeHttpClient(HttpClient httpClient)
     
     public async Task<EpisodeDetailsApiResponseData?> GetEpisodesByAnimeIdAndPosition(string animeId, string position, CancellationToken cancellationToken)
     {
-        using var response = await httpClient.GetAsync($"/{animeId}/episodes/{position}", cancellationToken);
+        using var response = await httpClient.GetAsync($"{animeId}/episodes/{position}", cancellationToken);
 
         if (!response.IsSuccessStatusCode)
         {
