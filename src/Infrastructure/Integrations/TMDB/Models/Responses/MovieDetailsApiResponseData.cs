@@ -93,7 +93,7 @@ public record MovieDetailsApiResponseData
     public static TitleDetailsMetadata ToMetadata(
         MovieDetailsApiResponseData response,
         TitleRating rating,
-        List<Relation>? recommendedMovies
+        List<RelationData>? recommendedMovies
         )
         => new(
             Type: TitleType.Movie,
@@ -123,7 +123,7 @@ public record MovieDetailsApiResponseData
             AverageRuntime: null,
             Aired: null,
             Broadcast: null,
-            AlternativeLinks: [Link.New("IMDB", $"https://www.imdb.com/title/{response.ImdbId}")],
+            AlternativeLinks: [LinkData.New("IMDB", $"https://www.imdb.com/title/{response.ImdbId}")],
             SocialLinks: null,
             StreamingLinks: null,
             Relations: recommendedMovies,

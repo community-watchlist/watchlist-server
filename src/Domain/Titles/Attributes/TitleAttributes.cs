@@ -35,16 +35,16 @@ public class TitleAttributes
     public BroadcastData? Broadcast { get; set; }
     
     /// Links to other databases (IMDB, MAL, etc.)
-    public List<Link>? AlternativeLinks { get; set; }
+    public List<LinkData>? AlternativeLinks { get; set; }
     
     /// Links to various links related to the title (Wiki, official site, Bluesky)
-    public List<Link>? SocialLinks { get; set; }
+    public List<LinkData>? SocialLinks { get; set; }
     
     /// Links to official resources to watch at
-    public List<Link>? StreamingLinks { get; set; }
+    public List<LinkData>? StreamingLinks { get; set; }
     
     /// Links to relatives of one title (sequel, prequel, adaptation, etc.)
-    public List<Relation>? Relations { get; set; }
+    public List<RelationData>? Relations { get; set; }
 
     private TitleAttributes(
         TitleRating rating,
@@ -86,10 +86,10 @@ public class TitleAttributes
         int? averageRuntime,
         AiredData? aired,
         BroadcastData? broadcast,
-        List<Link>? alternativeLinks,
-        List<Link>? socialLinks,
-        List<Link>? streamingLinks,
-        List<Relation>? relations)
+        List<LinkData>? alternativeLinks,
+        List<LinkData>? socialLinks,
+        List<LinkData>? streamingLinks,
+        List<RelationData>? relations)
         => new(
             rating ?? TitleRating.NR,
             backdropImageUrl,
@@ -125,10 +125,10 @@ public class TitleAttributes
         int? averageRuntime,
         AiredData? aired,
         BroadcastData? broadcast,
-        List<Link>? alternativeLinks,
-        List<Link>? socialLinks,
-        List<Link>? streamingLinks,
-        List<Relation>? relations)
+        List<LinkData>? alternativeLinks,
+        List<LinkData>? socialLinks,
+        List<LinkData>? streamingLinks,
+        List<RelationData>? relations)
     {
         Rating = rating ?? Rating;
         BackdropImageUrl = backdropImageUrl;
@@ -194,34 +194,34 @@ public class BroadcastData
         => new(weekDay, time);
 }
 
-public class Link
+public class LinkData
 {
     public string? SiteName { get; set; }
     public string Url { get; set; }
 
-    private Link(string? siteName, string url)
+    private LinkData(string? siteName, string url)
     {
         SiteName = siteName;
         Url = url;
     }
     
-    public static Link New(string? siteName, string url)
+    public static LinkData New(string? siteName, string url)
         => new(siteName, url);
 }
 
-public class Relation
+public class RelationData
 {
     public TitleRelationType TitleRelationType { get; set; }
     public string? OriginalTitle { get; set; }
     public string ExternalId { get; set; }
 
-    private Relation(TitleRelationType titleRelationType, string? originalTitle, string externalId)
+    private RelationData(TitleRelationType titleRelationType, string? originalTitle, string externalId)
     {
         TitleRelationType = titleRelationType;
         OriginalTitle = originalTitle;
         ExternalId = externalId;
     }
     
-    public static Relation New(TitleRelationType titleRelationType, string? originalTitle, string externalId)
+    public static RelationData New(TitleRelationType titleRelationType, string? originalTitle, string externalId)
         => new(titleRelationType, originalTitle, externalId);
 }

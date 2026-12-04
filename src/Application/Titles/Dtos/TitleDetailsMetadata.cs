@@ -26,10 +26,10 @@ public record TitleDetailsMetadata(
     int? AverageRuntime,
     AiredData? Aired,
     BroadcastData? Broadcast,
-    List<Link>? AlternativeLinks,
-    List<Link>? SocialLinks,
-    List<Link>? StreamingLinks,
-    List<Relation>? Relations,
+    List<LinkData>? AlternativeLinks,
+    List<LinkData>? SocialLinks,
+    List<LinkData>? StreamingLinks,
+    List<RelationData>? Relations,
     List<GenreMetadata> Genres)
 {
     public static Title ToDomainModel(TitleDetailsMetadata metadata)
