@@ -19,7 +19,7 @@ public static class DateMapper
         {
             if (!DateTime.TryParse(value, out var date)) return null;
 
-            return date;
+            return date.ToUniversalTime();
         } 
         
         if (pattern == "YYYYMMDD")
@@ -43,7 +43,7 @@ public static class DateMapper
         {
             if (!DateTime.TryParse(value, out var date)) return null;
 
-            return date;
+            return date.ToUniversalTime();
         }
 
         return null;
