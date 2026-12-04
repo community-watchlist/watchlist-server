@@ -11,7 +11,7 @@ public static class SlugGenerator
         return Helper.GenerateSlug(value);
     }
 
-    public static string GenerateWithNumber(string value, IReadOnlyList<string> existingSlugs)
+    public static string GenerateWithNumber(string value, HashSet<string> existingSlugs)
     {
         var slug = Helper.GenerateSlug(value);
         

@@ -4,6 +4,7 @@ using Application.Common.Interfaces.Integrations.Titles.Movies;
 using Application.Common.Interfaces.Repositories.Titles;
 using Application.Titles.Dtos;
 using Application.Titles.Exceptions;
+using Collections = System.Collections.Generic;
 using Domain.Titles;
 using Domain.Titles.Poster;
 using Domain.Titles.Properties;
@@ -58,11 +59,14 @@ public class SearchTitleWithProviderCommandHandler(
         };
     }
     
-    private async Task<string> CreateSlug(string title, CancellationToken cancellationToken)
+    private async Task<string> CreateSlug(string title, Collections.HashSet<string> occupied, CancellationToken cancellationToken)
     {
         var slug = SlugGenerator.Generate(title);
         var titleSlugs = await titlePropertiesRepository.GetAllSlugs(slug, cancellationToken);
-        return SlugGenerator.GenerateWithNumber(title, titleSlugs);
+        Collections.HashSet<string> totalOccupied = titleSlugs.ToHashSet();
+        totalOccupied.UnionWith(occupied);
+        
+        return SlugGenerator.GenerateWithNumber(title, totalOccupied);
     }
 
     private async Task<Either<TitleException, IReadOnlyList<Title>>> UpsertTitles(
@@ -70,6 +74,7 @@ public class SearchTitleWithProviderCommandHandler(
         CancellationToken cancellationToken)
     {
         List<Either<TitleException, Title>> resultTitles = []; 
+        Collections.HashSet<string> occupiedSlugs = [];
         
         foreach (var title in titleMetadata)
         {
@@ -84,7 +89,7 @@ public class SearchTitleWithProviderCommandHandler(
             
             var changedTitle = await existingTitle.MatchAsync(
                 et => UpdateTitle(et, title, cancellationToken),
-                () => CreateTitle(title, cancellationToken));
+                () => CreateTitle(title, occupiedSlugs, cancellationToken));
 
             await changedTitle.MatchAsync(
                 t => UpsertTitlePoster(t.Id, title.Poster, cancellationToken),
@@ -99,12 +104,14 @@ public class SearchTitleWithProviderCommandHandler(
 
     private async Task<Either<TitleException, Title>> CreateTitle(
         TitleMetadata titleMetadata,
+        Collections.HashSet<string> occupiedSlugs,
         CancellationToken cancellationToken)
     {
         try
         {
             var title = TitleMetadata.ToDomainModel(titleMetadata);
-            var slug = await CreateSlug(title.OriginalTitle, cancellationToken);
+            var slug = await CreateSlug(title.OriginalTitle, occupiedSlugs, cancellationToken);
+            occupiedSlugs.Add(slug);
             
             var newTitle = Title.New(
                 id: TitleId.New(),
