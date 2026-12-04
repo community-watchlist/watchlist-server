@@ -36,7 +36,7 @@ public static class DateMapper
             if (!int.TryParse(value.Substring(0, 4), out int year)) return null;
             if (!int.TryParse(value.Substring(5, 2), out int month)) return null;
             
-            return new DateTime(year, month, 0, 0, 0, 0, DateTimeKind.Utc);
+            return new DateTime(year, month, 1, 0, 0, 0, DateTimeKind.Utc);
         }
 
         if (pattern == "MMM YYYY")

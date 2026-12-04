@@ -117,7 +117,7 @@ public class GetUpcomingTitlesWithProviderCommandHandler(
             
             var titleProperties = TitleProperties.New(
                 id: TitlePropertiesId.New(),
-                titleId: title.Id,
+                titleId: newTitle.Id,
                 slug: slug,
                 scoreAverage: null,
                 scoreCount: null,
