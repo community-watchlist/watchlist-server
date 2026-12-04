@@ -6,8 +6,8 @@ public class DeleteWatchlistBannerCommandValidator : AbstractValidator<DeleteWat
 {
     public DeleteWatchlistBannerCommandValidator()
     {
-        RuleFor(x => x.WatchlistId)
+        RuleFor(x => x.UserId)
             .NotEmpty()
-            .WithMessage("Watchlist Id is required");
+            .WithMessage("User Id is required");
     }
 }

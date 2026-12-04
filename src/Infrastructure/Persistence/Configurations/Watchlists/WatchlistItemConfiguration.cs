@@ -74,6 +74,6 @@ public class WatchlistItemConfiguration : IEntityTypeConfiguration<WatchlistItem
             .HasConstraintName("fk_watchlist_items_title_id")
             .OnDelete(DeleteBehavior.Restrict);
         
-        builder.HasQueryFilter(x => x.Watchlist.User.DeletedAt == null);
+        builder.HasQueryFilter(x => x.DeletedAt == null && x.Watchlist.User.DeletedAt == null);
     }
 }

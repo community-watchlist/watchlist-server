@@ -1,5 +1,6 @@
 using Application.Common.Interfaces.Repositories.Watchlists;
 using Application.Watchlists.Exceptions;
+using Domain.Users;
 using Domain.Watchlists;
 using Domain.Watchlists.Banner;
 using LanguageExt;
@@ -9,7 +10,7 @@ namespace Application.Watchlists.Commands.Banner;
 
 public record UpdateWatchlistBannerCommand : IRequest<Either<WatchlistException, WatchlistBanner>>
 {
-    public required Guid WatchlistId { get; init; }
+    public required Guid UserId { get; init; }
     public required string OriginalFileName { get; init; }
     public required string FileUrl { get; init; }
 }
@@ -23,12 +24,12 @@ public class UpdateWatchlistBannerCommandHandler(
         UpdateWatchlistBannerCommand request,
         CancellationToken cancellationToken)
     {
-        var watchlistId = new WatchlistId(request.WatchlistId);
+        var userId = new UserId(request.UserId);
 
-        var existingWatchlist = await watchlistRepository.GetById(watchlistId, cancellationToken);
+        var existingWatchlist = await watchlistRepository.GetByUserId(userId, cancellationToken);
         return await existingWatchlist.MatchAsync(
             watchlist => UpsertEntity(watchlist.Id, request, cancellationToken),
-            () => new WatchlistNotFoundException(watchlistId));
+            () => new WatchlistUnhandledException(WatchlistId.Empty()));
     }
 
     private async Task<Either<WatchlistException, WatchlistBanner>> UpsertEntity(

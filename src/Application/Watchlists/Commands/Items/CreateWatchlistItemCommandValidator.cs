@@ -7,9 +7,9 @@ public class CreateWatchlistItemCommandValidator : AbstractValidator<CreateWatch
 {
     public CreateWatchlistItemCommandValidator()
     {
-        RuleFor(x => x.WatchlistId)
+        RuleFor(x => x.UserId)
             .NotEmpty()
-            .WithMessage("WatchlistId is required");
+            .WithMessage("UserId is required");
         
         RuleFor(x => x.TitleId)
             .NotEmpty()

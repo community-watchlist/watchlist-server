@@ -27,6 +27,16 @@ public class WatchlistRepository(ApplicationDbContext context) : IWatchlistQueri
         return entity ?? Option<Watchlist>.None;
     }
 
+    public async Task<Option<Watchlist>> GetByUsername(string username, CancellationToken cancellationToken)
+    {
+        var entity = await context.Watchlists
+            .AsNoTracking()
+            .Include(x => x.Banner)
+            .FirstOrDefaultAsync(x => x.User.Username == username, cancellationToken);
+
+        return entity ?? Option<Watchlist>.None;
+    }
+
     public async Task<Watchlist> Add(Watchlist watchlist, CancellationToken cancellationToken)
     {
         await context.Watchlists.AddAsync(watchlist, cancellationToken);
