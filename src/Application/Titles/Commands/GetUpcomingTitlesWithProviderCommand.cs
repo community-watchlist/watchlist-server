@@ -128,7 +128,7 @@ public class GetUpcomingTitlesWithProviderCommandHandler(
         }
         catch (Exception exception)
         {
-            throw new TitleUnhadledException(TitleId.Empty(), exception);
+            throw new TitleUnhandledException(TitleId.Empty(), exception);
         }
     } 
     
@@ -155,7 +155,7 @@ public class GetUpcomingTitlesWithProviderCommandHandler(
         }
         catch (Exception exception)
         {
-            throw new TitleUnhadledException(TitleId.Empty(), exception);
+            throw new TitleUnhandledException(TitleId.Empty(), exception);
         }
     } 
     
@@ -193,7 +193,7 @@ public class GetUpcomingTitlesWithProviderCommandHandler(
         }
         catch (Exception exception)
         {
-            throw new TitleUnhadledException(titleId, exception);
+            throw new TitleUnhandledException(titleId, exception);
         }
     }
     
@@ -219,7 +219,7 @@ public class GetUpcomingTitlesWithProviderCommandHandler(
         }
         catch (Exception exception)
         {
-            throw new TitleUnhadledException(titlePoster.TitleId, exception);
+            throw new TitleUnhandledException(titlePoster.TitleId, exception);
         }
     }
 }

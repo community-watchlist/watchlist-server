@@ -17,5 +17,5 @@ public class TitleNotFoundException(TitleId titleId)
 public class TitleCouldNotBeFetched(TitleId titleId, string externalId, string provider)
     : TitleException(titleId, $"Title couldn't be fetched from {provider} under external id \"{externalId}\"");
     
-public class TitleUnhadledException(TitleId titleId, Exception? innerException = null)
+public class TitleUnhandledException(TitleId titleId, Exception? innerException = null)
     : TitleException(titleId, $"Unhandled exception under id {titleId}", innerException); 

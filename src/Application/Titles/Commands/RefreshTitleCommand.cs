@@ -96,7 +96,7 @@ public class RefreshTitleCommandHandler(
         }
         catch (Exception exception)
         {
-            throw new TitleUnhadledException(title.Id, exception);
+            throw new TitleUnhandledException(title.Id, exception);
         }
     }
 
@@ -135,7 +135,7 @@ public class RefreshTitleCommandHandler(
         }
         catch (Exception exception)
         {
-            throw new TitleUnhadledException(titleId, exception);
+            throw new TitleUnhandledException(titleId, exception);
         }
     }
     
@@ -162,7 +162,7 @@ public class RefreshTitleCommandHandler(
         }
         catch (Exception exception)
         {
-            throw new TitleUnhadledException(titlePoster.TitleId, exception);
+            throw new TitleUnhandledException(titlePoster.TitleId, exception);
         }
     }
     
@@ -206,7 +206,7 @@ public class RefreshTitleCommandHandler(
         }
         catch (Exception exception)
         {
-            throw new TitleUnhadledException(TitleId.Empty(), exception);
+            throw new TitleUnhandledException(TitleId.Empty(), exception);
         }
     }
 
@@ -252,7 +252,7 @@ public class RefreshTitleCommandHandler(
         }
         catch (Exception exception)
         {
-            throw new TitleUnhadledException(titleId, exception);
+            throw new TitleUnhandledException(titleId, exception);
         }
     }
 }
