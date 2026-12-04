@@ -154,7 +154,7 @@ public class UsersController(
             e => e.ToObjectResult());
     }
 
-    [Tags("Users")]
+    [Tags("Search")]
     [AllowAnonymous]
     [HttpGet("{username}")]
     public async Task<ActionResult<UserDto>> GetByUsername(
@@ -165,6 +165,34 @@ public class UsersController(
 
         return user.Match<ActionResult<UserDto>>(
             u => UserDto.FromDomainModel(u),
+            () => NotFound());
+    }
+    
+    [Tags("Search")]
+    [AllowAnonymous]
+    [HttpGet("{username}/watchlist")]
+    public async Task<ActionResult<WatchlistDto>> GetUserWatchlist(
+        [FromRoute] string username,
+        CancellationToken cancellationToken)
+    {
+        var watchlist = await watchlistQueries.GetByUsername(username, cancellationToken);
+
+        return watchlist.Match<ActionResult<WatchlistDto>>(
+            w => WatchlistDto.FromDomainModel(w),
+            () => NotFound());
+    }
+    
+    [Tags("Search")]
+    [AllowAnonymous]
+    [HttpGet("{username}/watchlist/items")]
+    public async Task<ActionResult<IReadOnlyList<WatchlistItemDto>>> GetUserWatchlistItems(
+        [FromRoute] string username,
+        CancellationToken cancellationToken)
+    {
+        var items = await watchlistItemQueries.GetPublicByUsername(username, cancellationToken);
+
+        return items.Match<ActionResult<IReadOnlyList<WatchlistItemDto>>>(
+            list => Ok(list.Select(WatchlistItemDto.FromDomainModel).ToList()),
             () => NotFound());
     }
     
@@ -321,20 +349,6 @@ public class UsersController(
         return result.Match<ActionResult>(
             _ => NoContent(),
             e => e.ToObjectResult());
-    }
-    
-    [Tags("Watchlist")]
-    [AllowAnonymous]
-    [HttpGet("{username}/watchlist")]
-    public async Task<ActionResult<WatchlistDto>> GetUserWatchlist(
-        [FromRoute] string username,
-        CancellationToken cancellationToken)
-    {
-        var watchlist = await watchlistQueries.GetByUsername(username, cancellationToken);
-
-        return watchlist.Match<ActionResult<WatchlistDto>>(
-            w => WatchlistDto.FromDomainModel(w),
-            () => NotFound());
     }
     
     [Tags("Watchlist Item")]

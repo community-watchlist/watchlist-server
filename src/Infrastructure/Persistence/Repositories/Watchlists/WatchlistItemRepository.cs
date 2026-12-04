@@ -38,7 +38,7 @@ public class WatchlistItemRepository(ApplicationDbContext context) : IWatchlistI
         return await context.WatchlistItems
             .AsNoTracking()
             .Include(x => x.Title)
-            .Where(x => x.Watchlist != null && x.Watchlist.UserId == userId)
+            .Where(x => x.Watchlist.UserId == userId)
             .OrderBy(x =>
                 x.Status == WatchlistItemStatus.Watching ? 1 :
                 x.Status == WatchlistItemStatus.Planned ? 2 :
@@ -58,10 +58,29 @@ public class WatchlistItemRepository(ApplicationDbContext context) : IWatchlistI
             .AsNoTracking()
             .Include(x => x.Title)
             .FirstOrDefaultAsync(
-                x => x.Id == id && x.DeletedAt == null && x.Watchlist != null && x.Watchlist.UserId == userId,
+                x => x.Id == id && x.Watchlist.UserId == userId,
                 cancellationToken);
 
         return entity ?? Option<WatchlistItem>.None;
+    }
+    
+    public async Task<Option<IReadOnlyList<WatchlistItem>>> GetPublicByUsername(
+        string username,
+        CancellationToken cancellationToken)
+    {
+        var watchlist = await context.Watchlists
+            .AsNoTracking()
+            .FirstOrDefaultAsync(
+                w => w.IsPublic && w.User != null && w.User.Username == username,
+                cancellationToken);
+
+        if (watchlist is null)
+        {
+            return Option<IReadOnlyList<WatchlistItem>>.None;
+        }
+
+        var items = await GetAllByWatchlistId(watchlist.Id, cancellationToken);
+        return Option<IReadOnlyList<WatchlistItem>>.Some(items);
     }
     
     public async Task<Option<WatchlistItem>> GetById(

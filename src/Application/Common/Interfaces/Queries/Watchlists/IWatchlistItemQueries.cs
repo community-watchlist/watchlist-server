@@ -10,5 +10,5 @@ public interface IWatchlistItemQueries
     Task<IReadOnlyList<WatchlistItem>> GetAllByWatchlistId(WatchlistId watchlistId, CancellationToken cancellationToken);
     Task<IReadOnlyList<WatchlistItem>> GetAllByUserId(UserId userId, CancellationToken cancellationToken);
     Task<Option<WatchlistItem>> GetByIdAndUserId(WatchlistItemId watchlistItemId, UserId userId, CancellationToken cancellationToken);
-    
+    Task<Option<IReadOnlyList<WatchlistItem>>> GetPublicByUsername(string username, CancellationToken cancellationToken);
 }
