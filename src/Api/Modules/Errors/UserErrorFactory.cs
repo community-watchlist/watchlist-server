@@ -15,6 +15,8 @@ public static class UserErrorFactory
                 UserNotFoundException or
                     UserPictureNotFoundException or
                     UserBannerNotFoundException => StatusCodes.Status404NotFound,
+                CannotChangeOwnRoleException or
+                    CannotDeleteOwnAccountException => StatusCodes.Status400BadRequest,
                 UserUnhandledException => StatusCodes.Status500InternalServerError,
                 _ => throw new NotImplementedException("User error handler is not implemented.")
             }

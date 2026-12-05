@@ -16,17 +16,17 @@ public class AdminUsersController(ISender sender, IUserQueries userQueries) : Co
 {
     [Tags("Admin Users")]
     [HttpGet("users")]
-    public async Task<ActionResult<IReadOnlyList<UserDto>>> GetUsers(
+    public async Task<ActionResult<IReadOnlyList<AdminUserDto>>> GetUsers(
         CancellationToken cancellationToken)
     {
         var users = await userQueries.GetAll(cancellationToken);
 
-        return users.Select(UserDto.FromDomainModel).ToList();
+        return users.Select(AdminUserDto.FromDomainModel).ToList();
     }
 
     [Tags("Admin Users")]
     [HttpPatch("users/{userId:guid}/role")]
-    public async Task<ActionResult<UserDto>> UpdateUserRole(
+    public async Task<ActionResult<AdminUserDto>> UpdateUserRole(
         [FromRoute] Guid userId,
         [FromBody] UpdateUserRoleDto request,
         CancellationToken cancellationToken)
@@ -42,8 +42,29 @@ public class AdminUsersController(ISender sender, IUserQueries userQueries) : Co
         
         var result = await sender.Send(input, cancellationToken);
         
-        return result.Match<ActionResult<UserDto>>(
-            u => UserDto.FromDomainModel(u),
+        return result.Match<ActionResult<AdminUserDto>>(
+            u => AdminUserDto.FromDomainModel(u),
+            e => e.ToObjectResult());
+    }
+    
+    [Tags("Admin Users")]
+    [HttpDelete("users/{userId:guid}")]
+    public async Task<ActionResult<AdminUserDto>> DeleteUser(
+        [FromRoute] Guid userId,
+        CancellationToken cancellationToken)
+    {
+        var currentUserId = HttpContext.GetUserId();
+
+        var input = new DeleteUserByAdminCommand
+        {
+            CurrentUserId = currentUserId.Value,
+            UserId = userId
+        };
+
+        var result = await sender.Send(input, cancellationToken);
+
+        return result.Match<ActionResult<AdminUserDto>>(
+            u => AdminUserDto.FromDomainModel(u),
             e => e.ToObjectResult());
     }
 }
