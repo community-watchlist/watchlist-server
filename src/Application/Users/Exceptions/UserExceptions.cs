@@ -22,3 +22,6 @@ public class UserBannerNotFoundException(UserId userId)
 
 public class UserUnhandledException(UserId userId, Exception innerException) 
     : UserException(userId, $"Unhandled exception for user with id {userId}", innerException);
+
+public class CannotChangeOwnRoleException(UserId userId)
+    : UserException(userId, $"User {userId} cannot change their own role");
