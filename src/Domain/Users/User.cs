@@ -91,6 +91,12 @@ public class User
         UpdatedAt = DateTime.UtcNow;
     }
     
+    public void UpdateRole(UserRole role)
+    {
+        Role = role;
+        UpdatedAt = DateTime.UtcNow;
+    }
+    
     public void UpdateLastSeen()
     {
         LastSeenAt = DateTime.UtcNow;
@@ -99,5 +105,11 @@ public class User
     public void SoftDelete()
     {
         DeletedAt = DateTime.UtcNow;
+    }
+    
+    public void Restore()
+    {
+        DeletedAt = null;
+        UpdatedAt = DateTime.UtcNow;
     }
 }
