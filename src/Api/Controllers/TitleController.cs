@@ -95,6 +95,50 @@ public class TitleController(ISender sender, ITitleQueries titleQueries) : Contr
     }
     
     [Tags("Titles")]
+    [HttpGet("{type}/{id:guid}/links")]
+    public async Task<ActionResult<TitleLinksDto>> GetByIdWithLinksTyped(
+        [FromRoute] string type,
+        [FromRoute] Guid id,
+        CancellationToken cancellationToken)
+    {
+        var parsedType = ParseType(type);
+        if (parsedType == null) return NotFound();
+        
+        var input = new GetTitleWithProviderCommand
+        {
+            TitleId = id,
+            TitleType = type
+        };
+        var result = await sender.Send(input, cancellationToken);
+
+        return result.Match<ActionResult<TitleLinksDto>>(
+            t => TitleLinksDto.FromDomainModel(t),
+            e => e.ToObjectResult());
+    }
+    
+    [Tags("Titles")]
+    [HttpGet("{type}/{id:guid}/relations")]
+    public async Task<ActionResult<TitleRelationsDto>> GetByIdWithRelationsTyped(
+        [FromRoute] string type,
+        [FromRoute] Guid id,
+        CancellationToken cancellationToken)
+    {
+        var parsedType = ParseType(type);
+        if (parsedType == null) return NotFound();
+        
+        var input = new GetTitleWithProviderCommand
+        {
+            TitleId = id,
+            TitleType = type
+        };
+        var result = await sender.Send(input, cancellationToken);
+
+        return result.Match<ActionResult<TitleRelationsDto>>(
+            t => TitleRelationsDto.FromDomainModel(t),
+            e => e.ToObjectResult());
+    }
+    
+    [Tags("Titles")]
     [HttpGet("{type}/search")]
     public async Task<ActionResult<IReadOnlyList<TitleShortDto>>> GetSearchTyped(
         [FromRoute] string type,
