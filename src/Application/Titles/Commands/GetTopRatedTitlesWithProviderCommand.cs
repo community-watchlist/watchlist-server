@@ -1,4 +1,5 @@
-﻿using Application.Common.Helpers.Slugs;
+﻿using Application.Common.Exceptions;
+using Application.Common.Helpers.Slugs;
 using Application.Common.Interfaces.Integrations.Titles.Anime;
 using Application.Common.Interfaces.Integrations.Titles.Movies;
 using Application.Common.Interfaces.Repositories.Titles;
@@ -35,10 +36,12 @@ public class GetTopRatedTitlesWithProviderCommandHandler(
         var titleType = TitleType.From(request.TitleType);
         var titleMetadata = await GetTopRatedTitlesMetadata(titleType, cancellationToken);
 
-        return await UpsertTitles(titleMetadata, cancellationToken);
+        return await titleMetadata.MatchAsync(
+            tm => UpsertTitles(tm, cancellationToken),
+            e => new TitlesCouldNotBeFetched(TitleId.Empty(), e));
     }
     
-    private async Task<IReadOnlyList<TitleMetadata>> GetTopRatedTitlesMetadata(
+    private async Task<Either<ProviderException, IReadOnlyList<TitleMetadata>>> GetTopRatedTitlesMetadata(
         TitleType titleType,
         CancellationToken cancellationToken)
     {
@@ -53,7 +56,7 @@ public class GetTopRatedTitlesWithProviderCommandHandler(
             var type when type.Equals(TitleType.Series) 
                 => throw new NotImplementedException(), // TODO: implement series provider
             
-            _ => []
+            _ => throw new NotImplementedException()
         };
     }
     

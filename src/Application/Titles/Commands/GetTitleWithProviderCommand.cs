@@ -1,4 +1,5 @@
-﻿using Application.Common.Interfaces.Integrations.Titles.Anime;
+﻿using Application.Common.Exceptions;
+using Application.Common.Interfaces.Integrations.Titles.Anime;
 using Application.Common.Interfaces.Integrations.Titles.Movies;
 using Application.Common.Interfaces.Repositories.Genres;
 using Application.Common.Interfaces.Repositories.Titles;
@@ -37,7 +38,8 @@ public class GetTitleWithProviderCommandHandler(
         CancellationToken cancellationToken)
     {
         var titleId = new TitleId(request.TitleId);
-        var title = await titleRepository.GetById(titleId, null, cancellationToken);
+        var titleType = TitleType.From(request.TitleType);
+        var title = await titleRepository.GetById(titleId, titleType, cancellationToken);
 
         return await title.MatchAsync(
             async t =>
@@ -53,12 +55,12 @@ public class GetTitleWithProviderCommandHandler(
                         UpsertTitlePoster(t.Id, tm.Poster, cancellationToken)
                             .BindAsync(_ => UpdateTitleGenres(t.Id, tm.Genres, cancellationToken))
                             .BindAsync(_ => UpdateTitle(t, tm, cancellationToken)),
-                    () => new TitleCouldNotBeFetched(t.Id, t.ExternalId, t.Provider));
+                    e => new TitleCouldNotBeFetched(t.Id, t.ExternalId, t.Provider, e));
             },
             () => new TitleNotFoundException(titleId));
     }
 
-    private async Task<Option<TitleDetailsMetadata>> GetTitleMetadata(
+    private async Task<Either<ProviderException, TitleDetailsMetadata>> GetTitleMetadata(
         TitleType titleType,
         string externalId,
         string provider,
@@ -75,7 +77,7 @@ public class GetTitleWithProviderCommandHandler(
             var type when type.Equals(TitleType.Series) 
                 => throw new NotImplementedException(), // TODO: implement series provider
             
-            _ => null
+            _ => throw new NotImplementedException()
         };
     }
 

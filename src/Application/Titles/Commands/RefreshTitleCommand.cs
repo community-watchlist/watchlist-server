@@ -1,4 +1,5 @@
-﻿using Application.Common.Interfaces.Integrations.Titles.Anime;
+﻿using Application.Common.Exceptions;
+using Application.Common.Interfaces.Integrations.Titles.Anime;
 using Application.Common.Interfaces.Integrations.Titles.Movies;
 using Application.Common.Interfaces.Repositories.Genres;
 using Application.Common.Interfaces.Repositories.Titles;
@@ -45,12 +46,12 @@ public class RefreshTitleCommandHandler(
                         UpsertTitlePoster(t.Id, tm.Poster, cancellationToken)
                             .BindAsync(_ => UpdateTitleGenres(t.Id, tm.Genres, cancellationToken))
                             .BindAsync(_ => UpdateTitle(t, tm, cancellationToken)),
-                    () => new TitleCouldNotBeFetched(t.Id, t.ExternalId, t.Provider));
+                    e => new TitleCouldNotBeFetched(t.Id, t.ExternalId, t.Provider, e));
             },
             () => new TitleNotFoundException(titleId));
     }
 
-    private async Task<Option<TitleDetailsMetadata>> GetTitleMetadata(
+    private async Task<Either<ProviderException, TitleDetailsMetadata>> GetTitleMetadata(
         TitleType titleType,
         string externalId,
         string provider,
@@ -67,7 +68,7 @@ public class RefreshTitleCommandHandler(
             var type when type.Equals(TitleType.Series) 
                 => throw new NotImplementedException(), // TODO: implement series provider
             
-            _ => null
+            _ => throw new NotImplementedException()
         };
     }
 

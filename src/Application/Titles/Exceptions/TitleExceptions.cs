@@ -1,4 +1,5 @@
-﻿using Domain.Titles;
+﻿using Application.Common.Exceptions;
+using Domain.Titles;
 
 namespace Application.Titles.Exceptions;
 
@@ -14,8 +15,11 @@ public class TitleAlreadyExistsException(TitleId titleId)
 public class TitleNotFoundException(TitleId titleId)
     : TitleException(titleId, $"Title not found under id {titleId}");
 
-public class TitleCouldNotBeFetched(TitleId titleId, string externalId, string provider)
-    : TitleException(titleId, $"Title couldn't be fetched from {provider} under external id \"{externalId}\"");
+public class TitleCouldNotBeFetched(TitleId titleId, string externalId, string provider, ProviderException? innerException = null)
+    : TitleException(titleId, $"Title couldn't be fetched from '{provider}' under external id '{externalId}'", innerException);
+
+public class TitlesCouldNotBeFetched(TitleId titleId, ProviderException exception)
+    : TitleException(titleId, $"Titles couldn't be fetched: {exception.Message}");
     
 public class TitleUnhandledException(TitleId titleId, Exception? innerException = null)
     : TitleException(titleId, $"Unhandled exception under id {titleId}", innerException); 

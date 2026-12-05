@@ -1,4 +1,5 @@
-﻿using Application.Common.Helpers.Slugs;
+﻿using Application.Common.Exceptions;
+using Application.Common.Helpers.Slugs;
 using Application.Common.Interfaces.Integrations.Titles.Anime;
 using Application.Common.Interfaces.Integrations.Titles.Movies;
 using Application.Common.Interfaces.Repositories.Titles;
@@ -36,10 +37,12 @@ public class SearchTitleWithProviderCommandHandler(
         var titleType = TitleType.From(request.TitleType);
         var titleMetadata = await GetSearchTitleMetadata(titleType, request.Query, cancellationToken);
 
-        return await UpsertTitles(titleMetadata, cancellationToken);
+        return await titleMetadata.MatchAsync(
+            tm => UpsertTitles(tm, cancellationToken),
+            e => new TitlesCouldNotBeFetched(TitleId.Empty(), e));
     }
     
-    private async Task<IReadOnlyList<TitleMetadata>> GetSearchTitleMetadata(
+    private async Task<Either<ProviderException, IReadOnlyList<TitleMetadata>>> GetSearchTitleMetadata(
         TitleType titleType,
         string query,
         CancellationToken cancellationToken)
