@@ -12,6 +12,5 @@ public class UpdateEpisodeCommandValidator : AbstractValidator<UpdateEpisodeComm
         RuleFor(x => x.OriginalTitle).NotEmpty().MaximumLength(255);
         RuleFor(x => x.Overview).MaximumLength(2048);
         RuleFor(x => x.Position).NotEmpty().GreaterThan(0);
-            
     }
 }

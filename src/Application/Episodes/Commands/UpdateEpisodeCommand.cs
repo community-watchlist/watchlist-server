@@ -82,7 +82,7 @@ public class UpdateEpisodeCommandHandler(IEpisodeRepository episodeRepository)
                 fetchedAt: null,
                 attributes: attributes);
             
-            var updatedEntity = await episodeRepository.Add(episode, cancellationToken);
+            var updatedEntity = await episodeRepository.Update(episode, cancellationToken);
             await episodeRepository.SaveChanges(cancellationToken);
             return updatedEntity;
         }
