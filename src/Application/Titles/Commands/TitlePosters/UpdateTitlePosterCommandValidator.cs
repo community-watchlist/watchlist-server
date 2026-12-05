@@ -7,6 +7,6 @@ public class UpdateTitlePosterCommandValidator : AbstractValidator<UpdateTitlePo
     public UpdateTitlePosterCommandValidator()
     {
         RuleFor(x => x.TitlePosterId).NotEmpty();
-        RuleFor(x => x.FileName).NotEmpty();
+        RuleFor(x => x.FileName).NotEmpty().MaximumLength(255);
     }
 }
