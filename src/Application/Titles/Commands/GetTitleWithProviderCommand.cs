@@ -120,9 +120,13 @@ public class GetTitleWithProviderCommandHandler(
             {
                 try
                 {
+                    float? averageScore = userScores.Count != 0
+                        ? userScores.Average(score => score.Score)
+                        : null;
+                    
                     tp.Update(
                         slug: tp.Slug,
-                        scoreAverage: userScores.Average(score => score.Score),
+                        scoreAverage: averageScore,
                         userScores.Count,
                         tp.Views
                         );
