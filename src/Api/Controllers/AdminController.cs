@@ -95,4 +95,22 @@ public class AdminUsersController(ISender sender,
             u => AdminUserDto.FromDomainModel(u),
             () => NotFound());
     }
+    
+    [Tags("Admin Users")]
+    [HttpPatch("users/{userId:guid}/restore")]
+    public async Task<ActionResult<AdminUserDto>> RestoreUser(
+        [FromRoute] Guid userId,
+        CancellationToken cancellationToken)
+    {
+        var input = new RestoreUserCommand
+        {
+            UserId = userId
+        };
+
+        var result = await sender.Send(input, cancellationToken);
+
+        return result.Match<ActionResult<AdminUserDto>>(
+            u => AdminUserDto.FromDomainModel(u),
+            error => error.ToObjectResult());
+    }
 }

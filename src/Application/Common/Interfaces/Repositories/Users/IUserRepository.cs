@@ -5,6 +5,7 @@ namespace Application.Common.Interfaces.Repositories.Users;
 
 public interface IUserRepository
 {
+    Task<Option<User>> GetByIdForAdmin(UserId id, CancellationToken cancellationToken);
     Task<Option<User>> GetById(UserId id, CancellationToken cancellationToken);
     Task<Option<User>> GetByClerkId(string clerkId, CancellationToken cancellationToken);
     Task<Option<User>> GetByUsername(string username, CancellationToken cancellationToken);

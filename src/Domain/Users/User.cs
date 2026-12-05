@@ -106,4 +106,10 @@ public class User
     {
         DeletedAt = DateTime.UtcNow;
     }
+    
+    public void Restore()
+    {
+        DeletedAt = null;
+        UpdatedAt = DateTime.UtcNow;
+    }
 }

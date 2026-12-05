@@ -19,7 +19,6 @@ public class UserRepository(ApplicationDbContext context) : IUserQueries, IUserR
     {
         var entity = await context.Users
             .IgnoreQueryFilters()
-            .AsNoTracking() 
             .Include(x => x.Picture)
             .Include(x => x.Banner)
             .FirstOrDefaultAsync(x => x.Id == id, cancellationToken);

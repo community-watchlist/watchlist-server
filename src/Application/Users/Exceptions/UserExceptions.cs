@@ -28,3 +28,6 @@ public class CannotChangeOwnRoleException(UserId userId)
 
 public class CannotDeleteOwnAccountException(UserId userId)
     : UserException(userId, $"User {userId} cannot delete their own account");
+
+public class UserIsNotDeletedException(UserId userId)
+    : UserException(userId, $"User {userId} is not deleted");
