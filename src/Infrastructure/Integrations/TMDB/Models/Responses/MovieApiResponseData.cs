@@ -79,8 +79,8 @@ public record MovieApiResponseData
             Episodes: null,
             MediaType: response.MediaType);
 
-    public static Relation ToTitleRelation(MovieApiResponseData response)
-        => Relation.New(
+    public static RelationData ToTitleRelation(MovieApiResponseData response)
+        => RelationData.New(
             titleRelationType: TitleRelationType.Other,
             originalTitle: response.OriginalTitle,
             externalId: response.Id.ToString());

@@ -46,11 +46,11 @@ public record AnimeDetailsApiResponseData
             Broadcast: DateMapper.ToWeekDay(response.Broadcast?.Day) is { } time 
                 ? BroadcastData.New(time, response.Broadcast!.Time)
                 : null,
-            AlternativeLinks: [Link.New("MyAnimeList", response.Url)],
-            SocialLinks: response.ExternalLinks.Select(x => Link.New(x.Name, x.Url)).ToList(),
-            StreamingLinks: response.ExternalLinks.Select(x => Link.New(x.Name, x.Url)).ToList(),
+            AlternativeLinks: [LinkData.New("MyAnimeList", response.Url)],
+            SocialLinks: response.ExternalLinks.Select(x => LinkData.New(x.Name, x.Url)).ToList(),
+            StreamingLinks: response.Streaming.Select(x => LinkData.New(x.Name, x.Url)).ToList(),
             Relations: response.Relations.Select(x 
-                => Relation.New(RelationMapper.ToDomainModel(x.Relation), x.Title, x.MalId.ToString())).ToList(),
+                => RelationData.New(RelationMapper.ToDomainModel(x.Relation), x.Title, x.MalId.ToString())).ToList(),
             Genres: response.Genres.Select(x => new GenreMetadata(x.MalId.ToString(), "jikan-edge", x.Name)).ToList());
 }
 

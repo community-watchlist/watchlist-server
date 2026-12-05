@@ -43,7 +43,7 @@ public static class ConfigureIntegrationServices
 
         services.AddHttpClient<JikanAnimeHttpClient>(httpClient =>
             {
-                var baseUrl = configuration.GetSection("Integrations:JikanApi:BaseUrl").Value;
+                var baseUrl = configuration.GetSection("Integrations:JikanApi:BaseLink").Value;
 
                 httpClient.BaseAddress = new Uri($"{baseUrl!.TrimEnd('/')}/anime/");
             })
@@ -54,7 +54,7 @@ public static class ConfigureIntegrationServices
 
         services.AddHttpClient<JikanSeasonsHttpClient>(httpClient =>
             {
-                var baseUrl = configuration.GetSection("Integrations:JikanApi:BaseUrl").Value;
+                var baseUrl = configuration.GetSection("Integrations:JikanApi:BaseLink").Value;
 
                 httpClient.BaseAddress = new Uri($"{baseUrl!.TrimEnd('/')}/seasons/");
             })
@@ -65,7 +65,7 @@ public static class ConfigureIntegrationServices
 
         services.AddHttpClient<JikanTopHttpClient>(httpClient =>
             {
-                var baseUrl = configuration.GetSection("Integrations:JikanApi:BaseUrl").Value;
+                var baseUrl = configuration.GetSection("Integrations:JikanApi:BaseLink").Value;
 
                 httpClient.BaseAddress = new Uri($"{baseUrl!.TrimEnd('/')}/top/");
             })
@@ -91,7 +91,7 @@ public static class ConfigureIntegrationServices
         
         services.AddHttpClient<TmdbSearchHttpClient>(httpClient =>
         {
-            var baseUrl = configuration.GetSection("Integrations:TmdbApi:BaseUrl").Value;
+            var baseUrl = configuration.GetSection("Integrations:TmdbApi:BaseLink").Value;
             var bearerToken = new System.Net.Http.Headers.AuthenticationHeaderValue(
                 "Bearer",
                 configuration.GetSection("Integrations:TmdbApi:ApiToken").Value);
@@ -101,7 +101,7 @@ public static class ConfigureIntegrationServices
         });
         services.AddHttpClient<TmdbMovieHttpClient>(httpClient =>
         {
-            var baseUrl = configuration.GetSection("Integrations:TmdbApi:BaseUrl").Value;
+            var baseUrl = configuration.GetSection("Integrations:TmdbApi:BaseLink").Value;
             var bearerToken = new System.Net.Http.Headers.AuthenticationHeaderValue(
                 "Bearer",
                 configuration.GetSection("Integrations:TmdbApi:ApiToken").Value);

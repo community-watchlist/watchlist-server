@@ -42,7 +42,7 @@ public class CreateTitleCommandHandler(
     {
         var slug = SlugGenerator.Generate(title);
         var titleSlugs = await titlePropertiesRepository.GetAllSlugs(slug, cancellationToken);
-        return SlugGenerator.GenerateWithNumber(title, titleSlugs);
+        return SlugGenerator.GenerateWithNumber(title, titleSlugs.ToHashSet());
     }
     
     private async Task<Either<TitleException, Title>> CreateEntity(
@@ -84,7 +84,7 @@ public class CreateTitleCommandHandler(
         }
         catch (Exception exception)
         {
-            throw new TitleUnhadledException(TitleId.Empty(), exception);
+            throw new TitleUnhandledException(TitleId.Empty(), exception);
         }
     }
 }

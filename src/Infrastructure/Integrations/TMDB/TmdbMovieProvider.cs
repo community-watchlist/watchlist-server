@@ -1,4 +1,5 @@
-﻿using Application.Common.Interfaces.Integrations.Titles.Movies;
+﻿using Application.Common.Exceptions;
+using Application.Common.Interfaces.Integrations.Titles.Movies;
 using Application.Titles.Dtos;
 using Domain.Titles.Attributes;
 using Infrastructure.Integrations.TMDB.Clients;
@@ -13,7 +14,7 @@ public class TmdbMovieProvider(TmdbMovieHttpClient movieHttpClient, TmdbSearchHt
     private const int QueryLimit = 20;
     private const string Provider = "tmdb";
     
-    public async Task<IReadOnlyList<TitleMetadata>> GetPopular(CancellationToken cancellationToken)
+    public async Task<Either<ProviderException, IReadOnlyList<TitleMetadata>>> GetPopular(CancellationToken cancellationToken)
     {
         var response = await movieHttpClient.GetPopular(cancellationToken);
         
@@ -33,7 +34,7 @@ public class TmdbMovieProvider(TmdbMovieHttpClient movieHttpClient, TmdbSearchHt
         return results;
     }
 
-    public async Task<IReadOnlyList<TitleMetadata>> GetTopRated(CancellationToken cancellationToken)
+    public async Task<Either<ProviderException, IReadOnlyList<TitleMetadata>>> GetTopRated(CancellationToken cancellationToken)
     {
         var response = await movieHttpClient.GetTopRated(cancellationToken);
         
@@ -53,7 +54,7 @@ public class TmdbMovieProvider(TmdbMovieHttpClient movieHttpClient, TmdbSearchHt
         return results;
     }
 
-    public async Task<IReadOnlyList<TitleMetadata>> GetUpcoming(CancellationToken cancellationToken)
+    public async Task<Either<ProviderException, IReadOnlyList<TitleMetadata>>> GetUpcoming(CancellationToken cancellationToken)
     {
         var response = await movieHttpClient.GetUpcoming(cancellationToken);
         
@@ -73,7 +74,7 @@ public class TmdbMovieProvider(TmdbMovieHttpClient movieHttpClient, TmdbSearchHt
         return results;
     }
 
-    public async Task<IReadOnlyList<TitleMetadata>> GetBySearch(string query, CancellationToken cancellationToken)
+    public async Task<Either<ProviderException, IReadOnlyList<TitleMetadata>>> GetBySearch(string query, CancellationToken cancellationToken)
     {
         var response = await searchHttpClient.SearchMovie(query, cancellationToken);
         
@@ -93,9 +94,9 @@ public class TmdbMovieProvider(TmdbMovieHttpClient movieHttpClient, TmdbSearchHt
         return results;
     }
 
-    public async Task<Option<TitleDetailsMetadata>> GetMovieById(string movieId, string provider, CancellationToken cancellationToken)
+    public async Task<Either<ProviderException, TitleDetailsMetadata>> GetMovieById(string movieId, string provider, CancellationToken cancellationToken)
     {
-        VerifyProvider(provider);
+        if (provider != Provider) return new ProviderNotSupportedException(Provider, provider);
         var response = await movieHttpClient.GetById(movieId, cancellationToken);
         
         if (response == null)
@@ -111,13 +112,5 @@ public class TmdbMovieProvider(TmdbMovieHttpClient movieHttpClient, TmdbSearchHt
         
         return MovieDetailsApiResponseData.ToMetadata(response, rating, relations);
         
-    }
-    
-    private void VerifyProvider(string provider)
-    {
-        if (provider != Provider)
-        { // TODO: add custom exception
-            throw new NotImplementedException($"Provider {provider} is not supported!");
-        } 
     }
 }

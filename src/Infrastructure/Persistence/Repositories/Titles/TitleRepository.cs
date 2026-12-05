@@ -23,7 +23,7 @@ public class TitleRepository(ApplicationDbContext context) : ITitleRepository, I
             .AsNoTracking()
             .Where(x => 
                 x.OriginalTitle.ToLower().Contains(query.Trim().ToLower()) 
-                && type == null || x.Type.Equals(type))
+                && (type == null || x.Type.Equals(type)))
             .ToListAsync(cancellationToken);
     }
 
@@ -74,10 +74,9 @@ public class TitleRepository(ApplicationDbContext context) : ITitleRepository, I
     public async Task<Option<Title>> GetById(TitleId titleId, TitleType? type, CancellationToken cancellationToken)
     {
         var entity = await context.Titles
-            .AsNoTracking()
             .FirstOrDefaultAsync(x => 
                 x.Id == titleId 
-                && type == null || x.Type.Equals(type), cancellationToken);
+                && (type == null || x.Type.Equals(type)), cancellationToken);
         return entity ?? Option<Title>.None;
     }
     
@@ -88,7 +87,7 @@ public class TitleRepository(ApplicationDbContext context) : ITitleRepository, I
             .Include(x => x.Poster)
             .FirstOrDefaultAsync(x => 
                 x.Id == titleId 
-                && type == null || x.Type.Equals(type), cancellationToken);
+                && (type == null || x.Type.Equals(type)), cancellationToken);
         return entity ?? Option<Title>.None;
     }
     
@@ -99,7 +98,7 @@ public class TitleRepository(ApplicationDbContext context) : ITitleRepository, I
             .Include(x => x.Properties)
             .FirstOrDefaultAsync(x => 
                 x.Properties!.Slug == slug 
-                && type == null || x.Type.Equals(type), cancellationToken);
+                && (type == null || x.Type.Equals(type)), cancellationToken);
         return entity ?? Option<Title>.None;
     }
 
@@ -112,7 +111,7 @@ public class TitleRepository(ApplicationDbContext context) : ITitleRepository, I
             .Include(x => x.Properties)
             .FirstOrDefaultAsync(x => 
                 x.Id == titleId 
-                && type == null || x.Type.Equals(type), cancellationToken);
+                && (type == null || x.Type.Equals(type)), cancellationToken);
         return entity ?? Option<Title>.None;
     }
 

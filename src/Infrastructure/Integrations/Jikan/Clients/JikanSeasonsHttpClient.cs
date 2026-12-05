@@ -7,7 +7,7 @@ public class JikanSeasonsHttpClient(HttpClient httpClient)
 {
     public async Task<AnimeSeasonApiResponseData?> GetCurrentSeason(CancellationToken cancellationToken)
     {
-        using var response = await httpClient.GetAsync("seasons/now", cancellationToken);
+        using var response = await httpClient.GetAsync("now", cancellationToken);
 
         if (!response.IsSuccessStatusCode)
         {
