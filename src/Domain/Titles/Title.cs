@@ -23,7 +23,7 @@ public class Title
 
     public bool IsStale => FetchedAt == null || FetchedAt < DateTime.UtcNow.AddDays(-1);
     public bool IsDetailed => Attributes != null 
-                              && (String.IsNullOrEmpty(Attributes.BackdropImageUrl)
+                              && (!String.IsNullOrEmpty(Attributes.BackdropImageUrl)
                                   || Attributes.ExternalPopularity.HasValue
                                   || Attributes.Runtime.HasValue
                                   || Attributes.Aired != null
