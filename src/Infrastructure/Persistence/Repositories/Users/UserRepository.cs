@@ -11,6 +11,7 @@ public class UserRepository(ApplicationDbContext context) : IUserQueries, IUserR
     public async Task<IReadOnlyList<User>> GetAll(CancellationToken cancellationToken)
     {
         return await context.Users
+            .IgnoreQueryFilters()
             .AsNoTracking()
             .ToListAsync(cancellationToken);
     }

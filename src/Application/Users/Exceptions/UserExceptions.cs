@@ -25,3 +25,6 @@ public class UserUnhandledException(UserId userId, Exception innerException)
 
 public class CannotChangeOwnRoleException(UserId userId)
     : UserException(userId, $"User {userId} cannot change their own role");
+
+public class CannotDeleteOwnAccountException(UserId userId)
+    : UserException(userId, $"User {userId} cannot delete their own account");
