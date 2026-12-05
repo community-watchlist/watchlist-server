@@ -74,7 +74,6 @@ public class TitleRepository(ApplicationDbContext context) : ITitleRepository, I
     public async Task<Option<Title>> GetById(TitleId titleId, TitleType? type, CancellationToken cancellationToken)
     {
         var entity = await context.Titles
-            .AsNoTracking()
             .FirstOrDefaultAsync(x => 
                 x.Id == titleId 
                 && type == null || x.Type.Equals(type), cancellationToken);
