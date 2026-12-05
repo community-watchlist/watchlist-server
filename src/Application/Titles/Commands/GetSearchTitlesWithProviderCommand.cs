@@ -1,9 +1,11 @@
-﻿using Application.Common.Helpers.Slugs;
+﻿using Application.Common.Exceptions;
+using Application.Common.Helpers.Slugs;
 using Application.Common.Interfaces.Integrations.Titles.Anime;
 using Application.Common.Interfaces.Integrations.Titles.Movies;
 using Application.Common.Interfaces.Repositories.Titles;
 using Application.Titles.Dtos;
 using Application.Titles.Exceptions;
+using Collections = System.Collections.Generic;
 using Domain.Titles;
 using Domain.Titles.Poster;
 using Domain.Titles.Properties;
@@ -35,10 +37,12 @@ public class SearchTitleWithProviderCommandHandler(
         var titleType = TitleType.From(request.TitleType);
         var titleMetadata = await GetSearchTitleMetadata(titleType, request.Query, cancellationToken);
 
-        return await UpsertTitles(titleMetadata, cancellationToken);
+        return await titleMetadata.MatchAsync(
+            tm => UpsertTitles(tm, cancellationToken),
+            e => new TitlesCouldNotBeFetched(TitleId.Empty(), e));
     }
     
-    private async Task<IReadOnlyList<TitleMetadata>> GetSearchTitleMetadata(
+    private async Task<Either<ProviderException, IReadOnlyList<TitleMetadata>>> GetSearchTitleMetadata(
         TitleType titleType,
         string query,
         CancellationToken cancellationToken)
@@ -58,11 +62,14 @@ public class SearchTitleWithProviderCommandHandler(
         };
     }
     
-    private async Task<string> CreateSlug(string title, CancellationToken cancellationToken)
+    private async Task<string> CreateSlug(string title, Collections.HashSet<string> occupied, CancellationToken cancellationToken)
     {
         var slug = SlugGenerator.Generate(title);
         var titleSlugs = await titlePropertiesRepository.GetAllSlugs(slug, cancellationToken);
-        return SlugGenerator.GenerateWithNumber(title, titleSlugs);
+        Collections.HashSet<string> totalOccupied = titleSlugs.ToHashSet();
+        totalOccupied.UnionWith(occupied);
+        
+        return SlugGenerator.GenerateWithNumber(title, totalOccupied);
     }
 
     private async Task<Either<TitleException, IReadOnlyList<Title>>> UpsertTitles(
@@ -70,6 +77,7 @@ public class SearchTitleWithProviderCommandHandler(
         CancellationToken cancellationToken)
     {
         List<Either<TitleException, Title>> resultTitles = []; 
+        Collections.HashSet<string> occupiedSlugs = [];
         
         foreach (var title in titleMetadata)
         {
@@ -84,7 +92,7 @@ public class SearchTitleWithProviderCommandHandler(
             
             var changedTitle = await existingTitle.MatchAsync(
                 et => UpdateTitle(et, title, cancellationToken),
-                () => CreateTitle(title, cancellationToken));
+                () => CreateTitle(title, occupiedSlugs, cancellationToken));
 
             await changedTitle.MatchAsync(
                 t => UpsertTitlePoster(t.Id, title.Poster, cancellationToken),
@@ -99,12 +107,14 @@ public class SearchTitleWithProviderCommandHandler(
 
     private async Task<Either<TitleException, Title>> CreateTitle(
         TitleMetadata titleMetadata,
+        Collections.HashSet<string> occupiedSlugs,
         CancellationToken cancellationToken)
     {
         try
         {
             var title = TitleMetadata.ToDomainModel(titleMetadata);
-            var slug = await CreateSlug(title.OriginalTitle, cancellationToken);
+            var slug = await CreateSlug(title.OriginalTitle, occupiedSlugs, cancellationToken);
+            occupiedSlugs.Add(slug);
             
             var newTitle = Title.New(
                 id: TitleId.New(),
@@ -119,7 +129,7 @@ public class SearchTitleWithProviderCommandHandler(
             
             var titleProperties = TitleProperties.New(
                 id: TitlePropertiesId.New(),
-                titleId: title.Id,
+                titleId: newTitle.Id,
                 slug: slug,
                 scoreAverage: null,
                 scoreCount: null,
@@ -130,7 +140,7 @@ public class SearchTitleWithProviderCommandHandler(
         }
         catch (Exception exception)
         {
-            throw new TitleUnhadledException(TitleId.Empty(), exception);
+            throw new TitleUnhandledException(TitleId.Empty(), exception);
         }
     } 
     
@@ -157,7 +167,7 @@ public class SearchTitleWithProviderCommandHandler(
         }
         catch (Exception exception)
         {
-            throw new TitleUnhadledException(TitleId.Empty(), exception);
+            throw new TitleUnhandledException(TitleId.Empty(), exception);
         }
     } 
     
@@ -195,7 +205,7 @@ public class SearchTitleWithProviderCommandHandler(
         }
         catch (Exception exception)
         {
-            throw new TitleUnhadledException(titleId, exception);
+            throw new TitleUnhandledException(titleId, exception);
         }
     }
     
@@ -221,7 +231,7 @@ public class SearchTitleWithProviderCommandHandler(
         }
         catch (Exception exception)
         {
-            throw new TitleUnhadledException(titlePoster.TitleId, exception);
+            throw new TitleUnhandledException(titlePoster.TitleId, exception);
         }
     }
 }

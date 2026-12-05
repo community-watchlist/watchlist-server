@@ -74,13 +74,13 @@ public record MovieApiResponseData
             ExternalScore: (float)response.VoteAverage,
             ExternalScoreCount: response.VoteCount,
             ReleaseDate: response.ReleaseDate != null
-                ? new DateTime((DateOnly)response.ReleaseDate, new TimeOnly(0, 0, 0))
+                ? new DateTime((DateOnly)response.ReleaseDate, new TimeOnly(0, 0, 0), DateTimeKind.Utc)
                 : null,
             Episodes: null,
             MediaType: response.MediaType);
 
-    public static Relation ToTitleRelation(MovieApiResponseData response)
-        => Relation.New(
+    public static RelationData ToTitleRelation(MovieApiResponseData response)
+        => RelationData.New(
             titleRelationType: TitleRelationType.Other,
             originalTitle: response.OriginalTitle,
             externalId: response.Id.ToString());
