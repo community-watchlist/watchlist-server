@@ -47,4 +47,7 @@ public class UserRole : ValueObject
             yield return User;
         }
     }
+    
+    public static bool Contains(string? value)
+        => AllowedRoles.Any(x => x.ToString() == value);
 }

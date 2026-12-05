@@ -91,6 +91,12 @@ public class User
         UpdatedAt = DateTime.UtcNow;
     }
     
+    public void UpdateRole(UserRole role)
+    {
+        Role = role;
+        UpdatedAt = DateTime.UtcNow;
+    }
+    
     public void UpdateLastSeen()
     {
         LastSeenAt = DateTime.UtcNow;
