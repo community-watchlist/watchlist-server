@@ -7,7 +7,7 @@ public record WatchlistDto(
     Guid UserId,
     bool IsPublic,
     DateTime CreatedAt,
-    WatchlistBannerDto? Banner)
+    string? BannerUrl)
 {
     public static WatchlistDto FromDomainModel(Watchlist watchlist)
         => new(
@@ -15,9 +15,7 @@ public record WatchlistDto(
             UserId: watchlist.UserId.Value,
             IsPublic: watchlist.IsPublic,
             CreatedAt: watchlist.CreatedAt,
-            Banner: watchlist.Banner is not null
-                ? WatchlistBannerDto.FromDomainModel(watchlist.Banner)
-                : null);
+            BannerUrl: watchlist.Banner?.FileUrl);
 }
 
 public record UpdateWatchlistDto(bool IsPublic);
