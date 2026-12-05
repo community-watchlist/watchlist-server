@@ -27,6 +27,32 @@ public class AdminUsersController(ISender sender,
     }
 
     [Tags("Admin Users")]
+    [HttpGet("users/{userId:guid}")]
+    public async Task<ActionResult<AdminUserDto>> GetUserById(
+        [FromRoute] Guid userId,
+        CancellationToken cancellationToken)
+    {
+        var user = await userQueries.GetByIdForAdmin(new UserId(userId), cancellationToken);
+
+        return user.Match<ActionResult<AdminUserDto>>(
+            u => AdminUserDto.FromDomainModel(u),
+            () => NotFound());
+    }
+
+    [Tags("Admin Users")]
+    [HttpGet("users/{username}")]
+    public async Task<ActionResult<AdminUserDto>> GetUserByUsername(
+        [FromRoute] string username,
+        CancellationToken cancellationToken)
+    {
+        var user = await userQueries.GetByUsernameForAdmin(username, cancellationToken);
+
+        return user.Match<ActionResult<AdminUserDto>>(
+            u => AdminUserDto.FromDomainModel(u),
+            () => NotFound());
+    }
+    
+    [Tags("Admin Users")]
     [HttpPatch("users/{userId:guid}/role")]
     public async Task<ActionResult<AdminUserDto>> UpdateUserRole(
         [FromRoute] Guid userId,
@@ -68,32 +94,6 @@ public class AdminUsersController(ISender sender,
         return result.Match<ActionResult<AdminUserDto>>(
             u => AdminUserDto.FromDomainModel(u),
             e => e.ToObjectResult());
-    }
-    
-    [Tags("Admin Users")]
-    [HttpGet("users/{userId:guid}")]
-    public async Task<ActionResult<AdminUserDto>> GetUserById(
-        [FromRoute] Guid userId,
-        CancellationToken cancellationToken)
-    {
-        var user = await userQueries.GetByIdForAdmin(new UserId(userId), cancellationToken);
-
-        return user.Match<ActionResult<AdminUserDto>>(
-            u => AdminUserDto.FromDomainModel(u),
-            () => NotFound());
-    }
-
-    [Tags("Admin Users")]
-    [HttpGet("users/{username}")]
-    public async Task<ActionResult<AdminUserDto>> GetUserByUsername(
-        [FromRoute] string username,
-        CancellationToken cancellationToken)
-    {
-        var user = await userQueries.GetByUsernameForAdmin(username, cancellationToken);
-
-        return user.Match<ActionResult<AdminUserDto>>(
-            u => AdminUserDto.FromDomainModel(u),
-            () => NotFound());
     }
     
     [Tags("Admin Users")]
