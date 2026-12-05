@@ -94,7 +94,7 @@ public static class ConfigureIntegrationServices
             var baseUrl = configuration.GetSection("Integrations:TmdbApi:BaseLink").Value;
             var bearerToken = new System.Net.Http.Headers.AuthenticationHeaderValue(
                 "Bearer",
-                configuration.GetSection("Integrations:TmdbApi:ApiToken").Value);
+                configuration.GetSection("Integrations:TmdbApi:AccessToken").Value);
             
             httpClient.BaseAddress = new Uri($"{baseUrl!.TrimEnd('/')}/search/");
             httpClient.DefaultRequestHeaders.Authorization = bearerToken;
@@ -104,7 +104,7 @@ public static class ConfigureIntegrationServices
             var baseUrl = configuration.GetSection("Integrations:TmdbApi:BaseLink").Value;
             var bearerToken = new System.Net.Http.Headers.AuthenticationHeaderValue(
                 "Bearer",
-                configuration.GetSection("Integrations:TmdbApi:ApiToken").Value);
+                configuration.GetSection("Integrations:TmdbApi:AccessToken").Value);
             
             httpClient.BaseAddress = new Uri($"{baseUrl!.TrimEnd('/')}/movie/");
             httpClient.DefaultRequestHeaders.Authorization = bearerToken;

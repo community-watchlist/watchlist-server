@@ -114,7 +114,7 @@ public record MovieDetailsApiResponseData
             ExternalScore: (float)response.VoteAverage,
             ExternalScoreCount: response.VoteCount,
             ReleaseDate: response.ReleaseDate != null
-                ? new DateTime((DateOnly)response.ReleaseDate, new TimeOnly(0, 0, 0))
+                ? new DateTime((DateOnly)response.ReleaseDate, new TimeOnly(0, 0, 0), DateTimeKind.Utc)
                 : null,
             ExternalPopularity: (decimal)response.Popularity,
             Runtime: response.Runtime,
