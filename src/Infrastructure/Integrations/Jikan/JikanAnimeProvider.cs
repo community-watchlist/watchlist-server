@@ -1,4 +1,5 @@
-﻿using Application.Common.Interfaces.Integrations.Titles.Anime;
+﻿using Application.Common.Exceptions;
+using Application.Common.Interfaces.Integrations.Titles.Anime;
 using Application.Episodes.Dtos;
 using Application.Titles.Dtos;
 using Infrastructure.Integrations.Jikan.Clients;
@@ -108,11 +109,11 @@ public class JikanAnimeProvider(
         return await GetEpisodeByPosition(parameters[0], parameters[1], provider, cancellationToken);
     }
 
-    private void VerifyProvider(string provider)
+    private void VerifyProvider(string value)
     {
-        if (provider != Provider)
-        { // TODO: add custom exception
-            throw new NotImplementedException($"Provider {provider} is not supported!");
+        if (value != Provider)
+        {
+            throw new ProviderNotSupportedException(Provider, value);
         } 
     }
 }

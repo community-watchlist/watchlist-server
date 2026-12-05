@@ -1,4 +1,5 @@
-﻿using Application.Common.Interfaces.Integrations.Titles.Movies;
+﻿using Application.Common.Exceptions;
+using Application.Common.Interfaces.Integrations.Titles.Movies;
 using Application.Titles.Dtos;
 using Domain.Titles.Attributes;
 using Infrastructure.Integrations.TMDB.Clients;
@@ -113,11 +114,11 @@ public class TmdbMovieProvider(TmdbMovieHttpClient movieHttpClient, TmdbSearchHt
         
     }
     
-    private void VerifyProvider(string provider)
+    private void VerifyProvider(string value)
     {
-        if (provider != Provider)
-        { // TODO: add custom exception
-            throw new NotImplementedException($"Provider {provider} is not supported!");
+        if (value != Provider)
+        {
+            throw new ProviderNotSupportedException(Provider, value);
         } 
     }
 }
