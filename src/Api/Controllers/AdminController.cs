@@ -3,6 +3,7 @@ using Api.Extensions;
 using Api.Modules.Errors;
 using Application.Common.Interfaces.Queries.Users;
 using Application.Users.Commands;
+using Domain.Users;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -12,14 +13,15 @@ namespace Api.Controllers;
 [ApiController]
 [Authorize(Roles = "admin")]
 [Route("admin")]
-public class AdminUsersController(ISender sender, IUserQueries userQueries) : ControllerBase
+public class AdminUsersController(ISender sender, 
+    IUserQueries userQueries) : ControllerBase
 {
     [Tags("Admin Users")]
     [HttpGet("users")]
     public async Task<ActionResult<IReadOnlyList<AdminUserDto>>> GetUsers(
         CancellationToken cancellationToken)
     {
-        var users = await userQueries.GetAll(cancellationToken);
+        var users = await userQueries.GetAllForAdmin(cancellationToken);
 
         return users.Select(AdminUserDto.FromDomainModel).ToList();
     }
@@ -66,5 +68,31 @@ public class AdminUsersController(ISender sender, IUserQueries userQueries) : Co
         return result.Match<ActionResult<AdminUserDto>>(
             u => AdminUserDto.FromDomainModel(u),
             e => e.ToObjectResult());
+    }
+    
+    [Tags("Admin Users")]
+    [HttpGet("users/{userId:guid}")]
+    public async Task<ActionResult<AdminUserDto>> GetUserById(
+        [FromRoute] Guid userId,
+        CancellationToken cancellationToken)
+    {
+        var user = await userQueries.GetByIdForAdmin(new UserId(userId), cancellationToken);
+
+        return user.Match<ActionResult<AdminUserDto>>(
+            u => AdminUserDto.FromDomainModel(u),
+            () => NotFound());
+    }
+
+    [Tags("Admin Users")]
+    [HttpGet("users/{username}")]
+    public async Task<ActionResult<AdminUserDto>> GetUserByUsername(
+        [FromRoute] string username,
+        CancellationToken cancellationToken)
+    {
+        var user = await userQueries.GetByUsernameForAdmin(username, cancellationToken);
+
+        return user.Match<ActionResult<AdminUserDto>>(
+            u => AdminUserDto.FromDomainModel(u),
+            () => NotFound());
     }
 }
