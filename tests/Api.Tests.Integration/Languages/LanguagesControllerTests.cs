@@ -14,11 +14,6 @@ public class LanguagesControllerTests(IntegrationTestWebFactory factory) : BaseI
     [Fact]
     public async Task ShouldGetAllLanguages()
     {
-        // Arrange
-        var seededLanguages = await Context.Languages
-            .AsNoTracking()
-            .ToListAsync();
-
         // Act
         var response = await Client.GetAsync(BaseRoute);
 
@@ -26,6 +21,11 @@ public class LanguagesControllerTests(IntegrationTestWebFactory factory) : BaseI
         response.StatusCode.Should().Be(HttpStatusCode.OK);
         var dtos = await ReadFromJsonAsync<List<LanguageDto>>(response);
         dtos.Should().NotBeNull();
+        
+        var seededLanguages = await Context.Languages
+            .AsNoTracking()
+            .ToListAsync();
+        
         dtos!.Should().HaveCount(seededLanguages.Count);
         dtos.Should().BeEquivalentTo(seededLanguages.Select(LanguageDto.FromDomainModel));
     }
