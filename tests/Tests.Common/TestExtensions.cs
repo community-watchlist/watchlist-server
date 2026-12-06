@@ -1,9 +1,14 @@
 using System.Security.Claims;
 using System.Text.Encodings.Web;
+using Api.Modules.Auth;
+using Application.Common.Interfaces.Queries.Users;
+using Domain.Users;
+using LanguageExt;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
@@ -20,9 +25,18 @@ public static class TestExtensions
                 services.AddAuthentication(defaultScheme: "TestScheme")
                     .AddScheme<AuthenticationSchemeOptions, TestAuthHandler>(
                         "TestScheme", _ => {});
+                
+                services.RemoveAll<IUserProvisioningService>();
+                services.AddScoped<IUserProvisioningService, FakeUserProvisioningService>();
             });
         });
     }
+}
+
+public static class TestAuthConstants
+{
+    public const string Scheme = "TestScheme";
+    public const string DefaultClerkId = "user_test_default_clerk_id";
 }
 
 public class TestAuthHandler(
@@ -33,12 +47,23 @@ public class TestAuthHandler(
 {
     protected override Task<AuthenticateResult> HandleAuthenticateAsync()
     {
-        var claims = new[] { new Claim(ClaimTypes.Role, "admin") };
-        var identity = new ClaimsIdentity(claims, "TestScheme");
-        var principal = new ClaimsPrincipal(identity);
-        var ticket = new AuthenticationTicket(principal, "TestScheme");
+        if (!Request.Headers.ContainsKey("Authorization"))
+            return Task.FromResult(AuthenticateResult.NoResult());
 
-        var result = AuthenticateResult.Success(ticket);
-        return Task.FromResult(result);
+        var clerkId = Request.Headers.TryGetValue("X-Test-Clerk-Id", out var customId)
+            ? customId.ToString()
+            : TestAuthConstants.DefaultClerkId;
+
+        var identity = new ClaimsIdentity([new Claim("sub", clerkId)], "TestScheme");
+        var ticket = new AuthenticationTicket(new ClaimsPrincipal(identity), "TestScheme");
+
+        return Task.FromResult(AuthenticateResult.Success(ticket));
     }
+}
+
+
+public class FakeUserProvisioningService(IUserQueries userQueries) : IUserProvisioningService
+{
+    public Task<Option<User>> GetOrCreateAsync(string clerkId, CancellationToken cancellationToken)
+        => userQueries.GetByClerkId(clerkId, cancellationToken);
 }
