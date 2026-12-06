@@ -6,7 +6,6 @@ using Application.Common.Interfaces.Queries.Users;
 using Application.Titles.Commands;
 using Application.Titles.Commands.TitlePosters;
 using Application.Users.Commands;
-using Domain.Titles;
 using Domain.Users;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;

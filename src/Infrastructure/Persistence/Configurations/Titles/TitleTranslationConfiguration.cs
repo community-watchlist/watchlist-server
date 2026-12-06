@@ -22,7 +22,7 @@ public class TitleTranslationConfiguration : IEntityTypeConfiguration<TitleTrans
             .WithMany(x => x.TitleTranslations)
             .HasForeignKey(x => x.TitleId)
             .HasConstraintName("fk_title_translation_title_id")
-            .OnDelete(DeleteBehavior.Restrict);
+            .OnDelete(DeleteBehavior.Cascade);
 
         builder.Property(x => x.LanguageCode)
             .HasConversion(x => x.ToString(), x => LanguageCode.From(x))
@@ -32,7 +32,7 @@ public class TitleTranslationConfiguration : IEntityTypeConfiguration<TitleTrans
             .WithMany()
             .HasForeignKey(x => x.LanguageCode)
             .HasConstraintName("fk_title_translation_language_code")
-            .OnDelete(DeleteBehavior.Restrict);
+            .OnDelete(DeleteBehavior.Cascade);
             
         builder.HasIndex(x => new { x.TitleId, x.LanguageCode })
             .IsUnique();

@@ -24,7 +24,7 @@ public class TitlePosterConfiguration : IEntityTypeConfiguration<TitlePoster>
             .WithOne()
             .HasForeignKey<TitlePoster>(x => x.TitleId)
             .HasConstraintName("fk_title_poster_title_id")
-            .OnDelete(DeleteBehavior.Restrict);
+            .OnDelete(DeleteBehavior.Cascade);
         
         builder.Property(x => x.OriginalFileName)
             .HasColumnType("varchar(255)")
