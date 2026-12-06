@@ -8,13 +8,34 @@ namespace Infrastructure.Persistence.Repositories.Users;
 
 public class UserRepository(ApplicationDbContext context) : IUserQueries, IUserRepository
 {
-    public async Task<IReadOnlyList<User>> GetAll(CancellationToken cancellationToken)
+    public async Task<IReadOnlyList<User>> GetAllForAdmin(CancellationToken cancellationToken)
     {
         return await context.Users
+            .IgnoreQueryFilters()
             .AsNoTracking()
             .ToListAsync(cancellationToken);
     }
+    public async Task<Option<User>> GetByIdForAdmin(UserId id, CancellationToken cancellationToken)
+    {
+        var entity = await context.Users
+            .IgnoreQueryFilters()
+            .Include(x => x.Picture)
+            .Include(x => x.Banner)
+            .FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
+        return entity ?? Option<User>.None;
+    }
 
+    public async Task<Option<User>> GetByUsernameForAdmin(string username, CancellationToken cancellationToken)
+    {
+        var entity = await context.Users
+            .IgnoreQueryFilters()
+            .AsNoTracking()
+            .Include(x => x.Picture)
+            .Include(x => x.Banner)
+            .FirstOrDefaultAsync(x => x.Username == username, cancellationToken);
+        return entity ?? Option<User>.None;
+    }
+    
     public async Task<Option<User>> GetById(UserId id, CancellationToken cancellationToken)
     {
         var entity = await context.Users

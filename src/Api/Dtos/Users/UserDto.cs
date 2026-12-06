@@ -6,7 +6,6 @@ namespace Api.Dtos.Users;
 public record UserDto(
     Guid? Id,
     string ClerkId,
-    string Role,
     string Username,
     string? DisplayName,
     string Email,
@@ -23,7 +22,6 @@ public record UserDto(
         => new(
             Id: user.Id.Value,
             ClerkId: user.ClerkId,
-            Role: user.Role.ToString(),
             Username: user.Username,
             DisplayName: user.DisplayName,
             Email: user.Email,
