@@ -43,3 +43,5 @@ public record AdminUserDto(
                 ? UserBannerDto.FromDomainModel(user.Banner)
                 : null);
 }
+
+public record UpdateUserRoleDto(string Role);
