@@ -14,6 +14,7 @@ namespace Application.Episodes.Commands;
 public record GetEpisodeWithProviderCommand : IRequest<Either<EpisodeException, Episode>>
 {
     public required Guid EpisodeId { get; init; }
+    public required string TitleType { get; init; }
 }
 
 public class GetEpisodeWithProviderCommandHandler(
@@ -32,15 +33,24 @@ public class GetEpisodeWithProviderCommandHandler(
         return await episode.MatchAsync(
             async e =>
             {
-                if (!e.IsStale)
-                {
-                    return e;
-                }
-                var episodeMetadata = await FetchMetadata(e, cancellationToken);
+                var titleType = TitleType.From(request.TitleType);
+                var title = await titleRepository.GetById(e.TitleId, titleType, cancellationToken);
 
-                return await episodeMetadata.MatchAsync(
-                    em => UpdateEpisode(e, em, cancellationToken),
-                    ex => ex);
+                return await title.MatchAsync(async t =>
+                    {
+                        if (!e.IsStale)
+                        {
+                            return e;
+                        }
+
+                        var episodeMetadata = await FetchMetadata(e, cancellationToken);
+
+                        return await episodeMetadata.MatchAsync(
+                            em => UpdateEpisode(e, em, cancellationToken),
+                            ex => ex);
+                    },
+                    () => new EpisodeTitleNotFoundException(e.Id, e.TitleId));
+
             },
             () => new EpisodeNotFoundException(episodeId));
     }
