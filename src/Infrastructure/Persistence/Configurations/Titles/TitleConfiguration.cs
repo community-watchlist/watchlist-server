@@ -36,7 +36,7 @@ public class TitleConfiguration : IEntityTypeConfiguration<Title>
             .IsRequired();
 
         builder.Property(x => x.Overview)
-            .HasColumnType("varchar(2047)");
+            .HasColumnType("varchar(2048)");
 
         builder.Property(x => x.TitleReleaseStatus)
             .HasColumnType("varchar(32)")

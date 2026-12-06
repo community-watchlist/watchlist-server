@@ -8,6 +8,6 @@ public class CreateTitlePosterCommandValidator : AbstractValidator<CreateTitlePo
     public CreateTitlePosterCommandValidator()
     {
         RuleFor(x => x.TitleId).NotEmpty();
-        RuleFor(x => x.FileName).NotEmpty();
+        RuleFor(x => x.FileName).NotEmpty().MaximumLength(255);
     }
 }

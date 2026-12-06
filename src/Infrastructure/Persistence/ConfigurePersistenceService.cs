@@ -126,8 +126,6 @@ public static class ConfigurePersistenceServices
         services.AddScoped<EpisodeRepository>();
         services.AddScoped<IEpisodeQueries>(provider => provider.GetRequiredService<EpisodeRepository>());
         services.AddScoped<IEpisodeRepository>(provider => provider.GetRequiredService<EpisodeRepository>());
-        
-        //TODO add future repositories
     }
 
     private static void AddProviders(this IServiceCollection services)

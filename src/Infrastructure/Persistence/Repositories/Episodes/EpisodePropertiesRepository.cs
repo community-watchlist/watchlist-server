@@ -25,6 +25,15 @@ public class EpisodePropertiesRepository(ApplicationDbContext context) : IEpisod
         return entity ?? Option<EpisodeProperties>.None;
     }
     
+    public async Task<IReadOnlyList<string>> GetAllSlugs(string slug, CancellationToken cancellationToken)
+    {
+        return await context.EpisodeProperties
+            .AsNoTracking()
+            .Where(x => x.Slug.StartsWith(slug))
+            .Select(x => x.Slug)
+            .ToListAsync(cancellationToken);
+    }
+    
     public async Task<Option<EpisodeProperties>> GetByEpisodeId(EpisodeId episodeId, CancellationToken cancellationToken)
     {
         var entity = await context.EpisodeProperties

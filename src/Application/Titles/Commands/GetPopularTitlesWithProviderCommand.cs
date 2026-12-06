@@ -56,7 +56,7 @@ public class GetPopularTitlesWithProviderCommandHandler(
             var type when type.Equals(TitleType.Series) 
                 => throw new NotImplementedException(), // TODO: implement series provider
             
-            _ => throw new NotImplementedException()
+            _ => new ProviderUnhandledException(titleType.ToString())
         };
     }
     
