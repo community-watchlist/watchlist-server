@@ -58,7 +58,7 @@ public class SearchTitleWithProviderCommandHandler(
             var type when type.Equals(TitleType.Series) 
                 => throw new NotImplementedException(), // TODO: implement series provider
             
-            _ => []
+            _ => new ProviderUnhandledException(titleType.ToString())
         };
     }
     
