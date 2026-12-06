@@ -48,7 +48,7 @@ public class DeleteTitlePosterCommandHandler(
         }
         catch (Exception exception)
         {
-            throw new TitlePosterUnhadledException(TitlePosterId.Empty(), exception);
+            throw new TitlePosterUnhandledException(TitlePosterId.Empty(), exception);
         }
     }
 }
