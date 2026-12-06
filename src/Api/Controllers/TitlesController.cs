@@ -1,6 +1,8 @@
-﻿using Api.Dtos.Titles;
+﻿using Api.Dtos.Episodes;
+using Api.Dtos.Titles;
 using Api.Modules.Errors;
 using Application.Common.Interfaces.Queries.Titles;
+using Application.Episodes.Commands;
 using Application.Titles.Commands;
 using Domain.Titles;
 using MediatR;
@@ -8,10 +10,9 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Api.Controllers;
 
-
 [Route("titles")]
 [ApiController]
-public class TitleController(ISender sender, ITitleQueries titleQueries) : ControllerBase
+public class TitlesController(ISender sender, ITitleQueries titleQueries) : ControllerBase
 {
     [Tags("Titles")]
     [HttpGet]
@@ -220,6 +221,75 @@ public class TitleController(ISender sender, ITitleQueries titleQueries) : Contr
             e => e.ToObjectResult());
     }
 
+    [Tags("Episodes")]
+    [HttpGet("{type}/episodes/{id:guid}")]
+    public async Task<ActionResult<EpisodeDto>> GetEpisodeByIdTyped(
+        [FromRoute] string type,
+        [FromRoute] Guid id,
+        CancellationToken cancellationToken)
+    {
+        var parsedType = ParseType(type);
+        if (parsedType == null || !HasEpisodes(parsedType)) return NotFound();
+
+        var input = new GetEpisodeWithProviderCommand
+        {
+            EpisodeId = id,
+            TitleType = type
+        };
+        
+        var result = await sender.Send(input, cancellationToken);
+        return result.Match<ActionResult<EpisodeDto>>(
+            ep => EpisodeDto.FromDomainModel(ep),
+            e => e.ToObjectResult());
+    }
+    
+    [Tags("Episodes")]
+    [HttpGet("{type}/{id:guid}/episodes")]
+    public async Task<ActionResult<IReadOnlyList<EpisodeShortDto>>> GetAllEpisodeByIdTyped(
+        [FromRoute] string type,
+        [FromRoute] Guid id,
+        CancellationToken cancellationToken)
+    {
+        var parsedType = ParseType(type);
+        if (parsedType == null || !HasEpisodes(parsedType)) return NotFound();
+
+        var input = new GetAllEpisodesByTitleWithProviderCommand
+        {
+            TitleId = id,
+            TitleType = type
+        };
+        
+        var result = await sender.Send(input, cancellationToken);
+        
+        return result.Match<ActionResult<IReadOnlyList<EpisodeShortDto>>>(
+            ep => ep.Select(EpisodeShortDto.FromDomainModel).ToList(),
+            e => e.ToObjectResult());
+    }
+    
+    [Tags("Episodes")]
+    [HttpGet("{type}/{id:guid}/episodes/{position}")]
+    public async Task<ActionResult<EpisodeDto>> GetEpisodeByIdTyped(
+        [FromRoute] string type,
+        [FromRoute] Guid id,
+        [FromRoute] int position,
+        CancellationToken cancellationToken)
+    {
+        var parsedType = ParseType(type);
+        if (parsedType == null || !HasEpisodes(parsedType)) return NotFound();
+
+        var input = new GetEpisodeByTitleAndPositionWithProviderCommand
+        {
+            TitleId = id,
+            Position = position,
+            TitleType = type
+        };
+        
+        var result = await sender.Send(input, cancellationToken);
+        return result.Match<ActionResult<EpisodeDto>>(
+            ep => EpisodeDto.FromDomainModel(ep),
+            e => e.ToObjectResult());
+    }
+
     private TitleType? ParseType(string type)
     {
         if (!TitleType.Contains(type))
@@ -228,5 +298,14 @@ public class TitleController(ISender sender, ITitleQueries titleQueries) : Contr
         }
 
         return TitleType.From(type);
+    }
+
+    private bool HasEpisodes(TitleType type)
+    {
+        TitleType[] validTypes = new[] { TitleType.Anime, TitleType.Series };
+        if (validTypes.Contains(type))
+            return true;
+        
+        return false;
     }
 }
