@@ -58,7 +58,7 @@ public record MovieDetailsApiResponseData
     public List<ProductionCountryData> ProductionCountries { get; init; } = [];
 
     [JsonPropertyName("release_date")]
-    public DateOnly? ReleaseDate { get; init; }
+    public string? ReleaseDate { get; init; }
 
     [JsonPropertyName("revenue")]
     public long Revenue { get; init; }
@@ -113,8 +113,8 @@ public record MovieDetailsApiResponseData
             OriginalLanguage: response.OriginalLanguage,
             ExternalScore: (float)response.VoteAverage,
             ExternalScoreCount: response.VoteCount,
-            ReleaseDate: response.ReleaseDate != null
-                ? new DateTime((DateOnly)response.ReleaseDate, new TimeOnly(0, 0, 0), DateTimeKind.Utc)
+            ReleaseDate: !String.IsNullOrWhiteSpace(response.ReleaseDate)
+                ? DateTime.TryParse(response.ReleaseDate, out var date) ? date.ToUniversalTime() : null
                 : null,
             ExternalPopularity: (decimal)response.Popularity,
             Runtime: response.Runtime,

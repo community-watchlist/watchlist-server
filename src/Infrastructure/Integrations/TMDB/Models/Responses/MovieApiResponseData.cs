@@ -38,7 +38,7 @@ public record MovieApiResponseData
     public string? PosterPath { get; init; }
 
     [JsonPropertyName("release_date")]
-    public DateOnly? ReleaseDate { get; init; }
+    public string? ReleaseDate { get; init; }
 
     [JsonPropertyName("softcore")]
     public bool Softcore { get; init; }
@@ -73,8 +73,8 @@ public record MovieApiResponseData
             OriginalLanguage: response.OriginalLanguage,
             ExternalScore: (float)response.VoteAverage,
             ExternalScoreCount: response.VoteCount,
-            ReleaseDate: response.ReleaseDate != null
-                ? new DateTime((DateOnly)response.ReleaseDate, new TimeOnly(0, 0, 0), DateTimeKind.Utc)
+            ReleaseDate: !String.IsNullOrWhiteSpace(response.ReleaseDate)
+                ? DateTime.TryParse(response.ReleaseDate, out var date) ? date.ToUniversalTime() : null
                 : null,
             Episodes: null,
             MediaType: response.MediaType);
