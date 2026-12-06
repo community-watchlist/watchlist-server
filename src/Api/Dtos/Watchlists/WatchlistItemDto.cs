@@ -1,3 +1,4 @@
+using Domain.Titles.Attributes;
 using Domain.Watchlists.Items;
 using Domain.Watchlists.Items.Attributes;
 
@@ -6,20 +7,19 @@ namespace Api.Dtos.Watchlists;
 public record WatchlistItemDto(
     Guid Id,
     Guid WatchlistId,
-    Guid TitleId,
     string Status,
     int Progress,
     string? Tags,
     string? Notes,
     DateTime CreatedAt,
     DateTime? UpdatedAt,
-    WatchlistItemAttributesDto? Attributes)
+    WatchlistItemAttributesDto? Attributes,
+    TitleInfo TitleInfo)
 {
     public static WatchlistItemDto FromDomainModel(WatchlistItem item)
         => new(
             Id: item.Id.Value,
             WatchlistId: item.WatchlistId.Value,
-            TitleId: item.TitleId.Value,
             Status: item.Status.ToString(),
             Progress: item.Progress,
             Tags: item.Tags,
@@ -28,9 +28,16 @@ public record WatchlistItemDto(
             UpdatedAt: item.UpdatedAt,
             Attributes: item.Attributes is not null
                 ? WatchlistItemAttributesDto.FromDomainModel(item.Attributes)
-                : null);
-
-   
+                : null,
+            TitleInfo: new TitleInfo(
+                Id: item.Title!.Id.Value,
+                Type: item.Title.Type.ToString(),
+                Title: item.Title.OriginalTitle,
+                Overview: item.Title.Overview,
+                ReleaseStatus: item.Title.TitleReleaseStatus.ToString(),
+                TitleRating: item.Title.Attributes?.Rating.ToString() ?? TitleRating.NR.ToString(),
+                ReleaseDate: item.Title.Attributes?.ReleaseDate,
+                ExternalScore: item.Title.Attributes?.ExternalScore));
 }
 
 public record WatchlistItemAttributesDto(
@@ -59,3 +66,13 @@ public record UpdateWatchlistItemDto(
     string? Notes,
     DateTime? StartedAt,
     DateTime? FinishedAt);  
+
+public record TitleInfo(
+    Guid Id,
+    string Type,
+    string Title,
+    string? Overview,
+    string ReleaseStatus,
+    string TitleRating,
+    float? ExternalScore,
+    DateTime? ReleaseDate);
