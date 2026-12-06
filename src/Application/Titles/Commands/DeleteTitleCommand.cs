@@ -36,7 +36,7 @@ public class DeleteTitleCommandHandler(ITitleRepository titleRepository)
         }
         catch (Exception exception)
         {
-            throw new TitleUnhadledException(title.Id, exception);
+            throw new TitleUnhandledException(title.Id, exception);
         }
     }
 }

@@ -58,7 +58,7 @@ public record MovieDetailsApiResponseData
     public List<ProductionCountryData> ProductionCountries { get; init; } = [];
 
     [JsonPropertyName("release_date")]
-    public DateOnly? ReleaseDate { get; init; }
+    public string? ReleaseDate { get; init; }
 
     [JsonPropertyName("revenue")]
     public long Revenue { get; init; }
@@ -93,7 +93,7 @@ public record MovieDetailsApiResponseData
     public static TitleDetailsMetadata ToMetadata(
         MovieDetailsApiResponseData response,
         TitleRating rating,
-        List<Relation>? recommendedMovies
+        List<RelationData>? recommendedMovies
         )
         => new(
             Type: TitleType.Movie,
@@ -113,8 +113,8 @@ public record MovieDetailsApiResponseData
             OriginalLanguage: response.OriginalLanguage,
             ExternalScore: (float)response.VoteAverage,
             ExternalScoreCount: response.VoteCount,
-            ReleaseDate: response.ReleaseDate != null
-                ? new DateTime((DateOnly)response.ReleaseDate, new TimeOnly(0, 0, 0))
+            ReleaseDate: !String.IsNullOrWhiteSpace(response.ReleaseDate)
+                ? DateTime.TryParse(response.ReleaseDate, out var date) ? date.ToUniversalTime() : null
                 : null,
             ExternalPopularity: (decimal)response.Popularity,
             Runtime: response.Runtime,
@@ -123,7 +123,7 @@ public record MovieDetailsApiResponseData
             AverageRuntime: null,
             Aired: null,
             Broadcast: null,
-            AlternativeLinks: [Link.New("IMDB", $"https://www.imdb.com/title/{response.ImdbId}")],
+            AlternativeLinks: [LinkData.New("IMDB", $"https://www.imdb.com/title/{response.ImdbId}")],
             SocialLinks: null,
             StreamingLinks: null,
             Relations: recommendedMovies,

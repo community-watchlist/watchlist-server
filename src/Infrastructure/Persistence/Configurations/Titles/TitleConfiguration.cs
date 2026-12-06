@@ -88,7 +88,7 @@ public class TitleConfiguration : IEntityTypeConfiguration<Title>
                     .IsRequired();
                 broadcastAttributesBuilder.Property(x => x.Time).HasJsonPropertyName("time");
             });
-            attributesBuilder.OwnsMany<Link>(x => x.AlternativeLinks, alternativeLinksAttributesBuilder =>
+            attributesBuilder.OwnsMany<LinkData>(x => x.AlternativeLinks, alternativeLinksAttributesBuilder =>
             {
              
                 alternativeLinksAttributesBuilder.Property(x => x.SiteName).HasJsonPropertyName("site_name");
@@ -96,21 +96,21 @@ public class TitleConfiguration : IEntityTypeConfiguration<Title>
                     .HasJsonPropertyName("url")
                     .IsRequired();
             });
-            attributesBuilder.OwnsMany<Link>(x => x.StreamingLinks, streamingLinksAttributesBuilder =>
+            attributesBuilder.OwnsMany<LinkData>(x => x.StreamingLinks, streamingLinksAttributesBuilder =>
             {
                 streamingLinksAttributesBuilder.Property(x => x.SiteName).HasJsonPropertyName("site_name");
                 streamingLinksAttributesBuilder.Property(x => x.Url)
                     .HasJsonPropertyName("url")
                     .IsRequired();
             });
-            attributesBuilder.OwnsMany<Link>(x => x.SocialLinks, socialLinksAttributesBuilder =>
+            attributesBuilder.OwnsMany<LinkData>(x => x.SocialLinks, socialLinksAttributesBuilder =>
             {
                 socialLinksAttributesBuilder.Property(x => x.SiteName).HasJsonPropertyName("site_name");
                 socialLinksAttributesBuilder.Property(x => x.Url)
                     .HasJsonPropertyName("url")
                     .IsRequired();
             });
-            attributesBuilder.OwnsMany<Relation>(x => x.Relations, relationAttributesBuilder =>
+            attributesBuilder.OwnsMany<RelationData>(x => x.Relations, relationAttributesBuilder =>
             {
                 relationAttributesBuilder.Property(x => x.TitleRelationType)
                     .HasConversion(x => x.ToString(), x => TitleRelationType.From(x))

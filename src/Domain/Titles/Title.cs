@@ -22,7 +22,12 @@ public class Title
     public TitleAttributes? Attributes { get; private set; }
 
     public bool IsStale => FetchedAt == null || FetchedAt < DateTime.UtcNow.AddDays(-1);
-    public bool IsDetailed => Attributes != null && Attributes.BackdropImageUrl != null;
+    public bool IsDetailed => Attributes != null 
+                              && (!String.IsNullOrEmpty(Attributes.BackdropImageUrl)
+                                  || Attributes.ExternalPopularity.HasValue
+                                  || Attributes.Runtime.HasValue
+                                  || Attributes.Aired != null
+                                  || Attributes.Broadcast != null);
     public TitleProperties? Properties { get; } = null;
     public TitlePoster? Poster { get; } = null;
     public ICollection<TitleGenre>? TitleGenres { get; } = null;
