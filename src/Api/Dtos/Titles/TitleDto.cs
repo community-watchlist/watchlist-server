@@ -11,6 +11,7 @@ public record TitleDto(
     string Title,
     string? Overview,
     string ReleaseStatus,
+    string? TitlePosterUrl,
     DateTime CreatedAt,
     DateTime? UpdatedAt,
     DateTime? DeletedAt,
@@ -39,6 +40,7 @@ public record TitleDto(
             title.OriginalTitle,
             title.Overview,
             title.TitleReleaseStatus.ToString(),
+            title.Poster?.FileUrl,
             title.CreatedAt,
             title.UpdatedAt,
             title.DeletedAt,
@@ -71,7 +73,6 @@ public record CreateTitleDto(
 );
 
 public record UpdateTitleDto(
-    Guid TitleId,
     string TitleType,
     string Provider,
     string ExternalId,

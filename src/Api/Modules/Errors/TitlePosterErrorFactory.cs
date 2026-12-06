@@ -13,6 +13,7 @@ public static class TitlePosterErrorFactory
             {
                 TitlePosterAlreadyExistsException => StatusCodes.Status409Conflict,
                 TitlePosterNotFoundException => StatusCodes.Status404NotFound,
+                TitlePosterTitleNotFoundException => StatusCodes.Status404NotFound,
                 TitlePosterUnhandledException => StatusCodes.Status500InternalServerError,
                 _ => throw new NotImplementedException("Title Poster error handler is not implemented.")
             }

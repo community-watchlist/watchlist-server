@@ -21,7 +21,7 @@ public class TitlePosterConfiguration : IEntityTypeConfiguration<TitlePoster>
             .IsUnique();
         
         builder.HasOne(x => x.Title)
-            .WithOne()
+            .WithOne(x => x.Poster)
             .HasForeignKey<TitlePoster>(x => x.TitleId)
             .HasConstraintName("fk_title_poster_title_id")
             .OnDelete(DeleteBehavior.Cascade);

@@ -54,6 +54,8 @@ public class CreateTitlePosterCommandHandler(
             var titlePosterId = TitlePosterId.New();
             var fileExtension = Path.GetExtension(request.FileName);
             var filePath = TitlePoster.LocalFileStoragePath + titlePosterId + fileExtension;
+            if (!Directory.Exists(TitlePoster.LocalFileStoragePath))
+                Directory.CreateDirectory(TitlePoster.LocalFileStoragePath);
             
             await using var write = new FileStream(filePath, FileMode.Create, FileAccess.Write);
             await request.FileStream.CopyToAsync(write);

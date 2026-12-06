@@ -39,6 +39,8 @@ public class UpdateTitlePosterCommandHandler(ITitlePosterRepository titlePosterR
             var oldTitlePosterPath = titlePoster.FileUrl;
             var fileExtension = Path.GetExtension(request.FileName);
             var filePath = TitlePoster.LocalFileStoragePath + titlePoster.Id + fileExtension;
+            if (!Directory.Exists(TitlePoster.LocalFileStoragePath))
+                Directory.CreateDirectory(TitlePoster.LocalFileStoragePath);
             
             // Remove old image from the filesystem
             if (File.Exists(oldTitlePosterPath))
