@@ -23,12 +23,12 @@ public class TitlesController(ISender sender, ITitleQueries titleQueries) : Cont
     }
     
     [Tags("Titles")]
-    [HttpGet("{id:guid}")]
+    [HttpGet("{titleId:guid}")]
     public async Task<ActionResult<TitleDto>> GetById(
-        [FromRoute] Guid id,
+        [FromRoute] Guid titleId,
         CancellationToken cancellationToken)
     {
-        var title = await titleQueries.GetById(new TitleId(id), null, cancellationToken);
+        var title = await titleQueries.GetById(new TitleId(titleId), null, cancellationToken);
         return title.Match<ActionResult<TitleDto>>(
             t => TitleDto.FromDomainModel(t),
             () => NotFound());
@@ -58,26 +58,26 @@ public class TitlesController(ISender sender, ITitleQueries titleQueries) : Cont
     }
     
     [Tags("Titles")]
-    [HttpGet("{type}/{id:guid}")]
+    [HttpGet("{type}/{titleId:guid}")]
     public async Task<ActionResult<TitleDto>> GetByIdTyped(
         [FromRoute] string type,
-        [FromRoute] Guid id,
+        [FromRoute] Guid titleId,
         CancellationToken cancellationToken)
     {
         var parsedType = ParseType(type);
         if (parsedType == null) return NotFound();
         
-        var title = await titleQueries.GetById(new TitleId(id), parsedType, cancellationToken);
+        var title = await titleQueries.GetById(new TitleId(titleId), parsedType, cancellationToken);
         return title.Match<ActionResult<TitleDto>>(
             t => TitleDto.FromDomainModel(t),
             () => NotFound());
     }
     
     [Tags("Titles")]
-    [HttpGet("{type}/{id:guid}/details")]
+    [HttpGet("{type}/{titleId:guid}/details")]
     public async Task<ActionResult<TitleDetailsDto>> GetByIdWithDetailsTyped(
         [FromRoute] string type,
-        [FromRoute] Guid id,
+        [FromRoute] Guid titleId,
         CancellationToken cancellationToken)
     {
         var parsedType = ParseType(type);
@@ -85,7 +85,7 @@ public class TitlesController(ISender sender, ITitleQueries titleQueries) : Cont
         
         var input = new GetTitleWithProviderCommand
         {
-            TitleId = id,
+            TitleId = titleId,
             TitleType = type
         };
         var result = await sender.Send(input, cancellationToken);
@@ -96,10 +96,10 @@ public class TitlesController(ISender sender, ITitleQueries titleQueries) : Cont
     }
     
     [Tags("Titles")]
-    [HttpGet("{type}/{id:guid}/links")]
+    [HttpGet("{type}/{titleId:guid}/links")]
     public async Task<ActionResult<TitleLinksDto>> GetByIdWithLinksTyped(
         [FromRoute] string type,
-        [FromRoute] Guid id,
+        [FromRoute] Guid titleId,
         CancellationToken cancellationToken)
     {
         var parsedType = ParseType(type);
@@ -107,7 +107,7 @@ public class TitlesController(ISender sender, ITitleQueries titleQueries) : Cont
         
         var input = new GetTitleWithProviderCommand
         {
-            TitleId = id,
+            TitleId = titleId,
             TitleType = type
         };
         var result = await sender.Send(input, cancellationToken);
@@ -118,10 +118,10 @@ public class TitlesController(ISender sender, ITitleQueries titleQueries) : Cont
     }
     
     [Tags("Titles")]
-    [HttpGet("{type}/{id:guid}/relations")]
+    [HttpGet("{type}/{titleId:guid}/relations")]
     public async Task<ActionResult<TitleRelationsDto>> GetByIdWithRelationsTyped(
         [FromRoute] string type,
-        [FromRoute] Guid id,
+        [FromRoute] Guid titleId,
         CancellationToken cancellationToken)
     {
         var parsedType = ParseType(type);
@@ -129,7 +129,7 @@ public class TitlesController(ISender sender, ITitleQueries titleQueries) : Cont
         
         var input = new GetTitleWithProviderCommand
         {
-            TitleId = id,
+            TitleId = titleId,
             TitleType = type
         };
         var result = await sender.Send(input, cancellationToken);
@@ -222,10 +222,10 @@ public class TitlesController(ISender sender, ITitleQueries titleQueries) : Cont
     }
 
     [Tags("Episodes")]
-    [HttpGet("{type}/episodes/{id:guid}")]
+    [HttpGet("{type}/episodes/{episodeId:guid}")]
     public async Task<ActionResult<EpisodeDto>> GetEpisodeByIdTyped(
         [FromRoute] string type,
-        [FromRoute] Guid id,
+        [FromRoute] Guid episodeId,
         CancellationToken cancellationToken)
     {
         var parsedType = ParseType(type);
@@ -233,7 +233,7 @@ public class TitlesController(ISender sender, ITitleQueries titleQueries) : Cont
 
         var input = new GetEpisodeWithProviderCommand
         {
-            EpisodeId = id,
+            EpisodeId = episodeId,
             TitleType = type
         };
         
@@ -244,10 +244,10 @@ public class TitlesController(ISender sender, ITitleQueries titleQueries) : Cont
     }
     
     [Tags("Episodes")]
-    [HttpGet("{type}/{id:guid}/episodes")]
+    [HttpGet("{type}/{episodeId:guid}/episodes")]
     public async Task<ActionResult<IReadOnlyList<EpisodeShortDto>>> GetAllEpisodeByIdTyped(
         [FromRoute] string type,
-        [FromRoute] Guid id,
+        [FromRoute] Guid episodeId,
         CancellationToken cancellationToken)
     {
         var parsedType = ParseType(type);
@@ -255,7 +255,7 @@ public class TitlesController(ISender sender, ITitleQueries titleQueries) : Cont
 
         var input = new GetAllEpisodesByTitleWithProviderCommand
         {
-            TitleId = id,
+            TitleId = episodeId,
             TitleType = type
         };
         
@@ -267,10 +267,10 @@ public class TitlesController(ISender sender, ITitleQueries titleQueries) : Cont
     }
     
     [Tags("Episodes")]
-    [HttpGet("{type}/{id:guid}/episodes/{position}")]
+    [HttpGet("{type}/{titleId:guid}/episodes/{position}")]
     public async Task<ActionResult<EpisodeDto>> GetEpisodeByIdTyped(
         [FromRoute] string type,
-        [FromRoute] Guid id,
+        [FromRoute] Guid titleId,
         [FromRoute] int position,
         CancellationToken cancellationToken)
     {
@@ -279,7 +279,7 @@ public class TitlesController(ISender sender, ITitleQueries titleQueries) : Cont
 
         var input = new GetEpisodeByTitleAndPositionWithProviderCommand
         {
-            TitleId = id,
+            TitleId = titleId,
             Position = position,
             TitleType = type
         };
