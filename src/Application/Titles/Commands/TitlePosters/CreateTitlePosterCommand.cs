@@ -11,7 +11,7 @@ namespace Application.Titles.Commands.TitlePosters;
 public record CreateTitlePosterCommand : IRequest<Either<TitlePosterException, TitlePoster>>
 {
     public required Guid TitleId { get; init; }
-    public required FileStream FileStream { get; init; } 
+    public required Stream FileStream { get; init; } 
     public required string FileName { get; init; } 
 }
 

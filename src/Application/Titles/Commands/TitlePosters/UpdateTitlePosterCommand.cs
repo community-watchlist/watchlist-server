@@ -1,5 +1,6 @@
 ﻿using Application.Common.Interfaces.Repositories.Titles;
 using Application.Titles.Exceptions;
+using Domain.Titles;
 using Domain.Titles.Poster;
 using LanguageExt;
 using MediatR;
@@ -8,26 +9,24 @@ namespace Application.Titles.Commands.TitlePosters;
 
 public record UpdateTitlePosterCommand : IRequest<Either<TitlePosterException, TitlePoster>>
 {
-    public required Guid TitlePosterId { get; init; }
-    public required FileStream FileStream { get; init; } 
+    public required Guid TitleId { get; init; }
+    public required Stream FileStream { get; init; } 
     public required string FileName { get; init; } 
 }
 
-public class UpdateTitlePosterCommandHandler(
-    ITitleRepository titleRepository,
-    ITitlePosterRepository titlePosterRepository)
+public class UpdateTitlePosterCommandHandler(ITitlePosterRepository titlePosterRepository)
     : IRequestHandler<UpdateTitlePosterCommand, Either<TitlePosterException, TitlePoster>>
 {
     public async Task<Either<TitlePosterException, TitlePoster>> Handle(
         UpdateTitlePosterCommand request,
         CancellationToken cancellationToken)
     {
-        var titlePosterId = new TitlePosterId(request.TitlePosterId);
-        var titlePoster = await titlePosterRepository.GetById(titlePosterId, cancellationToken);
+        var titleId = new TitleId(request.TitleId);
+        var titlePoster = await titlePosterRepository.GetByTitleId(titleId, cancellationToken);
 
         return await titlePoster.MatchAsync(
             tp => UpdateEntity(tp, request, cancellationToken),
-            () => new TitlePosterNotFoundException(titlePosterId));
+            () => new TitlePosterNotFoundException(TitlePosterId.Empty()));
     }
     
     private async Task<Either<TitlePosterException, TitlePoster>> UpdateEntity(
