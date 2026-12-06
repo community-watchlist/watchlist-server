@@ -17,8 +17,8 @@ public record EpisodeMetadata(
     DateTime? ReleaseDate,
     float? ExternalScore,
     int? ExternalScoreCount,
-    List<Link>? AlternativeLinks,
-    List<Link>? StreamingLinks
+    List<LinkData>? AlternativeLinks,
+    List<LinkData>? StreamingLinks
 )
 {
     public static Episode ToDomainModel(EpisodeMetadata episodeMetadata, TitleId titleId)

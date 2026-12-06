@@ -28,7 +28,7 @@ public record EpisodeApiResponseData
             ExternalScore: Single.TryParse(response.Score.ToString(), out float result) ? result : null,
             ExternalScoreCount: null,
             AlternativeLinks: response.Url != null 
-                ? [Link.New("MyAnimeList", response.Url)] 
+                ? [LinkData.New("MyAnimeList", response.Url)] 
                 : null,
             StreamingLinks: null
         );
