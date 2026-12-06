@@ -185,7 +185,7 @@ public class AdminUsersController(ISender sender,
         var result = await sender.Send(input, cancellationToken);
 
         return result.Match<ActionResult<TitleDto>>(
-            t => NoContent(),
+            _ => NoContent(),
             e => e.ToObjectResult());
     }
     
@@ -263,7 +263,7 @@ public class AdminUsersController(ISender sender,
         var result = await sender.Send(input, cancellationToken);
 
         return result.Match<ActionResult<TitlePosterDto>>(
-            tp => NoContent(),
+            _ => NoContent(),
             e => e.ToObjectResult());
     }
     
@@ -333,7 +333,7 @@ public class AdminUsersController(ISender sender,
         var result = await sender.Send(input, cancellationToken);
 
         return result.Match<ActionResult<EpisodeDto>>(
-            ep => NoContent(),
+            _ => NoContent(),
             e => e.ToObjectResult());
     }
     
