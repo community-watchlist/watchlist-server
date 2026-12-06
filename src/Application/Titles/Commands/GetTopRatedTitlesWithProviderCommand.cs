@@ -1,9 +1,11 @@
-﻿using Application.Common.Helpers.Slugs;
+﻿using Application.Common.Exceptions;
+using Application.Common.Helpers.Slugs;
 using Application.Common.Interfaces.Integrations.Titles.Anime;
 using Application.Common.Interfaces.Integrations.Titles.Movies;
 using Application.Common.Interfaces.Repositories.Titles;
 using Application.Titles.Dtos;
 using Application.Titles.Exceptions;
+using Collections = System.Collections.Generic;
 using Domain.Titles;
 using Domain.Titles.Poster;
 using Domain.Titles.Properties;
@@ -34,10 +36,12 @@ public class GetTopRatedTitlesWithProviderCommandHandler(
         var titleType = TitleType.From(request.TitleType);
         var titleMetadata = await GetTopRatedTitlesMetadata(titleType, cancellationToken);
 
-        return await UpsertTitles(titleMetadata, cancellationToken);
+        return await titleMetadata.MatchAsync(
+            tm => UpsertTitles(tm, cancellationToken),
+            e => new TitlesCouldNotBeFetched(TitleId.Empty(), e));
     }
     
-    private async Task<IReadOnlyList<TitleMetadata>> GetTopRatedTitlesMetadata(
+    private async Task<Either<ProviderException, IReadOnlyList<TitleMetadata>>> GetTopRatedTitlesMetadata(
         TitleType titleType,
         CancellationToken cancellationToken)
     {
@@ -52,22 +56,26 @@ public class GetTopRatedTitlesWithProviderCommandHandler(
             var type when type.Equals(TitleType.Series) 
                 => throw new NotImplementedException(), // TODO: implement series provider
             
-            _ => []
+            _ => throw new NotImplementedException()
         };
     }
     
-    private async Task<string> CreateSlug(string title, CancellationToken cancellationToken)
+    private async Task<string> CreateSlug(string title, Collections.HashSet<string> occupied, CancellationToken cancellationToken)
     {
         var slug = SlugGenerator.Generate(title);
         var titleSlugs = await titlePropertiesRepository.GetAllSlugs(slug, cancellationToken);
-        return SlugGenerator.GenerateWithNumber(title, titleSlugs);
+        Collections.HashSet<string> totalOccupied = titleSlugs.ToHashSet();
+        totalOccupied.UnionWith(occupied);
+        
+        return SlugGenerator.GenerateWithNumber(title, totalOccupied);
     }
 
     private async Task<Either<TitleException, IReadOnlyList<Title>>> UpsertTitles(
         IReadOnlyList<TitleMetadata> titleMetadata,
         CancellationToken cancellationToken)
     {
-        List<Either<TitleException, Title>> resultTitles = []; 
+        List<Either<TitleException, Title>> resultTitles = [];
+        Collections.HashSet<string> occupiedSlugs = [];
         
         foreach (var title in titleMetadata)
         {
@@ -82,7 +90,7 @@ public class GetTopRatedTitlesWithProviderCommandHandler(
             
             var changedTitle = await existingTitle.MatchAsync(
                 et => UpdateTitle(et, title, cancellationToken),
-                () => CreateTitle(title, cancellationToken));
+                () => CreateTitle(title, occupiedSlugs, cancellationToken));
 
             await changedTitle.MatchAsync(
                 t => UpsertTitlePoster(t.Id, title.Poster, cancellationToken),
@@ -97,12 +105,14 @@ public class GetTopRatedTitlesWithProviderCommandHandler(
 
     private async Task<Either<TitleException, Title>> CreateTitle(
         TitleMetadata titleMetadata,
+        Collections.HashSet<string> occupiedSlugs,
         CancellationToken cancellationToken)
     {
         try
         {
             var title = TitleMetadata.ToDomainModel(titleMetadata);
-            var slug = await CreateSlug(title.OriginalTitle, cancellationToken);
+            var slug = await CreateSlug(title.OriginalTitle, occupiedSlugs, cancellationToken);
+            occupiedSlugs.Add(slug);
             
             var newTitle = Title.New(
                 id: TitleId.New(),
@@ -117,7 +127,7 @@ public class GetTopRatedTitlesWithProviderCommandHandler(
             
             var titleProperties = TitleProperties.New(
                 id: TitlePropertiesId.New(),
-                titleId: title.Id,
+                titleId: newTitle.Id,
                 slug: slug,
                 scoreAverage: null,
                 scoreCount: null,
@@ -128,7 +138,7 @@ public class GetTopRatedTitlesWithProviderCommandHandler(
         }
         catch (Exception exception)
         {
-            throw new TitleUnhadledException(TitleId.Empty(), exception);
+            throw new TitleUnhandledException(TitleId.Empty(), exception);
         }
     } 
     
@@ -155,7 +165,7 @@ public class GetTopRatedTitlesWithProviderCommandHandler(
         }
         catch (Exception exception)
         {
-            throw new TitleUnhadledException(TitleId.Empty(), exception);
+            throw new TitleUnhandledException(TitleId.Empty(), exception);
         }
     } 
     
@@ -193,7 +203,7 @@ public class GetTopRatedTitlesWithProviderCommandHandler(
         }
         catch (Exception exception)
         {
-            throw new TitleUnhadledException(titleId, exception);
+            throw new TitleUnhandledException(titleId, exception);
         }
     }
     
@@ -219,7 +229,7 @@ public class GetTopRatedTitlesWithProviderCommandHandler(
         }
         catch (Exception exception)
         {
-            throw new TitleUnhadledException(titlePoster.TitleId, exception);
+            throw new TitleUnhandledException(titlePoster.TitleId, exception);
         }
     }
 }

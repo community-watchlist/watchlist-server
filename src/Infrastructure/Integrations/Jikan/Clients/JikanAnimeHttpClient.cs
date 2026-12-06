@@ -7,7 +7,7 @@ public class JikanAnimeHttpClient(HttpClient httpClient)
 {
     public async Task<AnimeSearchApiResponseData?> GetBySearch(string query, CancellationToken cancellationToken)
     {
-        using var response = await httpClient.GetAsync($"?q={query}", cancellationToken);
+        using var response = await httpClient.GetAsync($"../anime?q={query}", cancellationToken);
 
         if (!response.IsSuccessStatusCode)
         {
