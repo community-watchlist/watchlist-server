@@ -1,42 +1,33 @@
 using System.Net;
 using Api.Dtos;
-using Domain.Languages;
 using FluentAssertions;
+using Microsoft.EntityFrameworkCore;
 using Tests.Common;
-using Tests.Data.Languages;
 using Xunit;
 
 namespace Api.Tests.Integration.Languages;
 
-public class LanguagesControllerTests : BaseIntegrationTest
+public class LanguagesControllerTests(IntegrationTestWebFactory factory) : BaseIntegrationTest(factory)
 {
-    private readonly List<Language> _testLanguages;
-    private readonly string _baseRoute;
-
-    public LanguagesControllerTests(IntegrationTestWebFactory factory) : base(factory)
-    {
-        _testLanguages =
-        [
-            LanguagesTestData.EnglishLanguage(),
-            LanguagesTestData.SpanishLanguage(),
-            LanguagesTestData.JapaneseLanguage(),
-            LanguagesTestData.UkrainianLanguage()
-        ];
-        _baseRoute = "languages";
-    }
+    private const string BaseRoute = "languages";
 
     [Fact]
     public async Task ShouldGetAllLanguages()
     {
+        // Arrange
+        var seededLanguages = await Context.Languages
+            .AsNoTracking()
+            .ToListAsync();
+
         // Act
-        var response = await Client.GetAsync(_baseRoute);
+        var response = await Client.GetAsync(BaseRoute);
 
         // Assert
         response.StatusCode.Should().Be(HttpStatusCode.OK);
         var dtos = await ReadFromJsonAsync<List<LanguageDto>>(response);
         dtos.Should().NotBeNull();
-        dtos!.Should().HaveCount(_testLanguages.Count);
-        dtos.Should().BeEquivalentTo(_testLanguages.Select(LanguageDto.FromDomainModel));
+        dtos!.Should().HaveCount(seededLanguages.Count);
+        dtos.Should().BeEquivalentTo(seededLanguages.Select(LanguageDto.FromDomainModel));
     }
 
     [Fact]
@@ -46,7 +37,7 @@ public class LanguagesControllerTests : BaseIntegrationTest
         var client = Factory.CreateClient();
 
         // Act
-        var response = await client.GetAsync(_baseRoute);
+        var response = await client.GetAsync(BaseRoute);
 
         // Assert
         response.StatusCode.Should().Be(HttpStatusCode.OK);
