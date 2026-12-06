@@ -50,8 +50,8 @@ public class TitlesController(ISender sender, ITitleQueries titleQueries) : Cont
         [FromRoute] string type,
         CancellationToken cancellationToken)
     {
-        var parsedType = ParseType(type);
-        if (parsedType == null) return NotFound();
+        if (!IsValid(type)) return NotFound();
+        var parsedType = TitleType.From(type);
         
         var titles = await titleQueries.GetAll(parsedType, cancellationToken);
         return titles.Select(TitleShortDto.FromDomainModel).ToList();
@@ -64,8 +64,8 @@ public class TitlesController(ISender sender, ITitleQueries titleQueries) : Cont
         [FromRoute] Guid titleId,
         CancellationToken cancellationToken)
     {
-        var parsedType = ParseType(type);
-        if (parsedType == null) return NotFound();
+        if (!IsValid(type)) return NotFound();
+        var parsedType = TitleType.From(type);
         
         var title = await titleQueries.GetById(new TitleId(titleId), parsedType, cancellationToken);
         return title.Match<ActionResult<TitleDto>>(
@@ -80,8 +80,7 @@ public class TitlesController(ISender sender, ITitleQueries titleQueries) : Cont
         [FromRoute] Guid titleId,
         CancellationToken cancellationToken)
     {
-        var parsedType = ParseType(type);
-        if (parsedType == null) return NotFound();
+        if (!IsValid(type)) return NotFound();
         
         var input = new GetTitleWithProviderCommand
         {
@@ -102,8 +101,7 @@ public class TitlesController(ISender sender, ITitleQueries titleQueries) : Cont
         [FromRoute] Guid titleId,
         CancellationToken cancellationToken)
     {
-        var parsedType = ParseType(type);
-        if (parsedType == null) return NotFound();
+        if (!IsValid(type)) return NotFound();
         
         var input = new GetTitleWithProviderCommand
         {
@@ -124,8 +122,7 @@ public class TitlesController(ISender sender, ITitleQueries titleQueries) : Cont
         [FromRoute] Guid titleId,
         CancellationToken cancellationToken)
     {
-        var parsedType = ParseType(type);
-        if (parsedType == null) return NotFound();
+        if (!IsValid(type)) return NotFound();
         
         var input = new GetTitleWithProviderCommand
         {
@@ -146,8 +143,7 @@ public class TitlesController(ISender sender, ITitleQueries titleQueries) : Cont
         [FromQuery] string query,
         CancellationToken cancellationToken)
     {
-        var parsedType = ParseType(type);
-        if (parsedType == null) return NotFound();
+        if (!IsValid(type)) return NotFound();
 
         var input = new GetSearchTitlesWithProviderCommand
         {
@@ -167,8 +163,7 @@ public class TitlesController(ISender sender, ITitleQueries titleQueries) : Cont
         [FromRoute] string type,
         CancellationToken cancellationToken)
     {
-        var parsedType = ParseType(type);
-        if (parsedType == null) return NotFound();
+        if (!IsValid(type)) return NotFound();
 
         var input = new GetPopularTitlesWithProviderCommand
         {
@@ -187,8 +182,7 @@ public class TitlesController(ISender sender, ITitleQueries titleQueries) : Cont
         [FromRoute] string type,
         CancellationToken cancellationToken)
     {
-        var parsedType = ParseType(type);
-        if (parsedType == null) return NotFound();
+        if (!IsValid(type)) return NotFound();
 
         var input = new GetTopRatedTitlesWithProviderCommand
         {
@@ -207,8 +201,7 @@ public class TitlesController(ISender sender, ITitleQueries titleQueries) : Cont
         [FromRoute] string type,
         CancellationToken cancellationToken)
     {
-        var parsedType = ParseType(type);
-        if (parsedType == null) return NotFound();
+        if (!IsValid(type)) return NotFound();
 
         var input = new GetUpcomingTitlesWithProviderCommand
         {
@@ -228,8 +221,7 @@ public class TitlesController(ISender sender, ITitleQueries titleQueries) : Cont
         [FromRoute] Guid episodeId,
         CancellationToken cancellationToken)
     {
-        var parsedType = ParseType(type);
-        if (parsedType == null || !HasEpisodes(parsedType)) return NotFound();
+        if (!IsValidAndEpisodical(type)) return NotFound();
 
         var input = new GetEpisodeWithProviderCommand
         {
@@ -250,8 +242,7 @@ public class TitlesController(ISender sender, ITitleQueries titleQueries) : Cont
         [FromRoute] Guid episodeId,
         CancellationToken cancellationToken)
     {
-        var parsedType = ParseType(type);
-        if (parsedType == null || !HasEpisodes(parsedType)) return NotFound();
+        if (!IsValidAndEpisodical(type)) return NotFound();
 
         var input = new GetAllEpisodesByTitleWithProviderCommand
         {
@@ -274,8 +265,7 @@ public class TitlesController(ISender sender, ITitleQueries titleQueries) : Cont
         [FromRoute] int position,
         CancellationToken cancellationToken)
     {
-        var parsedType = ParseType(type);
-        if (parsedType == null || !HasEpisodes(parsedType)) return NotFound();
+        if (!IsValidAndEpisodical(type)) return NotFound();
 
         var input = new GetEpisodeByTitleAndPositionWithProviderCommand
         {
@@ -290,20 +280,18 @@ public class TitlesController(ISender sender, ITitleQueries titleQueries) : Cont
             e => e.ToObjectResult());
     }
 
-    private TitleType? ParseType(string type)
+    private bool IsValid(string type)
     {
-        if (!TitleType.Contains(type))
-        {
-            return null;
-        }
+        if (TitleType.Contains(type))
+            return true;
 
-        return TitleType.From(type);
+        return false;
     }
 
-    private bool HasEpisodes(TitleType type)
+    private bool IsValidAndEpisodical(string type)
     {
         TitleType[] validTypes = new[] { TitleType.Anime, TitleType.Series };
-        if (validTypes.Contains(type))
+        if (IsValid(type) && validTypes.Contains(TitleType.From(type)))
             return true;
         
         return false;
