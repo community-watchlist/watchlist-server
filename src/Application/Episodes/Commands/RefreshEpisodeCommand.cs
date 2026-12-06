@@ -73,9 +73,9 @@ public class RefreshEpisodeCommandHandler(
 
                 return episodeMetadata.Match<Either<EpisodeException, EpisodeMetadata>>(
                     em => em,
-                    e => new EpisodeTitleNotFoundException(episode.Id, episode.TitleId));
+                    e => new EpisodeCouldNotBeFetched(episode.Id, episode.ExternalId, episode.Provider));
             },
-            () => new EpisodeCouldNotBeFetched(episode.Id, episode.ExternalId, episode.Provider));
+            () => new EpisodeTitleNotFoundException(episode.Id, episode.TitleId));
     }
 
     private async Task<Either<EpisodeException, Episode>> UpdateEpisode(
