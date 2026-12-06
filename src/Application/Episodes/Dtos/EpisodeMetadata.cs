@@ -1,4 +1,6 @@
-﻿using Domain.Episodes.Attributes;
+﻿using Domain.Episodes;
+using Domain.Episodes.Attributes;
+using Domain.Titles;
 
 namespace Application.Episodes.Dtos;
 
@@ -17,4 +19,24 @@ public record EpisodeMetadata(
     int? ExternalScoreCount,
     List<Link>? AlternativeLinks,
     List<Link>? StreamingLinks
-);
+)
+{
+    public static Episode ToDomainModel(EpisodeMetadata episodeMetadata, TitleId titleId)
+        => Episode.New(
+            id: EpisodeId.New(),
+            titleId: titleId,
+            provider: episodeMetadata.Provider,
+            externalId: episodeMetadata.ExternalId,
+            originalTitle: episodeMetadata.OriginalTitle,
+            overview: episodeMetadata.Overview,
+            position: episodeMetadata.Position,
+            fetchedAt: episodeMetadata.FetchedAt,
+            EpisodeAttributes.New(
+                runtime: episodeMetadata.Runtime,
+                posterUrl: episodeMetadata.PosterUrl,
+                releaseDate: episodeMetadata.ReleaseDate,
+                externalScore: episodeMetadata.ExternalScore,
+                externalScoreCount: episodeMetadata.ExternalScoreCount,
+                alternativeLinks: episodeMetadata.AlternativeLinks,
+                streamingLinks: episodeMetadata.StreamingLinks));
+}
