@@ -1,8 +1,10 @@
+using Api.Dtos.Episodes;
 using Api.Dtos.Titles;
 using Api.Dtos.Users;
 using Api.Extensions;
 using Api.Modules.Errors;
 using Application.Common.Interfaces.Queries.Users;
+using Application.Episodes.Commands;
 using Application.Titles.Commands;
 using Application.Titles.Commands.TitlePosters;
 using Application.Users.Commands;
@@ -262,6 +264,94 @@ public class AdminUsersController(ISender sender,
 
         return result.Match<ActionResult<TitlePosterDto>>(
             tp => NoContent(),
+            e => e.ToObjectResult());
+    }
+    
+    [Tags("Admin Episodes")]
+    [HttpPost("episodes")]
+    public async Task<ActionResult<EpisodeDto>> CreateEpisode(
+        [FromBody] CreateEpisodeDto request,
+        CancellationToken cancellationToken)
+    {
+        var input = new CreateEpisodeCommand
+        {
+            TitleId = request.TitleId,
+            Provider = request.Provider,
+            ExternalId = request.ExternalId,
+            OriginalTitle = request.Title,
+            Overview = request.Overview,
+            Position = request.Position,
+        };
+
+        var result = await sender.Send(input, cancellationToken);
+
+        return result.Match<ActionResult<EpisodeDto>>(
+            ep => EpisodeDto.FromDomainModel(ep),
+            e => e.ToObjectResult());
+    }
+    
+    [Tags("Admin Episodes")]
+    [HttpPut("episodes/{episodeId:guid}")]
+    public async Task<ActionResult<EpisodeDto>> UpdateEpisode(
+        [FromRoute] Guid episodeId,
+        [FromBody] UpdateEpisodeDto request,
+        CancellationToken cancellationToken)
+    {
+        var attributes = request.Attributes != null
+            ? UpdateEpisodeAttributesDto.ToDomainModel(request.Attributes)
+            : null;
+        
+        var input = new UpdateEpisodeCommand
+        {
+            EpisodeId = episodeId,
+            Provider = request.Provider,
+            ExternalId = request.ExternalId,
+            OriginalTitle = request.Title,
+            Overview = request.Overview,
+            Position = request.Position,
+            Attributes = attributes,
+        };
+
+        var result = await sender.Send(input, cancellationToken);
+
+        return result.Match<ActionResult<EpisodeDto>>(
+            ep => EpisodeDto.FromDomainModel(ep),
+            e => e.ToObjectResult());
+    }
+    
+    [Tags("Admin Episodes")]
+    [HttpDelete("episodes/{episodeId:guid}")]
+    public async Task<ActionResult<EpisodeDto>> DeleteEpisode(
+        [FromRoute] Guid episodeId,
+        CancellationToken cancellationToken)
+    {
+        var input = new DeleteEpisodeCommand
+        {
+            EpisodeId = episodeId,
+        };
+
+        var result = await sender.Send(input, cancellationToken);
+
+        return result.Match<ActionResult<EpisodeDto>>(
+            ep => EpisodeDto.FromDomainModel(ep),
+            e => e.ToObjectResult());
+    }
+    
+    [Tags("Admin Episodes")]
+    [HttpPost("episodes/{episodeId:guid}/refresh")]
+    public async Task<ActionResult<EpisodeDto>> RefreshEpisode(
+        [FromRoute] Guid episodeId,
+        CancellationToken cancellationToken)
+    {
+        var input = new RefreshEpisodeCommand
+        {
+            EpisodeId = episodeId,
+        };
+
+        var result = await sender.Send(input, cancellationToken);
+
+        return result.Match<ActionResult<EpisodeDto>>(
+            ep => EpisodeDto.FromDomainModel(ep),
             e => e.ToObjectResult());
     }
 }
