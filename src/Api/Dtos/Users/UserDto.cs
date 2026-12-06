@@ -16,8 +16,8 @@ public record UserDto(
     DateTime? UpdatedAt,
     DateTime? LastSeenAt,
     UserAttributesDto? Attributes,
-    UserPictureDto? Picture,
-    UserBannerDto? Banner)
+    string? PictureUrl,
+    string? BannerUrl)
 {
     public static UserDto FromDomainModel(User user)
         => new(
@@ -35,12 +35,8 @@ public record UserDto(
             Attributes: user.Attributes is not null
                 ? UserAttributesDto.FromDomainModel(user.Attributes)
                 : null,
-            Picture: user.Picture is not null
-                ? UserPictureDto.FromDomainModel(user.Picture)
-                : null,
-            Banner: user.Banner is not null
-                ? UserBannerDto.FromDomainModel(user.Banner)
-                : null);
+            PictureUrl: user.Picture?.FileUrl,
+            BannerUrl: user.Banner?.FileUrl);
 }
 
 public record UserAttributesDto(
