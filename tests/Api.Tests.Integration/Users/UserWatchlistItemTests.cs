@@ -74,15 +74,15 @@ public class UserWatchlistItemsTests : BaseIntegrationTest, IAsyncLifetime
         response.StatusCode.Should().Be(HttpStatusCode.OK);
         var dtos = await ReadFromJsonAsync<List<WatchlistItemDto>>(response);
         dtos.Should().NotBeNull();
-        var item = dtos.Should().ContainSingle().Subject;
-        item.Id.Should().Be(_firstTestItem.Id.Value);
-        item.WatchlistId.Should().Be(_firstTestWatchlist.Id.Value);
-        item.Status.Should().Be(_firstTestItem.Status.ToString());
-        item.Progress.Should().Be(_firstTestItem.Progress);
-        item.Tags.Should().Be(_firstTestItem.Tags);
-        item.Notes.Should().Be(_firstTestItem.Notes);
-        item.TitleInfo.Id.Should().Be(_firstTestTitle.Id.Value);
-        item.TitleInfo.Title.Should().Be(_firstTestTitle.OriginalTitle);
+        
+        var dbItems = await Context.WatchlistItems
+            .AsNoTracking()
+            .Include(x => x.Title)
+            .Where(x => x.WatchlistId == _firstTestWatchlist.Id)
+            .ToListAsync();
+        
+        dtos.Should().HaveCount(dbItems.Count);
+        dtos.Should().BeEquivalentTo(dbItems.Select(WatchlistItemDto.FromDomainModel));
     }
 
     [Fact]
@@ -171,6 +171,9 @@ public class UserWatchlistItemsTests : BaseIntegrationTest, IAsyncLifetime
         dto.Tags.Should().Be(_secondTestItem.Tags);
         dto.Notes.Should().Be(_secondTestItem.Notes);
         dto.TitleInfo.Id.Should().Be(_secondTestTitle.Id.Value);
+        dto.TitleInfo.Title.Should().Be(_secondTestTitle.OriginalTitle);
+        dto.Attributes!.StartedAt.Should().Be(_secondTestItem.Attributes!.StartedAt);
+        dto.Attributes.FinishedAt.Should().Be(_secondTestItem.Attributes.FinishedAt);
 
         var dbItem = await Context.WatchlistItems
             .AsNoTracking()
@@ -180,6 +183,10 @@ public class UserWatchlistItemsTests : BaseIntegrationTest, IAsyncLifetime
         dbItem.TitleId.Should().Be(_secondTestTitle.Id);
         dbItem.Status.Should().Be(_secondTestItem.Status);
         dbItem.Progress.Should().Be(_secondTestItem.Progress);
+        dbItem.Tags.Should().Be(_secondTestItem.Tags);
+        dbItem.Notes.Should().Be(_secondTestItem.Notes);
+
+        dbItem.Attributes.Should().BeEquivalentTo(_secondTestItem.Attributes);
     }
 
     [Fact]
@@ -287,7 +294,9 @@ public class UserWatchlistItemsTests : BaseIntegrationTest, IAsyncLifetime
         dto.Progress.Should().Be(_secondTestItem.Progress);
         dto.Tags.Should().Be(_secondTestItem.Tags);
         dto.Notes.Should().Be(_secondTestItem.Notes);
-
+        dto.Attributes!.StartedAt.Should().Be(_secondTestItem.Attributes?.StartedAt);
+        dto.Attributes.FinishedAt.Should().Be(_secondTestItem.Attributes?.FinishedAt);
+        
         var dbItem = await Context.WatchlistItems
             .AsNoTracking()
             .SingleAsync(x => x.Id == _firstTestItem.Id);
@@ -296,6 +305,7 @@ public class UserWatchlistItemsTests : BaseIntegrationTest, IAsyncLifetime
         dbItem.Progress.Should().Be(_secondTestItem.Progress);
         dbItem.Tags.Should().Be(_secondTestItem.Tags);
         dbItem.Notes.Should().Be(_secondTestItem.Notes);
+        dbItem.Attributes.Should().BeEquivalentTo(_secondTestItem.Attributes);
     }
 
     [Fact]
@@ -408,9 +418,28 @@ public class UserWatchlistItemsTests : BaseIntegrationTest, IAsyncLifetime
         response.StatusCode.Should().Be(HttpStatusCode.OK);
         var dtos = await ReadFromJsonAsync<List<WatchlistItemDto>>(response);
         dtos.Should().NotBeNull();
-        var item = dtos.Should().ContainSingle().Subject;
-        item.Id.Should().Be(_firstTestItem.Id.Value);
-        item.TitleInfo.Id.Should().Be(_firstTestTitle.Id.Value);
+
+        var dbItems = await Context.WatchlistItems
+            .AsNoTracking()
+            .Include(x => x.Title)
+            .Where(x => x.WatchlistId == _firstTestWatchlist.Id)
+            .ToListAsync();
+
+        dtos!.Should().HaveCount(dbItems.Count);
+
+        foreach (var dto in dtos)
+        {
+            var dbItem = dbItems.Single(x => x.Id.Value == dto.Id);
+            dto.WatchlistId.Should().Be(dbItem.WatchlistId.Value);
+            dto.Status.Should().Be(dbItem.Status.ToString());
+            dto.Progress.Should().Be(dbItem.Progress);
+            dto.Tags.Should().Be(dbItem.Tags);
+            dto.Notes.Should().Be(dbItem.Notes);
+            dto.TitleInfo.Id.Should().Be(dbItem.TitleId.Value);
+            dto.TitleInfo.Title.Should().Be(dbItem.Title!.OriginalTitle);
+            dto.Attributes!.StartedAt.Should().Be(dbItem.Attributes!.StartedAt);
+            dto.Attributes.FinishedAt.Should().Be(dbItem.Attributes.FinishedAt);
+        }
     }
 
     [Fact]

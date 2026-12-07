@@ -34,7 +34,7 @@ public static class WatchlistsTestData
         tags: "fantasy,adventure",
         notes: "Great pacing so far",
         attributes: WatchlistItemAttributes.New(
-            startedAt: DateTime.UtcNow.AddDays(-7),
+            startedAt: new DateTime(2026, 1, 15, 0, 0, 0, DateTimeKind.Utc),
             finishedAt: null));
 
     public static WatchlistItem SecondTestWatchlistItem(WatchlistId watchlistId, TitleId titleId) => WatchlistItem.New(
@@ -45,9 +45,8 @@ public static class WatchlistsTestData
         progress: 62,
         tags: "drama,crime",
         notes: "Masterpiece",
-        attributes: WatchlistItemAttributes.New(
-            startedAt: DateTime.UtcNow.AddMonths(-2),
-            finishedAt: DateTime.UtcNow.AddDays(-10)));
+        attributes: WatchlistItemAttributes.New(startedAt: new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc),
+            finishedAt: new DateTime(2026, 2, 10, 0, 0, 0, DateTimeKind.Utc)));
 
     public static WatchlistItem ThirdTestWatchlistItem(WatchlistId watchlistId, TitleId titleId) => WatchlistItem.New(
         id: WatchlistItemId.New(),

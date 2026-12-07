@@ -222,7 +222,7 @@ public class UserWatchlistTests : BaseIntegrationTest, IAsyncLifetime
     }
 
     [Fact]
-    public async Task ShouldNotUpdateWatchlistBannerBecauseRequestIsInvalid()
+    public async Task ShouldNotCreateWatchlistBannerBecauseRequestIsInvalid()
     {
         // Arrange
         var request = new UpdateWatchlistBannerDto("", "invalid-url");
@@ -241,7 +241,7 @@ public class UserWatchlistTests : BaseIntegrationTest, IAsyncLifetime
     }
 
     [Fact]
-    public async Task ShouldNotUpdateWatchlistBannerBecauseUnauthorized()
+    public async Task ShouldNotCreateWatchlistBannerBecauseUnauthorized()
     {
         // Arrange
         var client = Factory.WithWebHostBuilderMock().CreateClient();

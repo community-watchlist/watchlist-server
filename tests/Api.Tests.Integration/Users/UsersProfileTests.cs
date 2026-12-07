@@ -296,4 +296,17 @@ public class UsersProfileTests : BaseIntegrationTest, IAsyncLifetime
         // Assert
         response.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
     }
+    
+    [Fact]
+    public async Task ShouldNotDeleteUserBecauseUnauthorized()
+    {
+        // Arrange
+        var client = Factory.WithWebHostBuilderMock().CreateClient();
+
+        // Act
+        var response = await client.DeleteAsync(_meRoute);
+
+        // Assert
+        response.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
+    }
 }

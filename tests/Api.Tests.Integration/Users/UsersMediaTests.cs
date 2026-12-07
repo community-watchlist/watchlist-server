@@ -93,12 +93,10 @@ public class UsersMediaTests : BaseIntegrationTest, IAsyncLifetime
 
         var dbPictures = await Context.UserPictures
             .AsNoTracking()
-            .Where(x => x.UserId == _firstTestUser.Id)
-            .ToListAsync();
+            .SingleAsync(x => x.UserId == _firstTestUser.Id);
 
-        var dbPicture = dbPictures.Should().ContainSingle().Subject;
-        dbPicture.OriginalFileName.Should().Be(_secondTestPicture.OriginalFileName);
-        dbPicture.FileUrl.Should().Be(_secondTestPicture.FileUrl);
+        dbPictures.OriginalFileName.Should().Be(_secondTestPicture.OriginalFileName);
+        dbPictures.FileUrl.Should().Be(_secondTestPicture.FileUrl);
     }
 
     [Fact]
@@ -222,12 +220,10 @@ public class UsersMediaTests : BaseIntegrationTest, IAsyncLifetime
 
         var dbBanners = await Context.UserBanners
             .AsNoTracking()
-            .Where(x => x.UserId == _firstTestUser.Id)
-            .ToListAsync();
-
-        var dbBanner = dbBanners.Should().ContainSingle().Subject;
-        dbBanner.OriginalFileName.Should().Be(_secondTestBanner.OriginalFileName);
-        dbBanner.FileUrl.Should().Be(_secondTestBanner.FileUrl);
+            .SingleAsync(x => x.UserId == _firstTestUser.Id);
+        
+        dbBanners.OriginalFileName.Should().Be(_secondTestBanner.OriginalFileName);
+        dbBanners.FileUrl.Should().Be(_secondTestBanner.FileUrl);
     }
 
     [Fact]
