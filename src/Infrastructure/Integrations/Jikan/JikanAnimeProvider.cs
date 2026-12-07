@@ -103,7 +103,10 @@ public class JikanAnimeProvider(
 
     public async Task<Either<ProviderException, EpisodeMetadata>> GetEpisodeById(string episodeId, string provider, CancellationToken cancellationToken)
     {
+        if (provider != Provider) return new ProviderNotSupportedException(Provider, provider);
+        
         // As episodeId from that provider is encoded like ANIMEID@POSITION
+        if (!episodeId.Contains('@')) return new ProviderReturnedNoDataException(provider);
         var parameters = episodeId.Split('@');
 
         return await GetEpisodeByPosition(parameters[0], parameters[1], provider, cancellationToken);
