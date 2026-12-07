@@ -31,12 +31,13 @@ public class UpdateEpisodeCommandHandler(IEpisodeRepository episodeRepository)
         var episode = await episodeRepository.GetById(episodeId, cancellationToken);
 
         return await episode.MatchAsync(
-            e => CheckDuplicates(e.TitleId, request, cancellationToken)
+            e => CheckDuplicates(episodeId, e.TitleId, request, cancellationToken)
                 .BindAsync(_ => UpdateEntity(e, request, cancellationToken)),
             () => new EpisodeNotFoundException(episodeId));
     }
 
     private async Task<Either<EpisodeException, Unit>> CheckDuplicates(
+        EpisodeId episodeId,
         TitleId titleId,
         UpdateEpisodeCommand request,
         CancellationToken cancellationToken)
@@ -44,17 +45,21 @@ public class UpdateEpisodeCommandHandler(IEpisodeRepository episodeRepository)
         var episodeByExternal = 
             await episodeRepository.GetByExternalId(request.ExternalId, request.Provider, cancellationToken);
 
-        return await episodeByExternal.MatchAsync(
-            ee => new EpisodeAlreadyExistsException(ee.Id),
-            async () =>
+        var result = episodeByExternal.Match<Either<EpisodeException, Unit>>(
+            ee => ee.Id == episodeId ? Unit.Default : new EpisodeAlreadyExistsException(ee.Id),
+            () => Unit.Default);
+
+        return await result.MatchAsync(
+            async _ =>
             {
-                var episodeWithPosition = 
+                var episodeWithPosition =
                     await episodeRepository.GetByTitleIdAndPosition(titleId, request.Position, cancellationToken);
 
                 return episodeWithPosition.Match<Either<EpisodeException, Unit>>(
-                    ep => new EpisodeAlreadyExistsException(ep.Id),
+                    ep => ep.Id == episodeId ? Unit.Default : new EpisodeAlreadyExistsException(ep.Id),
                     () => Unit.Default);
-            });
+            },
+            e => e);
     }
     
     private async Task<Either<EpisodeException, Episode>> UpdateEntity(
