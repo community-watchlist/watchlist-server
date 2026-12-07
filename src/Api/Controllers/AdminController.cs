@@ -183,7 +183,7 @@ public class AdminUsersController(ISender sender,
         var result = await sender.Send(input, cancellationToken);
 
         return result.Match<ActionResult<TitleDto>>(
-            t => TitleDto.FromDomainModel(t),
+            t => NoContent(),
             e => e.ToObjectResult());
     }
     
@@ -261,7 +261,7 @@ public class AdminUsersController(ISender sender,
         var result = await sender.Send(input, cancellationToken);
 
         return result.Match<ActionResult<TitlePosterDto>>(
-            tp => TitlePosterDto.FromDomainModel(tp),
+            tp => NoContent(),
             e => e.ToObjectResult());
     }
 }
