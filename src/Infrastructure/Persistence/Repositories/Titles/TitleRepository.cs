@@ -12,6 +12,7 @@ public class TitleRepository(ApplicationDbContext context) : ITitleRepository, I
     {
         return await context.Titles
             .AsNoTracking()
+            .Include(x => x.Poster)
             .Where(x => type == null || x.Type.Equals(type))
             .ToListAsync(cancellationToken);
     }
@@ -21,6 +22,7 @@ public class TitleRepository(ApplicationDbContext context) : ITitleRepository, I
 
         return await context.Titles
             .AsNoTracking()
+            .Include(x => x.Poster)
             .Where(x => 
                 x.OriginalTitle.ToLower().Contains(query.Trim().ToLower()) 
                 && (type == null || x.Type.Equals(type)))
@@ -74,16 +76,6 @@ public class TitleRepository(ApplicationDbContext context) : ITitleRepository, I
     public async Task<Option<Title>> GetById(TitleId titleId, TitleType? type, CancellationToken cancellationToken)
     {
         var entity = await context.Titles
-            .FirstOrDefaultAsync(x => 
-                x.Id == titleId 
-                && (type == null || x.Type.Equals(type)), cancellationToken);
-        return entity ?? Option<Title>.None;
-    }
-    
-    public async Task<Option<Title>> GetByIdWithPoster(TitleId titleId, TitleType? type, CancellationToken cancellationToken)
-    {
-        var entity = await context.Titles
-            .AsNoTracking()
             .Include(x => x.Poster)
             .FirstOrDefaultAsync(x => 
                 x.Id == titleId 
@@ -109,6 +101,7 @@ public class TitleRepository(ApplicationDbContext context) : ITitleRepository, I
             .Include(x => x.TitleGenres!)
                 .ThenInclude(x => x.Genre)
             .Include(x => x.Properties)
+            .Include(x => x.Poster)
             .FirstOrDefaultAsync(x => 
                 x.Id == titleId 
                 && (type == null || x.Type.Equals(type)), cancellationToken);
@@ -119,6 +112,7 @@ public class TitleRepository(ApplicationDbContext context) : ITitleRepository, I
     {
         var entity = await context.Titles
             .AsNoTracking()
+            .Include(x => x.Poster)
             .FirstOrDefaultAsync(x => 
                 x.ExternalId.Equals(externalId) 
                 && x.Provider.Equals(provider), cancellationToken);

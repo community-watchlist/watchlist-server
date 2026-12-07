@@ -1,7 +1,10 @@
+using Api.Dtos.Titles;
 using Api.Dtos.Users;
 using Api.Extensions;
 using Api.Modules.Errors;
 using Application.Common.Interfaces.Queries.Users;
+using Application.Titles.Commands;
+using Application.Titles.Commands.TitlePosters;
 using Application.Users.Commands;
 using Domain.Users;
 using MediatR;
@@ -112,5 +115,153 @@ public class AdminUsersController(ISender sender,
         return result.Match<ActionResult<AdminUserDto>>(
             u => AdminUserDto.FromDomainModel(u),
             error => error.ToObjectResult());
+    }
+
+    [Tags("Admin Titles")]
+    [HttpPost("titles")]
+    public async Task<ActionResult<TitleDto>> CreateTitle(
+        [FromBody] CreateTitleDto request,
+        CancellationToken cancellationToken)
+    {
+        var input = new CreateTitleCommand
+        {
+            TitleType = request.TitleType,
+            Provider = request.Provider,
+            ExternalId = request.ExternalId,
+            OriginalTitle = request.Title,
+            Overview = request.Overview,
+            TitleReleaseStatus = request.ReleaseStatus,
+        };
+
+        var result = await sender.Send(input, cancellationToken);
+
+        return result.Match<ActionResult<TitleDto>>(
+            t => TitleDto.FromDomainModel(t),
+            e => e.ToObjectResult());
+    }
+    
+    [Tags("Admin Titles")]
+    [HttpPut("titles/{titleId:guid}")]
+    public async Task<ActionResult<TitleDetailsDto>> UpdateTitle(
+        [FromRoute] Guid titleId,
+        [FromBody] UpdateTitleDto request,
+        CancellationToken cancellationToken)
+    {
+        var attributes = request.Attributes != null 
+            ? UpdateTitleAttributesDto.ToDomainModel(request.Attributes)
+            : null;
+        var input = new UpdateTitleCommand
+        {
+            TitleId = titleId,
+            TitleType = request.TitleType,
+            Provider = request.Provider,
+            ExternalId = request.ExternalId,
+            OriginalTitle = request.Title,
+            Overview = request.Overview,
+            TitleReleaseStatus = request.ReleaseStatus,
+            Attributes = attributes,
+        };
+
+        var result = await sender.Send(input, cancellationToken);
+
+        return result.Match<ActionResult<TitleDetailsDto>>(
+            t => TitleDetailsDto.FromDomainModel(t),
+            e => e.ToObjectResult());
+    }
+    
+    [Tags("Admin Titles")]
+    [HttpDelete("titles/{titleId:guid}")]
+    public async Task<ActionResult<TitleDto>> DeleteTitle(
+        [FromRoute] Guid titleId,
+        CancellationToken cancellationToken)
+    {
+        var input = new DeleteTitleCommand
+        {
+            TitleId = titleId,
+        };
+
+        var result = await sender.Send(input, cancellationToken);
+
+        return result.Match<ActionResult<TitleDto>>(
+            t => NoContent(),
+            e => e.ToObjectResult());
+    }
+    
+    [Tags("Admin Titles")]
+    [HttpPost("titles/{titleId:guid}/refresh")]
+    public async Task<ActionResult<TitleDetailsDto>> RefreshTitle(
+        [FromRoute] Guid titleId,
+        CancellationToken cancellationToken)
+    {
+        var input = new RefreshTitleCommand
+        {
+            TitleId = titleId,
+        };
+
+        var result = await sender.Send(input, cancellationToken);
+
+        return result.Match<ActionResult<TitleDetailsDto>>(
+            t => TitleDetailsDto.FromDomainModel(t),
+            e => e.ToObjectResult());
+    }
+    
+    [Tags("Admin Titles")]
+    [HttpPost("titles/{titleId:guid}/poster")]
+    public async Task<ActionResult<TitlePosterDto>> CreateTitlePoster(
+        [FromRoute] Guid titleId,
+        [FromForm] IFormFile imageFile,
+        CancellationToken cancellationToken)
+    {
+        var input = new CreateTitlePosterCommand()
+        {
+            TitleId = titleId,
+            FileName = imageFile.FileName,
+            FileStream = imageFile.OpenReadStream(),
+        };
+
+        var result = await sender.Send(input, cancellationToken);
+
+        return result.Match<ActionResult<TitlePosterDto>>(
+            tp => TitlePosterDto.FromDomainModel(tp),
+            e => e.ToObjectResult());
+    }
+    
+    [Tags("Admin Titles")]
+    [HttpPut("titles/{titleId:guid}/poster")]
+    public async Task<ActionResult<TitlePosterDto>> UpdateTitlePoster(
+        [FromRoute] Guid titleId,
+        [FromForm] IFormFile imageFile,
+        CancellationToken cancellationToken)
+    {
+        var input = new UpdateTitlePosterCommand()
+        {
+            TitleId = titleId,
+            FileName = imageFile.FileName,
+            FileStream = imageFile.OpenReadStream(),
+        };
+
+        var result = await sender.Send(input, cancellationToken);
+
+        return result.Match<ActionResult<TitlePosterDto>>(
+            tp => TitlePosterDto.FromDomainModel(tp),
+            e => e.ToObjectResult());
+    }
+    
+    [Tags("Admin Titles")]
+    [HttpDelete("titles/{titleId:guid}/poster")]
+    public async Task<ActionResult<TitlePosterDto>> DeleteTitlePoster(
+        [FromRoute] Guid titleId,
+        CancellationToken cancellationToken)
+    {
+        var input = new DeleteTitlePosterCommand()
+        {
+            TitleId = titleId,
+        };
+
+        var result = await sender.Send(input, cancellationToken);
+
+        return result.Match<ActionResult<TitlePosterDto>>(
+            tp => NoContent(),
+            e => e.ToObjectResult());
     }
 }

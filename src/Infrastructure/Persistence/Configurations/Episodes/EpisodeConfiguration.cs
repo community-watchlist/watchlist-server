@@ -22,7 +22,7 @@ public class EpisodeConfiguration : IEntityTypeConfiguration<Episode>
             .WithMany(x => x.Episodes)
             .HasForeignKey(x => x.TitleId)
             .HasConstraintName("fk_episodes_title_id")
-            .OnDelete(DeleteBehavior.Restrict);
+            .OnDelete(DeleteBehavior.Cascade);
         
         builder.Property(x => x.Provider)
             .HasColumnType("varchar(32)")

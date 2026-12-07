@@ -6,6 +6,6 @@ public class DeleteTitlePosterCommandValidator : AbstractValidator<DeleteTitlePo
 {
     public DeleteTitlePosterCommandValidator()
     {
-        RuleFor(x => x.TitlePosterId).NotEmpty();
+        RuleFor(x => x.TitleId).NotEmpty();
     }
 }

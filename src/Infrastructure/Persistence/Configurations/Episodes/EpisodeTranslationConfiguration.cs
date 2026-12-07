@@ -22,7 +22,7 @@ public class EpisodeTranslationConfiguration : IEntityTypeConfiguration<EpisodeT
             .WithMany(x => x.EpisodeTranslations)
             .HasForeignKey(x => x.EpisodeId)
             .HasConstraintName("fk_episode_translation_episode_id")
-            .OnDelete(DeleteBehavior.Restrict);
+            .OnDelete(DeleteBehavior.Cascade);
 
         builder.Property(x => x.LanguageCode)
             .HasConversion(x => x.ToString(), x => LanguageCode.From(x))
@@ -32,7 +32,7 @@ public class EpisodeTranslationConfiguration : IEntityTypeConfiguration<EpisodeT
             .WithMany()
             .HasForeignKey(x => x.LanguageCode)
             .HasConstraintName("fk_episode_translation_language_code")
-            .OnDelete(DeleteBehavior.Restrict);
+            .OnDelete(DeleteBehavior.Cascade);
             
         builder.HasIndex(x => new { x.EpisodeId, x.LanguageCode })
             .IsUnique();

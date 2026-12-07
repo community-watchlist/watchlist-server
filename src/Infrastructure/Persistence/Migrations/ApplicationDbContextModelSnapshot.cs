@@ -363,7 +363,7 @@ namespace Infrastructure.Persistence.Migrations
                         .HasColumnName("original_title");
 
                     b.Property<string>("Overview")
-                        .HasColumnType("varchar(2047)")
+                        .HasColumnType("varchar(2048)")
                         .HasColumnName("overview");
 
                     b.Property<string>("Provider")
@@ -758,7 +758,7 @@ namespace Infrastructure.Persistence.Migrations
                     b.HasOne("Domain.Titles.Title", "Title")
                         .WithMany("Episodes")
                         .HasForeignKey("TitleId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_episodes_title_id");
 
@@ -867,14 +867,14 @@ namespace Infrastructure.Persistence.Migrations
                     b.HasOne("Domain.Episodes.Episode", "Episode")
                         .WithMany("EpisodeTranslations")
                         .HasForeignKey("EpisodeId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_episode_translation_episode_id");
 
                     b.HasOne("Domain.Languages.Language", "Language")
                         .WithMany()
                         .HasForeignKey("LanguageCode")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_episode_translation_language_code");
 
@@ -888,14 +888,14 @@ namespace Infrastructure.Persistence.Migrations
                     b.HasOne("Domain.Genres.Genre", "Genre")
                         .WithMany("GenreTranslations")
                         .HasForeignKey("GenreId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_genre_translation_genre_id");
 
                     b.HasOne("Domain.Languages.Language", "Language")
                         .WithMany()
                         .HasForeignKey("LanguageCode")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_genre_translation_language_code");
 
@@ -909,7 +909,7 @@ namespace Infrastructure.Persistence.Migrations
                     b.HasOne("Domain.Titles.Title", "Title")
                         .WithOne()
                         .HasForeignKey("Domain.Titles.Poster.TitlePoster", "TitleId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_title_poster_title_id");
 
@@ -1021,7 +1021,7 @@ namespace Infrastructure.Persistence.Migrations
                                         .HasConstraintName("fk_titles_titles_title_attributes_title_id");
                                 });
 
-                            b1.OwnsMany("Domain.Titles.Attributes.Relation", "Relations", b2 =>
+                            b1.OwnsMany("Domain.Titles.Attributes.RelationData", "Relations", b2 =>
                                 {
                                     b2.Property<Guid>("TitleAttributesTitleId");
 
@@ -1048,7 +1048,7 @@ namespace Infrastructure.Persistence.Migrations
                                         .HasConstraintName("fk_titles_titles_title_attributes_title_id");
                                 });
 
-                            b1.OwnsMany("Domain.Titles.Attributes.Link", "AlternativeLinks", b2 =>
+                            b1.OwnsMany("Domain.Titles.Attributes.LinkData", "AlternativeLinks", b2 =>
                                 {
                                     b2.Property<Guid>("TitleAttributesTitleId");
 
@@ -1072,7 +1072,7 @@ namespace Infrastructure.Persistence.Migrations
                                         .HasConstraintName("fk_titles_titles_title_attributes_title_id");
                                 });
 
-                            b1.OwnsMany("Domain.Titles.Attributes.Link", "SocialLinks", b2 =>
+                            b1.OwnsMany("Domain.Titles.Attributes.LinkData", "SocialLinks", b2 =>
                                 {
                                     b2.Property<Guid>("TitleAttributesTitleId");
 
@@ -1095,7 +1095,7 @@ namespace Infrastructure.Persistence.Migrations
                                         .HasConstraintName("fk_titles_titles_title_attributes_title_id");
                                 });
 
-                            b1.OwnsMany("Domain.Titles.Attributes.Link", "StreamingLinks", b2 =>
+                            b1.OwnsMany("Domain.Titles.Attributes.LinkData", "StreamingLinks", b2 =>
                                 {
                                     b2.Property<Guid>("TitleAttributesTitleId");
 
@@ -1160,14 +1160,14 @@ namespace Infrastructure.Persistence.Migrations
                     b.HasOne("Domain.Languages.Language", "Language")
                         .WithMany()
                         .HasForeignKey("LanguageCode")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_title_translation_language_code");
 
                     b.HasOne("Domain.Titles.Title", "Title")
                         .WithMany("TitleTranslations")
                         .HasForeignKey("TitleId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_title_translation_title_id");
 
@@ -1299,7 +1299,7 @@ namespace Infrastructure.Persistence.Migrations
                     b.HasOne("Domain.Titles.Title", "Title")
                         .WithMany()
                         .HasForeignKey("TitleId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_watchlist_items_title_id");
 
