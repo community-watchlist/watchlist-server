@@ -30,14 +30,14 @@ public record WatchlistItemDto(
                 ? WatchlistItemAttributesDto.FromDomainModel(item.Attributes)
                 : null,
             TitleInfo: new TitleInfo(
-                Id: item.Title!.Id.Value,
-                Type: item.Title.Type.ToString(),
-                Title: item.Title.OriginalTitle,
-                Overview: item.Title.Overview,
-                ReleaseStatus: item.Title.TitleReleaseStatus.ToString(),
-                TitleRating: item.Title.Attributes?.Rating.ToString() ?? TitleRating.NR.ToString(),
-                ReleaseDate: item.Title.Attributes?.ReleaseDate,
-                ExternalScore: item.Title.Attributes?.ExternalScore));
+                Id: item.Title?.Id.Value ?? Guid.Empty,   
+                Type: item.Title?.Type.ToString(),
+                Title: item.Title?.OriginalTitle,
+                Overview: item.Title?.Overview,
+                ReleaseStatus: item.Title?.TitleReleaseStatus.ToString(),
+                TitleRating: item.Title?.Attributes?.Rating.ToString() ?? TitleRating.NR.ToString(),
+                ReleaseDate: item.Title?.Attributes?.ReleaseDate,
+                ExternalScore: item.Title?.Attributes?.ExternalScore));
 }
 
 public record WatchlistItemAttributesDto(

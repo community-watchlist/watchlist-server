@@ -2,8 +2,10 @@ using System.Security.Claims;
 using System.Text.Encodings.Web;
 using Api.Modules.Auth;
 using Application.Common.Interfaces.Queries.Users;
+using Application.Users.Commands;
 using Domain.Users;
 using LanguageExt;
+using MediatR;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
@@ -11,6 +13,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using Tests.Data.Users;
 
 namespace Tests.Common;
 
@@ -31,12 +34,6 @@ public static class TestExtensions
             });
         });
     }
-}
-
-public static class TestAuthConstants
-{
-    public const string Scheme = "TestScheme";
-    public const string DefaultClerkId = "user_test_default_clerk_id";
 }
 
 public class TestAuthHandler(
@@ -61,9 +58,25 @@ public class TestAuthHandler(
     }
 }
 
-
-public class FakeUserProvisioningService(IUserQueries userQueries) : IUserProvisioningService
+public class FakeUserProvisioningService(
+    IUserQueries userQueries,
+    ISender sender) : IUserProvisioningService
 {
-    public Task<Option<User>> GetOrCreateAsync(string clerkId, CancellationToken cancellationToken)
-        => userQueries.GetByClerkId(clerkId, cancellationToken);
+    public async Task<Option<User>> GetOrCreateAsync(string clerkId, CancellationToken cancellationToken)
+    {
+        var existing = await userQueries.GetByClerkId(clerkId, cancellationToken);
+        if (existing.IsSome)
+            return existing;
+
+        var command = new CreateUserCommand
+        {
+            ClerkId = clerkId,
+            Username = $"user_{clerkId[..Math.Min(12, clerkId.Length)]}",
+            DisplayName = "Test User",
+            Email = $"{clerkId}@test.com"
+        };
+
+        var result = await sender.Send(command, cancellationToken);
+        return result.Match<Option<User>>(user => user, _ => Option<User>.None);
+    }
 }
