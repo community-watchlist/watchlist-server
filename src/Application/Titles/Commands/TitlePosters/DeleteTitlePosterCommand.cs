@@ -25,7 +25,7 @@ public class DeleteTitlePosterCommandHandler(
 
         return await titlePoster.MatchAsync(
             tp => DeleteEntity(tp, cancellationToken),
-            () => new TitlePosterNotFoundException(TitlePosterId.Empty()));
+            () => new TitlePosterByTitleNotFoundException(TitlePosterId.Empty(), titleId));
     }
     
     private async Task<Either<TitlePosterException, TitlePoster>> DeleteEntity(

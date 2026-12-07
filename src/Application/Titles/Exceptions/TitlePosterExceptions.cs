@@ -15,6 +15,9 @@ public class TitlePosterAlreadyExistsException(TitlePosterId titlePosterId)
 public class TitlePosterNotFoundException(TitlePosterId titlePosterId)
     : TitlePosterException(titlePosterId, $"Title poster not found under id {titlePosterId}");
 
+public class TitlePosterByTitleNotFoundException(TitlePosterId titlePosterId, TitleId titleId)
+    : TitlePosterException(titlePosterId, $"Title poster not found for title under id {titleId}");
+
 public class TitlePosterTitleNotFoundException(TitlePosterId titlePosterId, TitleId titleId)
     : TitlePosterException(titlePosterId, $"Title not found under id {titleId}");
 
