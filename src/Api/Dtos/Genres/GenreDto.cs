@@ -19,6 +19,5 @@ public record CreateGenreDto(
 );
 
 public record UpdateGenreDto(
-    Guid Id,
     string Name
 );
