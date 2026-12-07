@@ -28,7 +28,6 @@ public class EpisodeRepository(ApplicationDbContext context) : IEpisodeRepositor
     public async Task<Option<Episode>> GetById(EpisodeId episodeId, CancellationToken cancellationToken)
     {
         var entity = await context.Episodes
-            .AsNoTracking()
             .FirstOrDefaultAsync(x => x.Id == episodeId, cancellationToken);
         return entity ?? Option<Episode>.None;
     }
