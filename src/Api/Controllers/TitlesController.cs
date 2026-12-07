@@ -236,17 +236,17 @@ public class TitlesController(ISender sender, ITitleQueries titleQueries) : Cont
     }
     
     [Tags("Episodes")]
-    [HttpGet("{type}/{episodeId:guid}/episodes")]
+    [HttpGet("{type}/{titleId:guid}/episodes")]
     public async Task<ActionResult<IReadOnlyList<EpisodeShortDto>>> GetAllEpisodeByIdTyped(
         [FromRoute] string type,
-        [FromRoute] Guid episodeId,
+        [FromRoute] Guid titleId,
         CancellationToken cancellationToken)
     {
         if (!IsValidAndEpisodical(type)) return NotFound();
 
         var input = new GetAllEpisodesByTitleWithProviderCommand
         {
-            TitleId = episodeId,
+            TitleId = titleId,
             TitleType = type
         };
         
