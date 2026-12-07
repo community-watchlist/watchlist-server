@@ -13,6 +13,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using Tests.Data.Users;
 
 namespace Tests.Common;
 
@@ -33,12 +34,6 @@ public static class TestExtensions
             });
         });
     }
-}
-
-public static class TestAuthConstants
-{
-    public const string Scheme = "TestScheme";
-    public const string DefaultClerkId = "user_test_default_clerk_id";
 }
 
 public class TestAuthHandler(

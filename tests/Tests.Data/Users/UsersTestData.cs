@@ -1,9 +1,14 @@
 using Domain.Languages;
 using Domain.Users;
 using Domain.Users.Attributes;
-using Tests.Common;
 
 namespace Tests.Data.Users;
+
+public static class TestAuthConstants
+{
+    public const string Scheme = "TestScheme";
+    public const string DefaultClerkId = "user_test_default_clerk_id";
+}
 
 public static class UsersTestData
 {
