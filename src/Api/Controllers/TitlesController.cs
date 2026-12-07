@@ -1,6 +1,8 @@
-﻿using Api.Dtos.Titles;
+﻿using Api.Dtos.Episodes;
+using Api.Dtos.Titles;
 using Api.Modules.Errors;
 using Application.Common.Interfaces.Queries.Titles;
+using Application.Episodes.Commands;
 using Application.Titles.Commands;
 using Domain.Titles;
 using MediatR;
@@ -8,10 +10,9 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Api.Controllers;
 
-
 [Route("titles")]
 [ApiController]
-public class TitleController(ISender sender, ITitleQueries titleQueries) : ControllerBase
+public class TitlesController(ISender sender, ITitleQueries titleQueries) : ControllerBase
 {
     [Tags("Titles")]
     [HttpGet]
@@ -22,12 +23,12 @@ public class TitleController(ISender sender, ITitleQueries titleQueries) : Contr
     }
     
     [Tags("Titles")]
-    [HttpGet("{id:guid}")]
+    [HttpGet("{titleId:guid}")]
     public async Task<ActionResult<TitleDto>> GetById(
-        [FromRoute] Guid id,
+        [FromRoute] Guid titleId,
         CancellationToken cancellationToken)
     {
-        var title = await titleQueries.GetById(new TitleId(id), null, cancellationToken);
+        var title = await titleQueries.GetById(new TitleId(titleId), null, cancellationToken);
         return title.Match<ActionResult<TitleDto>>(
             t => TitleDto.FromDomainModel(t),
             () => NotFound());
@@ -49,42 +50,41 @@ public class TitleController(ISender sender, ITitleQueries titleQueries) : Contr
         [FromRoute] string type,
         CancellationToken cancellationToken)
     {
-        var parsedType = ParseType(type);
-        if (parsedType == null) return NotFound();
+        if (!IsValid(type)) return NotFound();
+        var parsedType = TitleType.From(type);
         
         var titles = await titleQueries.GetAll(parsedType, cancellationToken);
         return titles.Select(TitleShortDto.FromDomainModel).ToList();
     }
     
     [Tags("Titles")]
-    [HttpGet("{type}/{id:guid}")]
+    [HttpGet("{type}/{titleId:guid}")]
     public async Task<ActionResult<TitleDto>> GetByIdTyped(
         [FromRoute] string type,
-        [FromRoute] Guid id,
+        [FromRoute] Guid titleId,
         CancellationToken cancellationToken)
     {
-        var parsedType = ParseType(type);
-        if (parsedType == null) return NotFound();
+        if (!IsValid(type)) return NotFound();
+        var parsedType = TitleType.From(type);
         
-        var title = await titleQueries.GetById(new TitleId(id), parsedType, cancellationToken);
+        var title = await titleQueries.GetById(new TitleId(titleId), parsedType, cancellationToken);
         return title.Match<ActionResult<TitleDto>>(
             t => TitleDto.FromDomainModel(t),
             () => NotFound());
     }
     
     [Tags("Titles")]
-    [HttpGet("{type}/{id:guid}/details")]
+    [HttpGet("{type}/{titleId:guid}/details")]
     public async Task<ActionResult<TitleDetailsDto>> GetByIdWithDetailsTyped(
         [FromRoute] string type,
-        [FromRoute] Guid id,
+        [FromRoute] Guid titleId,
         CancellationToken cancellationToken)
     {
-        var parsedType = ParseType(type);
-        if (parsedType == null) return NotFound();
+        if (!IsValid(type)) return NotFound();
         
         var input = new GetTitleWithProviderCommand
         {
-            TitleId = id,
+            TitleId = titleId,
             TitleType = type
         };
         var result = await sender.Send(input, cancellationToken);
@@ -95,18 +95,17 @@ public class TitleController(ISender sender, ITitleQueries titleQueries) : Contr
     }
     
     [Tags("Titles")]
-    [HttpGet("{type}/{id:guid}/links")]
+    [HttpGet("{type}/{titleId:guid}/links")]
     public async Task<ActionResult<TitleLinksDto>> GetByIdWithLinksTyped(
         [FromRoute] string type,
-        [FromRoute] Guid id,
+        [FromRoute] Guid titleId,
         CancellationToken cancellationToken)
     {
-        var parsedType = ParseType(type);
-        if (parsedType == null) return NotFound();
+        if (!IsValid(type)) return NotFound();
         
         var input = new GetTitleWithProviderCommand
         {
-            TitleId = id,
+            TitleId = titleId,
             TitleType = type
         };
         var result = await sender.Send(input, cancellationToken);
@@ -117,18 +116,17 @@ public class TitleController(ISender sender, ITitleQueries titleQueries) : Contr
     }
     
     [Tags("Titles")]
-    [HttpGet("{type}/{id:guid}/relations")]
+    [HttpGet("{type}/{titleId:guid}/relations")]
     public async Task<ActionResult<TitleRelationsDto>> GetByIdWithRelationsTyped(
         [FromRoute] string type,
-        [FromRoute] Guid id,
+        [FromRoute] Guid titleId,
         CancellationToken cancellationToken)
     {
-        var parsedType = ParseType(type);
-        if (parsedType == null) return NotFound();
+        if (!IsValid(type)) return NotFound();
         
         var input = new GetTitleWithProviderCommand
         {
-            TitleId = id,
+            TitleId = titleId,
             TitleType = type
         };
         var result = await sender.Send(input, cancellationToken);
@@ -145,8 +143,7 @@ public class TitleController(ISender sender, ITitleQueries titleQueries) : Contr
         [FromQuery] string query,
         CancellationToken cancellationToken)
     {
-        var parsedType = ParseType(type);
-        if (parsedType == null) return NotFound();
+        if (!IsValid(type)) return NotFound();
 
         var input = new GetSearchTitlesWithProviderCommand
         {
@@ -166,8 +163,7 @@ public class TitleController(ISender sender, ITitleQueries titleQueries) : Contr
         [FromRoute] string type,
         CancellationToken cancellationToken)
     {
-        var parsedType = ParseType(type);
-        if (parsedType == null) return NotFound();
+        if (!IsValid(type)) return NotFound();
 
         var input = new GetPopularTitlesWithProviderCommand
         {
@@ -186,8 +182,7 @@ public class TitleController(ISender sender, ITitleQueries titleQueries) : Contr
         [FromRoute] string type,
         CancellationToken cancellationToken)
     {
-        var parsedType = ParseType(type);
-        if (parsedType == null) return NotFound();
+        if (!IsValid(type)) return NotFound();
 
         var input = new GetTopRatedTitlesWithProviderCommand
         {
@@ -206,8 +201,7 @@ public class TitleController(ISender sender, ITitleQueries titleQueries) : Contr
         [FromRoute] string type,
         CancellationToken cancellationToken)
     {
-        var parsedType = ParseType(type);
-        if (parsedType == null) return NotFound();
+        if (!IsValid(type)) return NotFound();
 
         var input = new GetUpcomingTitlesWithProviderCommand
         {
@@ -220,13 +214,86 @@ public class TitleController(ISender sender, ITitleQueries titleQueries) : Contr
             e => e.ToObjectResult());
     }
 
-    private TitleType? ParseType(string type)
+    [Tags("Episodes")]
+    [HttpGet("{type}/episodes/{episodeId:guid}")]
+    public async Task<ActionResult<EpisodeDto>> GetEpisodeByIdTyped(
+        [FromRoute] string type,
+        [FromRoute] Guid episodeId,
+        CancellationToken cancellationToken)
     {
-        if (!TitleType.Contains(type))
-        {
-            return null;
-        }
+        if (!IsValidAndEpisodical(type)) return NotFound();
 
-        return TitleType.From(type);
+        var input = new GetEpisodeWithProviderCommand
+        {
+            EpisodeId = episodeId,
+            TitleType = type
+        };
+        
+        var result = await sender.Send(input, cancellationToken);
+        return result.Match<ActionResult<EpisodeDto>>(
+            ep => EpisodeDto.FromDomainModel(ep),
+            e => e.ToObjectResult());
+    }
+    
+    [Tags("Episodes")]
+    [HttpGet("{type}/{titleId:guid}/episodes")]
+    public async Task<ActionResult<IReadOnlyList<EpisodeShortDto>>> GetAllEpisodeByIdTyped(
+        [FromRoute] string type,
+        [FromRoute] Guid titleId,
+        CancellationToken cancellationToken)
+    {
+        if (!IsValidAndEpisodical(type)) return NotFound();
+
+        var input = new GetAllEpisodesByTitleWithProviderCommand
+        {
+            TitleId = titleId,
+            TitleType = type
+        };
+        
+        var result = await sender.Send(input, cancellationToken);
+        
+        return result.Match<ActionResult<IReadOnlyList<EpisodeShortDto>>>(
+            ep => ep.Select(EpisodeShortDto.FromDomainModel).ToList(),
+            e => e.ToObjectResult());
+    }
+    
+    [Tags("Episodes")]
+    [HttpGet("{type}/{titleId:guid}/episodes/{position}")]
+    public async Task<ActionResult<EpisodeDto>> GetEpisodeByIdTyped(
+        [FromRoute] string type,
+        [FromRoute] Guid titleId,
+        [FromRoute] int position,
+        CancellationToken cancellationToken)
+    {
+        if (!IsValidAndEpisodical(type)) return NotFound();
+
+        var input = new GetEpisodeByTitleAndPositionWithProviderCommand
+        {
+            TitleId = titleId,
+            Position = position,
+            TitleType = type
+        };
+        
+        var result = await sender.Send(input, cancellationToken);
+        return result.Match<ActionResult<EpisodeDto>>(
+            ep => EpisodeDto.FromDomainModel(ep),
+            e => e.ToObjectResult());
+    }
+
+    private bool IsValid(string type)
+    {
+        if (TitleType.Contains(type))
+            return true;
+
+        return false;
+    }
+
+    private bool IsValidAndEpisodical(string type)
+    {
+        TitleType[] validTypes = new[] { TitleType.Anime, TitleType.Series };
+        if (IsValid(type) && validTypes.Contains(TitleType.From(type)))
+            return true;
+        
+        return false;
     }
 }

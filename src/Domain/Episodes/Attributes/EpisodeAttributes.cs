@@ -7,8 +7,8 @@ public class EpisodeAttributes
     public DateTime? ReleaseDate { get; set; }
     public float? ExternalScore { get; set; }
     public int? ExternalScoreCount { get; set; }
-    public List<Link>? AlternativeLinks { get; set; }
-    public List<Link>? StreamingLinks { get; set; }
+    public List<LinkData>? AlternativeLinks { get; set; }
+    public List<LinkData>? StreamingLinks { get; set; }
 
     private EpisodeAttributes(
         int? runtime,
@@ -30,8 +30,8 @@ public class EpisodeAttributes
         DateTime? releaseDate,
         float? externalScore,
         int? externalScoreCount,
-        List<Link>? alternativeLinks,
-        List<Link>? streamingLinks)
+        List<LinkData>? alternativeLinks,
+        List<LinkData>? streamingLinks)
         => new(
             runtime,
             posterUrl,
@@ -49,8 +49,8 @@ public class EpisodeAttributes
         DateTime? releaseDate,
         float? externalScore,
         int? externalScoreCount,
-        List<Link>? alternativeLinks,
-        List<Link>? streamingLinks)
+        List<LinkData>? alternativeLinks,
+        List<LinkData>? streamingLinks)
     {
         Runtime = runtime;
         PosterUrl = posterUrl;
@@ -65,17 +65,17 @@ public class EpisodeAttributes
         => new(null, null, null, null, null);
 }
 
-public class Link
+public class LinkData
 {
     public string? SiteName { get; set; }
     public string Url { get; set; }
     
-    private Link(string? siteName, string url)
+    private LinkData(string? siteName, string url)
     {
         SiteName = siteName;
         Url = url;
     }
     
-    public static Link New(string? siteName, string url)
+    public static LinkData New(string? siteName, string url)
         => new(siteName, url);
 }

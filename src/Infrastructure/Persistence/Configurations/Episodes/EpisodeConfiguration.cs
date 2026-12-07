@@ -68,14 +68,14 @@ public class EpisodeConfiguration : IEntityTypeConfiguration<Episode>
             attributesBuilder.Property(x => x.ReleaseDate).HasJsonPropertyName("release_date");
             attributesBuilder.Property(x => x.ExternalScore).HasJsonPropertyName("external_score");
             attributesBuilder.Property(x => x.ExternalScoreCount).HasJsonPropertyName("external_score_count");
-            attributesBuilder.OwnsMany<Link>(x => x.AlternativeLinks, alternativeLinksAttributesBuilder =>
+            attributesBuilder.OwnsMany<LinkData>(x => x.AlternativeLinks, alternativeLinksAttributesBuilder =>
             {
                 alternativeLinksAttributesBuilder.Property(x => x.SiteName).HasJsonPropertyName("site_name");
                 alternativeLinksAttributesBuilder.Property(x => x.Url)
                     .HasJsonPropertyName("url")
                     .IsRequired();
             });
-            attributesBuilder.OwnsMany<Link>(x => x.StreamingLinks, streamingLinksAttributesBuilder =>
+            attributesBuilder.OwnsMany<LinkData>(x => x.StreamingLinks, streamingLinksAttributesBuilder =>
             {
                 streamingLinksAttributesBuilder.Property(x => x.SiteName).HasJsonPropertyName("site_name");
                 streamingLinksAttributesBuilder.Property(x => x.Url)

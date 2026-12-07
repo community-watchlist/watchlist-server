@@ -14,22 +14,22 @@ using MediatR;
 
 namespace Application.Episodes.Commands;
 
-public record GetAllEpisodesByTitleAndPositionWithProviderCommand : IRequest<Either<EpisodeException, Episode>>
+public record GetEpisodeByTitleAndPositionWithProviderCommand : IRequest<Either<EpisodeException, Episode>>
 {
     public required Guid TitleId { get; init; }
     public required int Position { get; init; }
     public required string TitleType { get; init; }
 }
 
-public class GetAllEpisodesByTitleAndPositionWithProviderCommandHandler(
+public class GetEpisodeByTitleAndPositionWithProviderCommandHandler(
     ITitleRepository titleRepository,
     IEpisodeRepository episodeRepository,
     IEpisodePropertiesRepository episodePropertiesRepository,
     IAnimeProvider animeProvider)
-    : IRequestHandler<GetAllEpisodesByTitleAndPositionWithProviderCommand, Either<EpisodeException, Episode>>
+    : IRequestHandler<GetEpisodeByTitleAndPositionWithProviderCommand, Either<EpisodeException, Episode>>
 {
     public async Task<Either<EpisodeException, Episode>> Handle(
-        GetAllEpisodesByTitleAndPositionWithProviderCommand request,
+        GetEpisodeByTitleAndPositionWithProviderCommand request,
         CancellationToken cancellationToken)
     {
         var titleId = new TitleId(request.TitleId);
