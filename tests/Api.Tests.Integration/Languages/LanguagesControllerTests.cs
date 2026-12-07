@@ -7,26 +7,31 @@ using Xunit;
 
 namespace Api.Tests.Integration.Languages;
 
-public class LanguagesControllerTests(IntegrationTestWebFactory factory) : BaseIntegrationTest(factory)
+public class LanguagesControllerTests : BaseIntegrationTest
 {
-    private const string BaseRoute = "languages";
+    private readonly string _baseRoute;
+
+    public LanguagesControllerTests(IntegrationTestWebFactory factory) : base(factory)
+    {
+        _baseRoute = "languages";
+    }
 
     [Fact]
     public async Task ShouldGetAllLanguages()
     {
         // Act
-        var response = await Client.GetAsync(BaseRoute);
+        var response = await Client.GetAsync(_baseRoute);
 
         // Assert
         response.StatusCode.Should().Be(HttpStatusCode.OK);
         var dtos = await ReadFromJsonAsync<List<LanguageDto>>(response);
         dtos.Should().NotBeNull();
-        
+
         var seededLanguages = await Context.Languages
             .AsNoTracking()
             .ToListAsync();
-        
-        dtos!.Should().HaveCount(seededLanguages.Count);
+
+        dtos.Should().HaveCount(seededLanguages.Count);
         dtos.Should().BeEquivalentTo(seededLanguages.Select(LanguageDto.FromDomainModel));
     }
 
@@ -34,12 +39,15 @@ public class LanguagesControllerTests(IntegrationTestWebFactory factory) : BaseI
     public async Task ShouldGetAllLanguagesWithoutToken()
     {
         // Arrange
-        var client = Factory.CreateClient();
+        var client = Factory.WithWebHostBuilderMock().CreateClient();
 
         // Act
-        var response = await client.GetAsync(BaseRoute);
+        var response = await client.GetAsync(_baseRoute);
 
         // Assert
         response.StatusCode.Should().Be(HttpStatusCode.OK);
+        var dtos = await ReadFromJsonAsync<List<LanguageDto>>(response);
+        dtos.Should().NotBeNull();
+        dtos.Should().NotBeEmpty();
     }
 }
