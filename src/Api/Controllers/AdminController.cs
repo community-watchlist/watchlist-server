@@ -397,7 +397,7 @@ public class AdminUsersController(ISender sender,
     
     [Tags("Admin Genres")]
     [HttpDelete("genres/{genreId:guid}")]
-    public async Task<ActionResult<GenreDto>> UpdateGenre(
+    public async Task<ActionResult<GenreDto>> DeleteGenre(
         [FromRoute] Guid genreId,
         CancellationToken cancellationToken)
     {
@@ -409,7 +409,7 @@ public class AdminUsersController(ISender sender,
         var result = await sender.Send(input, cancellationToken);
 
         return result.Match<ActionResult<GenreDto>>(
-            ep => GenreDto.FromDomainModel(ep),
+            _ => NoContent(),
             e => e.ToObjectResult());
     }
 }
