@@ -56,7 +56,7 @@ public class UpdateGenreCommandHandler(
         }
         catch (Exception exception)
         {
-            throw new GenreUnhadledException(GenreId.Empty(), exception);
+            throw new GenreUnhandledException(GenreId.Empty(), exception);
         }
     }
 }
