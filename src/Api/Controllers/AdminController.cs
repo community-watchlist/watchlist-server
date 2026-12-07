@@ -333,7 +333,7 @@ public class AdminUsersController(ISender sender,
         var result = await sender.Send(input, cancellationToken);
 
         return result.Match<ActionResult<EpisodeDto>>(
-            ep => EpisodeDto.FromDomainModel(ep),
+            ep => NoContent(),
             e => e.ToObjectResult());
     }
     
