@@ -67,7 +67,6 @@ public record CreateEpisodeDto(
 );
 
 public record UpdateEpisodeDto(
-    Guid Id,
     string Provider,
     string ExternalId,
     string Title,
