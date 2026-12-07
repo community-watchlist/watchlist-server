@@ -45,19 +45,21 @@ public class AdminUsersTests : BaseIntegrationTest, IAsyncLifetime
     [Fact]
     public async Task ShouldGetAllUsersForAdmin()
     {
-        // Arrange
-        var expectedUsers = new[] { _adminUser, _regularUser, _secondRegularUser };
-
         // Act
         var response = await Client.GetAsync(_baseRoute);
 
         // Assert
         response.StatusCode.Should().Be(HttpStatusCode.OK);
-        
+
         var dtos = await ReadFromJsonAsync<List<AdminUserDto>>(response);
         dtos.Should().NotBeNull();
-        dtos.Should().HaveCount(expectedUsers.Length);
-        dtos!.Select(x => x.Id).Should().BeEquivalentTo(expectedUsers.Select(x => x.Id.Value));
+
+        var dbUsers = await Context.Users
+            .AsNoTracking()
+            .ToListAsync();
+
+        dtos.Should().HaveCount(dbUsers.Count);
+        dtos.Should().BeEquivalentTo(dbUsers.Select(AdminUserDto.FromDomainModel));
     }
 
     [Fact]
@@ -127,6 +129,8 @@ public class AdminUsersTests : BaseIntegrationTest, IAsyncLifetime
         dto.Should().NotBeNull();
         dto!.Id.Should().Be(_regularUser.Id.Value);
         dto.Username.Should().Be(_regularUser.Username);
+        dto.Email.Should().Be(_regularUser.Email);
+        dto.Role.Should().Be(_regularUser.Role.ToString());
     }
 
     [Fact]
