@@ -14,5 +14,5 @@ public class GenreAlreadyExistsException(GenreId genreId)
 public class GenreNotFoundException(GenreId genreId)
     : GenreException(genreId, $"Genre not found under id {genreId}");
     
-public class GenreUnhadledException(GenreId genreId, Exception? innerException = null)
+public class GenreUnhandledException(GenreId genreId, Exception? innerException = null)
     : GenreException(genreId, $"Unhandled exception under id {genreId}", innerException); 

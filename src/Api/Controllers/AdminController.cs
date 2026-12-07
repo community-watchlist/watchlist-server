@@ -1,10 +1,12 @@
 using Api.Dtos.Episodes;
+using Api.Dtos.Genres;
 using Api.Dtos.Titles;
 using Api.Dtos.Users;
 using Api.Extensions;
 using Api.Modules.Errors;
 using Application.Common.Interfaces.Queries.Users;
 using Application.Episodes.Commands;
+using Application.Genres.Commands;
 using Application.Titles.Commands;
 using Application.Titles.Commands.TitlePosters;
 using Application.Users.Commands;
@@ -352,6 +354,62 @@ public class AdminUsersController(ISender sender,
 
         return result.Match<ActionResult<EpisodeDto>>(
             ep => EpisodeDto.FromDomainModel(ep),
+            e => e.ToObjectResult());
+    }
+    
+    [Tags("Admin Genres")]
+    [HttpPost("genres")]
+    public async Task<ActionResult<GenreDto>> CreateGenre(
+        [FromBody] CreateGenreDto request,
+        CancellationToken cancellationToken)
+    {
+        var input = new CreateGenreCommand
+        {
+            Name = request.Name,
+        };
+
+        var result = await sender.Send(input, cancellationToken);
+
+        return result.Match<ActionResult<GenreDto>>(
+            ep => GenreDto.FromDomainModel(ep),
+            e => e.ToObjectResult());
+    }
+    
+    [Tags("Admin Genres")]
+    [HttpPut("genres/{genreId:guid}")]
+    public async Task<ActionResult<GenreDto>> UpdateGenre(
+        [FromRoute] Guid genreId,
+        [FromBody] UpdateGenreDto request,
+        CancellationToken cancellationToken)
+    {
+        var input = new UpdateGenreCommand
+        {
+            GenreId = genreId,
+            Name = request.Name,
+        };
+
+        var result = await sender.Send(input, cancellationToken);
+
+        return result.Match<ActionResult<GenreDto>>(
+            ep => GenreDto.FromDomainModel(ep),
+            e => e.ToObjectResult());
+    }
+    
+    [Tags("Admin Genres")]
+    [HttpDelete("genres/{genreId:guid}")]
+    public async Task<ActionResult<GenreDto>> DeleteGenre(
+        [FromRoute] Guid genreId,
+        CancellationToken cancellationToken)
+    {
+        var input = new DeleteGenreCommand
+        {
+            GenreId = genreId,
+        };
+
+        var result = await sender.Send(input, cancellationToken);
+
+        return result.Match<ActionResult<GenreDto>>(
+            _ => NoContent(),
             e => e.ToObjectResult());
     }
 }
