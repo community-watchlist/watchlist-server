@@ -11,28 +11,33 @@ public class FakeMovieProvider : IMovieProvider
     public const string Provider = "tmdb";
     public async Task<Either<ProviderException, IReadOnlyList<TitleMetadata>>> GetPopular(CancellationToken cancellationToken)
     {
-        return MovieProviderData.GetMultipleTitles();
+        return MovieProviderTestData.GetMultipleTitles();
     }
 
     public async Task<Either<ProviderException, IReadOnlyList<TitleMetadata>>> GetTopRated(CancellationToken cancellationToken)
     {
-        return MovieProviderData.GetMultipleTitles();
+        return MovieProviderTestData.GetMultipleTitles();
     }
 
     public async Task<Either<ProviderException, IReadOnlyList<TitleMetadata>>> GetUpcoming(CancellationToken cancellationToken)
     {
-        return MovieProviderData.GetMultipleTitles();
+        return MovieProviderTestData.GetMultipleTitles();
     }
 
     public async Task<Either<ProviderException, IReadOnlyList<TitleMetadata>>> GetBySearch(string query, CancellationToken cancellationToken)
     {
-        return MovieProviderData.GetMultipleTitles();
+        return MovieProviderTestData.GetMultipleTitles();
     }
 
     public async Task<Either<ProviderException, TitleDetailsMetadata>> GetMovieById(string movieId, string provider, CancellationToken cancellationToken)
     {
         if (provider != Provider) return new ProviderNotSupportedException(Provider, provider);
         
-        return MovieProviderData.FirstTitleDetailsMetadata();
+        var result = MovieProviderTestData.GetMultipleTitlesDetails()
+            .FirstOrDefault(x => x.ExternalId == movieId);
+        
+        if (result == null)
+            return new ProviderReturnedNoDataException(provider);
+        return result;
     }
 }

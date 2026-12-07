@@ -5,22 +5,23 @@ using Domain.Titles.Attributes;
 
 namespace Tests.Data.Titles;
 
-public static class MovieProviderData
+public static class MovieProviderTestData
 {
     public static List<TitleMetadata> GetMultipleTitles() =>
     [
-        FirstTitleMetadata(),
-        SecondTitleMetadata(),
-        ThirdTitleMetadata(),
-        FourthTitleMetadata(),
+        FirstMovieMetadata(),
+        SecondMovieMetadata(),
+        ThirdMovieMetadata(),
+        FourthMovieMetadata(),
     ];
-    
-    public static TitleMetadata FirstTitleMetadata() => new(
+
+    public static TitleMetadata FirstMovieMetadata() => new(
         Type: TitleType.Movie,
         Provider: "tmdb",
         ExternalId: "1301248",
         OriginalTitle: "2 Aile Arasinda",
-        Overview: "Two families who first crossed paths amid the chaos of a wedding years ago find themselves caught up in chaos once again.",
+        Overview:
+        "Two families who first crossed paths amid the chaos of a wedding years ago find themselves caught up in chaos once again.",
         Poster: new TitlePosterMetadata(
             OriginalFilename: "IBJ6cot7bAAsq1TTnJmKMDffBT",
             Url: "https://image.tmdb.org/t/p/original/IBJ6cot7bAAsq1TTnJmKMDffBT.jpg"),
@@ -35,12 +36,13 @@ public static class MovieProviderData
         MediaType: null
     );
 
-    public static TitleMetadata SecondTitleMetadata() => new(
+    public static TitleMetadata SecondMovieMetadata() => new(
         Type: TitleType.Movie,
         Provider: "tmdb",
         ExternalId: "1003596",
         OriginalTitle: "Avengers: Doomsday",
-        Overview: "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
+        Overview:
+        "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
         Poster: new TitlePosterMetadata(
             OriginalFilename: "jzPwsojjFStf5lR5Nm07w2hH56G",
             Url: "https://image.tmdb.org/t/p/original/jzPwsojjFStf5lR5Nm07w2hH56G.jpg"),
@@ -55,7 +57,7 @@ public static class MovieProviderData
         MediaType: null
     );
 
-    public static TitleMetadata ThirdTitleMetadata() => new(
+    public static TitleMetadata ThirdMovieMetadata() => new(
         Type: TitleType.Movie,
         Provider: "tmdb",
         ExternalId: "969681",
@@ -75,7 +77,7 @@ public static class MovieProviderData
         MediaType: null
     );
 
-    public static TitleMetadata FourthTitleMetadata() => new(
+    public static TitleMetadata FourthMovieMetadata() => new(
         Type: TitleType.Movie,
         Provider: "tmdb",
         ExternalId: "1300968",
@@ -95,12 +97,19 @@ public static class MovieProviderData
         MediaType: null
     );
 
-    public static TitleDetailsMetadata FirstTitleDetailsMetadata() => new TitleDetailsMetadata(
+    public static List<TitleDetailsMetadata> GetMultipleTitlesDetails() =>
+    [
+        FirstMovieDetailsMetadata(),
+        SecondMovieDetailsMetadata(),
+    ];
+
+    public static TitleDetailsMetadata FirstMovieDetailsMetadata() => new(
         Type: TitleType.Movie,
         Provider: "tmdb",
         ExternalId: "1301248",
         OriginalTitle: "2 Aile Arasinda",
-        Overview: "Two families who first crossed paths amid the chaos of a wedding years ago find themselves caught up in chaos once again.",
+        Overview:
+        "Two families who first crossed paths amid the chaos of a wedding years ago find themselves caught up in chaos once again.",
         Poster: new TitlePosterMetadata(
             OriginalFilename: "IBJ6cot7bAAsq1TTnJmKMDffBT",
             Url: "https://image.tmdb.org/t/p/original/IBJ6cot7bAAsq1TTnJmKMDffBT.jpg"),
@@ -135,7 +144,7 @@ public static class MovieProviderData
         ]
     );
 
-    public static TitleDetailsMetadata SecondTitleDetailsMetadata() => new TitleDetailsMetadata(
+    public static TitleDetailsMetadata SecondMovieDetailsMetadata() => new(
         Type: TitleType.Movie,
         Provider: "tmdb",
         ExternalId: "1003596",
