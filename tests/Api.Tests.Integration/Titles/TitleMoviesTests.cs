@@ -28,7 +28,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         _secondTestMovie = MovieTitlesTestData.SecondTestMovie();
         _firstTestAnime = AnimeTitlesTestData.FirstTestAnime();
 
-        _moviesBaseRoute = "titles/movie";
+        _moviesBaseRoute = $"titles/{_baseType}";
         _movieByIdRoute = $"{_moviesBaseRoute}/{_firstTestMovie.Id}";
     }
     
@@ -63,7 +63,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         var response = await Client.GetAsync(_moviesBaseRoute);
         
         // Assert
-        response.IsSuccessStatusCode.Should().BeTrue();
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
         
         var responseDto = await response.Content.ReadFromJsonAsync<IReadOnlyList<TitleShortDto>>();
         responseDto.Should().NotBeNull();
@@ -76,16 +76,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         responseDb.Count.Should().Be(responseDto.Count);
         foreach (var item in responseDb)
         {
-            responseDto.Any(x => x.Id == item.Id.Value).Should().BeTrue();
-            responseDto.Any(x => x.Type == item.Type.ToString()).Should().BeTrue();
-            responseDto.Any(x => x.Provider == item.Provider).Should().BeTrue();
-            responseDto.Any(x => x.Title == item.OriginalTitle).Should().BeTrue();
-            responseDto.Any(x => x.Overview == item.Overview).Should().BeTrue();
-            responseDto.Any(x => x.ReleaseStatus == item.TitleReleaseStatus.ToString()).Should().BeTrue();
-            responseDto.Any(x => x.TitleRating == item.Attributes?.Rating.ToString()).Should().BeTrue();
-            responseDto.Any(x => x.ExternalScore.Equals(item.Attributes?.ExternalScore)).Should().BeTrue();
-            responseDto.Any(x => x.ExternalScoreCount == item.Attributes?.ExternalScoreCount).Should().BeTrue();
-            responseDto.Any(x => x.ReleaseDate.Equals(item.Attributes?.ReleaseDate)).Should().BeTrue();
+            TitleAssertions.AssertTitle(item, responseDto);
         }
     }
     
@@ -100,7 +91,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         var response = await unauthorizedClient.GetAsync(_moviesBaseRoute);
         
         // Assert
-        response.IsSuccessStatusCode.Should().BeTrue();
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
         
         var responseDto = await response.Content.ReadFromJsonAsync<IReadOnlyList<TitleShortDto>>();
         responseDto.Should().NotBeNull();
@@ -124,7 +115,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         var response = await Client.GetAsync(_movieByIdRoute);
         
         // Assert
-        response.IsSuccessStatusCode.Should().BeTrue();
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
         
         var responseDto = await response.Content.ReadFromJsonAsync<TitleDto>();
         responseDto.Should().NotBeNull();
@@ -147,7 +138,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         var response = await unauthorizedClient.GetAsync(_movieByIdRoute);
         
         // Assert
-        response.IsSuccessStatusCode.Should().BeTrue();
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
         
         var responseDto = await response.Content.ReadFromJsonAsync<TitleDto>();
         responseDto.Should().NotBeNull();
@@ -181,7 +172,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         var response = await Client.GetAsync(_movieByIdRoute);
         
         // Assert
-        response.IsSuccessStatusCode.Should().BeTrue();
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
         
         var responseDto = await response.Content.ReadFromJsonAsync<TitleDto>();
         responseDto.Should().NotBeNull();
@@ -216,7 +207,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         var response = await Client.GetAsync(_movieByIdRoute);
         
         // Assert
-        response.IsSuccessStatusCode.Should().BeTrue();
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
         
         var responseDto = await response.Content.ReadFromJsonAsync<TitleDto>();
         responseDto.Should().NotBeNull();
@@ -252,7 +243,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         var response = await Client.GetAsync(_movieByIdRoute);
         
         // Assert
-        response.IsSuccessStatusCode.Should().BeTrue();
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
         
         var responseDto = await response.Content.ReadFromJsonAsync<TitleDto>();
         responseDto.Should().NotBeNull();
@@ -283,7 +274,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         var response = await Client.GetAsync($"{_movieByIdRoute}/details");
         
         // Assert
-        response.IsSuccessStatusCode.Should().BeTrue();
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
         
         var responseDto = await response.Content.ReadFromJsonAsync<TitleDetailsDto>();
         responseDto.Should().NotBeNull();
@@ -306,7 +297,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         var response = await unauthorizedClient.GetAsync($"{_movieByIdRoute}/details");
         
         // Assert
-        response.IsSuccessStatusCode.Should().BeTrue();
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
         
         var responseDto = await response.Content.ReadFromJsonAsync<TitleDetailsDto>();
         responseDto.Should().NotBeNull();
@@ -340,7 +331,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         var response = await Client.GetAsync($"{_movieByIdRoute}/details");
         
         // Assert
-        response.IsSuccessStatusCode.Should().BeTrue();
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
         
         var responseDto = await response.Content.ReadFromJsonAsync<TitleDetailsDto>();
         responseDto.Should().NotBeNull();
@@ -375,7 +366,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         var response = await Client.GetAsync($"{_movieByIdRoute}/details");
         
         // Assert
-        response.IsSuccessStatusCode.Should().BeTrue();
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
         
         var responseDto = await response.Content.ReadFromJsonAsync<TitleDetailsDto>();
         responseDto.Should().NotBeNull();
@@ -411,7 +402,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         var response = await Client.GetAsync($"{_movieByIdRoute}/details");
         
         // Assert
-        response.IsSuccessStatusCode.Should().BeTrue();
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
         
         var responseDto = await response.Content.ReadFromJsonAsync<TitleDetailsDto>();
         responseDto.Should().NotBeNull();
@@ -442,7 +433,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         var response = await Client.GetAsync($"{_movieByIdRoute}/links");
         
         // Assert
-        response.IsSuccessStatusCode.Should().BeTrue();
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
         
         var responseDto = await response.Content.ReadFromJsonAsync<TitleLinksDto>();
         responseDto.Should().NotBeNull();
@@ -465,7 +456,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         var response = await unauthorizedClient.GetAsync($"{_movieByIdRoute}/links");
         
         // Assert
-        response.IsSuccessStatusCode.Should().BeTrue();
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
         
         var responseDto = await response.Content.ReadFromJsonAsync<TitleLinksDto>();
         responseDto.Should().NotBeNull();
@@ -499,7 +490,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         var response = await Client.GetAsync($"{_movieByIdRoute}/links");
         
         // Assert
-        response.IsSuccessStatusCode.Should().BeTrue();
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
         
         var responseDto = await response.Content.ReadFromJsonAsync<TitleLinksDto>();
         responseDto.Should().NotBeNull();
@@ -535,7 +526,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         var response = await Client.GetAsync($"{_movieByIdRoute}/links");
         
         // Assert
-        response.IsSuccessStatusCode.Should().BeTrue();
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
         
         var responseDto = await response.Content.ReadFromJsonAsync<TitleLinksDto>();
         responseDto.Should().NotBeNull();
@@ -566,7 +557,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         var response = await Client.GetAsync($"{_movieByIdRoute}/relations");
         
         // Assert
-        response.IsSuccessStatusCode.Should().BeTrue();
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
         
         var responseDto = await response.Content.ReadFromJsonAsync<TitleRelationsDto>();
         responseDto.Should().NotBeNull();
@@ -589,7 +580,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         var response = await unauthorizedClient.GetAsync($"{_movieByIdRoute}/relations");
         
         // Assert
-        response.IsSuccessStatusCode.Should().BeTrue();
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
         
         var responseDto = await response.Content.ReadFromJsonAsync<TitleRelationsDto>();
         responseDto.Should().NotBeNull();
@@ -623,7 +614,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         var response = await Client.GetAsync($"{_movieByIdRoute}/relations");
         
         // Assert
-        response.IsSuccessStatusCode.Should().BeTrue();
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
         
         var responseDto = await response.Content.ReadFromJsonAsync<TitleRelationsDto>();
         responseDto.Should().NotBeNull();
@@ -659,7 +650,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         var response = await Client.GetAsync($"{_movieByIdRoute}/relations");
         
         // Assert
-        response.IsSuccessStatusCode.Should().BeTrue();
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
         
         var responseDto = await response.Content.ReadFromJsonAsync<TitleRelationsDto>();
         responseDto.Should().NotBeNull();
@@ -693,7 +684,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         var response = await Client.GetAsync($"{_moviesBaseRoute}/search?query=query");
         
         // Assert
-        response.IsSuccessStatusCode.Should().BeTrue();
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
         
         var responseDto = await response.Content.ReadFromJsonAsync<IReadOnlyList<TitleShortDto>>();
         responseDto.Should().NotBeNull();
@@ -721,7 +712,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         var response = await unauthorizedClient.GetAsync($"{_moviesBaseRoute}/search?query=query");
         
         // Assert
-        response.IsSuccessStatusCode.Should().BeTrue();
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
         
         var responseDto = await response.Content.ReadFromJsonAsync<IReadOnlyList<TitleShortDto>>();
         responseDto.Should().NotBeNull();
@@ -758,7 +749,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         var response = await Client.GetAsync($"{_moviesBaseRoute}/search?query=query");
         
         // Assert
-        response.IsSuccessStatusCode.Should().BeTrue();
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
         
         var responseDto = await response.Content.ReadFromJsonAsync<IReadOnlyList<TitleShortDto>>();
         responseDto.Should().NotBeNull();
@@ -797,7 +788,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         var response = await Client.GetAsync($"{_moviesBaseRoute}/search?query=query");
         
         // Assert
-        response.IsSuccessStatusCode.Should().BeTrue();
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
         
         var responseDto = await response.Content.ReadFromJsonAsync<IReadOnlyList<TitleShortDto>>();
         responseDto.Should().NotBeNull();
@@ -825,7 +816,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         var response = await Client.GetAsync($"{_moviesBaseRoute}/popular");
         
         // Assert
-        response.IsSuccessStatusCode.Should().BeTrue();
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
         
         var responseDto = await response.Content.ReadFromJsonAsync<IReadOnlyList<TitleShortDto>>();
         responseDto.Should().NotBeNull();
@@ -853,7 +844,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         var response = await unauthorizedClient.GetAsync($"{_moviesBaseRoute}/popular");
         
         // Assert
-        response.IsSuccessStatusCode.Should().BeTrue();
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
         
         var responseDto = await response.Content.ReadFromJsonAsync<IReadOnlyList<TitleShortDto>>();
         responseDto.Should().NotBeNull();
@@ -890,7 +881,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         var response = await Client.GetAsync($"{_moviesBaseRoute}/popular");
         
         // Assert
-        response.IsSuccessStatusCode.Should().BeTrue();
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
         
         var responseDto = await response.Content.ReadFromJsonAsync<IReadOnlyList<TitleShortDto>>();
         responseDto.Should().NotBeNull();
@@ -929,7 +920,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         var response = await Client.GetAsync($"{_moviesBaseRoute}/popular");
         
         // Assert
-        response.IsSuccessStatusCode.Should().BeTrue();
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
         
         var responseDto = await response.Content.ReadFromJsonAsync<IReadOnlyList<TitleShortDto>>();
         responseDto.Should().NotBeNull();
@@ -957,7 +948,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         var response = await Client.GetAsync($"{_moviesBaseRoute}/top-rated");
         
         // Assert
-        response.IsSuccessStatusCode.Should().BeTrue();
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
         
         var responseDto = await response.Content.ReadFromJsonAsync<IReadOnlyList<TitleShortDto>>();
         responseDto.Should().NotBeNull();
@@ -985,7 +976,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         var response = await unauthorizedClient.GetAsync($"{_moviesBaseRoute}/top-rated");
         
         // Assert
-        response.IsSuccessStatusCode.Should().BeTrue();
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
         
         var responseDto = await response.Content.ReadFromJsonAsync<IReadOnlyList<TitleShortDto>>();
         responseDto.Should().NotBeNull();
@@ -1022,7 +1013,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         var response = await Client.GetAsync($"{_moviesBaseRoute}/top-rated");
         
         // Assert
-        response.IsSuccessStatusCode.Should().BeTrue();
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
         
         var responseDto = await response.Content.ReadFromJsonAsync<IReadOnlyList<TitleShortDto>>();
         responseDto.Should().NotBeNull();
@@ -1061,7 +1052,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         var response = await Client.GetAsync($"{_moviesBaseRoute}/top-rated");
         
         // Assert
-        response.IsSuccessStatusCode.Should().BeTrue();
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
         
         var responseDto = await response.Content.ReadFromJsonAsync<IReadOnlyList<TitleShortDto>>();
         responseDto.Should().NotBeNull();
@@ -1089,7 +1080,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         var response = await Client.GetAsync($"{_moviesBaseRoute}/upcoming");
         
         // Assert
-        response.IsSuccessStatusCode.Should().BeTrue();
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
         
         var responseDto = await response.Content.ReadFromJsonAsync<IReadOnlyList<TitleShortDto>>();
         responseDto.Should().NotBeNull();
@@ -1117,7 +1108,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         var response = await unauthorizedClient.GetAsync($"{_moviesBaseRoute}/upcoming");
         
         // Assert
-        response.IsSuccessStatusCode.Should().BeTrue();
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
         
         var responseDto = await response.Content.ReadFromJsonAsync<IReadOnlyList<TitleShortDto>>();
         responseDto.Should().NotBeNull();
@@ -1154,7 +1145,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         var response = await Client.GetAsync($"{_moviesBaseRoute}/upcoming");
         
         // Assert
-        response.IsSuccessStatusCode.Should().BeTrue();
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
         
         var responseDto = await response.Content.ReadFromJsonAsync<IReadOnlyList<TitleShortDto>>();
         responseDto.Should().NotBeNull();
@@ -1193,7 +1184,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         var response = await Client.GetAsync($"{_moviesBaseRoute}/upcoming");
         
         // Assert
-        response.IsSuccessStatusCode.Should().BeTrue();
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
         
         var responseDto = await response.Content.ReadFromJsonAsync<IReadOnlyList<TitleShortDto>>();
         responseDto.Should().NotBeNull();
