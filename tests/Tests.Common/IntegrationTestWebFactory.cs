@@ -28,6 +28,7 @@ public class IntegrationTestWebFactory : WebApplicationFactory<Program>, IAsyncL
         builder.ConfigureTestServices(services =>
         {
             RegisterDatabase(services);
+            RegisterFakeProviders(services);
         }).ConfigureAppConfiguration((_, config) =>
         {
             config
@@ -57,6 +58,8 @@ public class IntegrationTestWebFactory : WebApplicationFactory<Program>, IAsyncL
         services.RemoveServiceByType(typeof(FakeMovieProvider));
         services.AddScoped<FakeMovieProvider>();
         services.AddScoped<IMovieProvider>(provider => provider.GetRequiredService<FakeMovieProvider>());
+        
+        
     }
 
     public Task InitializeAsync()
