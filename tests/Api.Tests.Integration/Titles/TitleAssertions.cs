@@ -7,7 +7,7 @@ namespace Api.Tests.Integration.Titles;
 
 public static class TitleAssertions
 {
-    public static void AssertMovie(Title left, IReadOnlyList<TitleShortDto> right)
+    public static void AssertTitle(Title left, IReadOnlyList<TitleShortDto> right)
     {
         right.Any(x => x.Type == left.Type.ToString()).Should().BeTrue();
         right.Any(x => x.Provider == left.Provider).Should().BeTrue();
@@ -20,7 +20,7 @@ public static class TitleAssertions
         right.Any(x => x.ReleaseDate.Equals(left.Attributes?.ReleaseDate)).Should().BeTrue();
     }
     
-    public static void AssertMovie(Title left, TitleDto right)
+    public static void AssertTitle(Title left, TitleDto right)
     {
         left.Id.Value.Should().Be(right.Id);
         left.Type.ToString().Should().Be(right.Type);
@@ -44,7 +44,7 @@ public static class TitleAssertions
         left.Attributes?.Broadcast?.Time.Should().Be(right.BroadcastTime);
     }
     
-    public static void AssertMovie(Title left, TitleDetailsDto right)
+    public static void AssertTitle(Title left, TitleDetailsDto right)
     {
         left.Id.Value.Should().Be(right.Id);
         left.Type.ToString().Should().Be(right.Type);
@@ -73,7 +73,7 @@ public static class TitleAssertions
         left.Attributes?.Relations?.Count.Should().Be(right.Relations?.Count);
     }
     
-    public static void AssertMovie(Title left, TitleLinksDto right)
+    public static void AssertTitle(Title left, TitleLinksDto right)
     {
         left.Id.Value.Should().Be(right.Id);
         left.Type.ToString().Should().Be(right.Type);
@@ -93,7 +93,7 @@ public static class TitleAssertions
             AssertLinks(left.Attributes!.StreamingLinks!, link);
     }
 
-    public static void AssertMovie(Title left, TitleRelationsDto right)
+    public static void AssertTitle(Title left, TitleRelationsDto right)
     {
         left.Id.Value.Should().Be(right.Id);
         left.Type.ToString().Should().Be(right.Type);

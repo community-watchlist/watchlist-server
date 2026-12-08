@@ -113,7 +113,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         responseDb.Count.Should().Be(responseDto.Count);
         foreach (var item in responseDb)
         {
-            TitleAssertions.AssertMovie(item, responseDto);
+            TitleAssertions.AssertTitle(item, responseDto);
         }
     }
     
@@ -134,7 +134,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
             .FirstOrDefaultAsync(x => x.Id == _firstTestMovie.Id);
         
         responseDb.Should().NotBeNull();
-        TitleAssertions.AssertMovie(responseDb, responseDto);
+        TitleAssertions.AssertTitle(responseDb, responseDto);
     }
     
     [Fact]
@@ -157,7 +157,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
             .FirstOrDefaultAsync(x => x.Id == _firstTestMovie.Id);
         
         responseDb.Should().NotBeNull();
-        TitleAssertions.AssertMovie(responseDb, responseDto);
+        TitleAssertions.AssertTitle(responseDb, responseDto);
     }
     
     [Fact]
@@ -192,7 +192,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
             .FirstOrDefaultAsync(x => x.Id == _firstTestMovie.Id);
         
         responseDb.Should().NotBeNull();
-        TitleAssertions.AssertMovie(responseDb, responseDto);
+        TitleAssertions.AssertTitle(responseDb, responseDto);
     }
     
     [Fact]
@@ -227,7 +227,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
             .FirstOrDefaultAsync(x => x.Id == _firstTestMovie.Id);
         
         responseDb.Should().NotBeNull();
-        TitleAssertions.AssertMovie(responseDb, responseDto);
+        TitleAssertions.AssertTitle(responseDb, responseDto);
     }
     
     [Fact]
@@ -263,7 +263,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
             .FirstOrDefaultAsync(x => x.Id == _firstTestMovie.Id);
         
         responseDb.Should().NotBeNull();
-        TitleAssertions.AssertMovie(responseDb, responseDto);
+        TitleAssertions.AssertTitle(responseDb, responseDto);
     }
     
     [Fact]
@@ -293,7 +293,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
             .FirstOrDefaultAsync(x => x.Id == _firstTestMovie.Id);
         
         responseDb.Should().NotBeNull();
-        TitleAssertions.AssertMovie(responseDb, responseDto);
+        TitleAssertions.AssertTitle(responseDb, responseDto);
     }
     
     [Fact]
@@ -316,7 +316,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
             .FirstOrDefaultAsync(x => x.Id == _firstTestMovie.Id);
         
         responseDb.Should().NotBeNull();
-        TitleAssertions.AssertMovie(responseDb, responseDto);
+        TitleAssertions.AssertTitle(responseDb, responseDto);
     }
     
     [Fact]
@@ -351,7 +351,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
             .FirstOrDefaultAsync(x => x.Id == _firstTestMovie.Id);
         
         responseDb.Should().NotBeNull();
-        TitleAssertions.AssertMovie(responseDb, responseDto);
+        TitleAssertions.AssertTitle(responseDb, responseDto);
     }
     
     [Fact]
@@ -377,7 +377,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         // Assert
         response.IsSuccessStatusCode.Should().BeTrue();
         
-        var responseDto = await response.Content.ReadFromJsonAsync<TitleDto>();
+        var responseDto = await response.Content.ReadFromJsonAsync<TitleDetailsDto>();
         responseDto.Should().NotBeNull();
         responseDto.FetchedAt.Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromSeconds(5));
         
@@ -386,7 +386,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
             .FirstOrDefaultAsync(x => x.Id == _firstTestMovie.Id);
         
         responseDb.Should().NotBeNull();
-        TitleAssertions.AssertMovie(responseDb, responseDto);
+        TitleAssertions.AssertTitle(responseDb, responseDto);
     }
     
     [Fact]
@@ -422,7 +422,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
             .FirstOrDefaultAsync(x => x.Id == _firstTestMovie.Id);
         
         responseDb.Should().NotBeNull();
-        TitleAssertions.AssertMovie(responseDb, responseDto);
+        TitleAssertions.AssertTitle(responseDb, responseDto);
     }
     
     [Fact]
@@ -452,7 +452,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
             .FirstOrDefaultAsync(x => x.Id == _firstTestMovie.Id);
         
         responseDb.Should().NotBeNull();
-        TitleAssertions.AssertMovie(responseDb, responseDto);
+        TitleAssertions.AssertTitle(responseDb, responseDto);
     }
     
     [Fact]
@@ -475,7 +475,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
             .FirstOrDefaultAsync(x => x.Id == _firstTestMovie.Id);
         
         responseDb.Should().NotBeNull();
-        TitleAssertions.AssertMovie(responseDb, responseDto);
+        TitleAssertions.AssertTitle(responseDb, responseDto);
     }
     
     [Fact]
@@ -510,7 +510,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
             .FirstOrDefaultAsync(x => x.Id == _firstTestMovie.Id);
         
         responseDb.Should().NotBeNull();
-        TitleAssertions.AssertMovie(responseDb, responseDto);
+        TitleAssertions.AssertTitle(responseDb, responseDto);
     }
     
     [Fact]
@@ -546,7 +546,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
             .FirstOrDefaultAsync(x => x.Id == _firstTestMovie.Id);
         
         responseDb.Should().NotBeNull();
-        TitleAssertions.AssertMovie(responseDb, responseDto);
+        TitleAssertions.AssertTitle(responseDb, responseDto);
     }
     
     [Fact]
@@ -576,7 +576,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
             .FirstOrDefaultAsync(x => x.Id == _firstTestMovie.Id);
         
         responseDb.Should().NotBeNull();
-        TitleAssertions.AssertMovie(responseDb, responseDto);
+        TitleAssertions.AssertTitle(responseDb, responseDto);
     }
     
     [Fact]
@@ -599,7 +599,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
             .FirstOrDefaultAsync(x => x.Id == _firstTestMovie.Id);
         
         responseDb.Should().NotBeNull();
-        TitleAssertions.AssertMovie(responseDb, responseDto);
+        TitleAssertions.AssertTitle(responseDb, responseDto);
     }
     
     [Fact]
@@ -634,7 +634,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
             .FirstOrDefaultAsync(x => x.Id == _firstTestMovie.Id);
         
         responseDb.Should().NotBeNull();
-        TitleAssertions.AssertMovie(responseDb, responseDto);
+        TitleAssertions.AssertTitle(responseDb, responseDto);
     }
     
     [Fact]
@@ -670,7 +670,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
             .FirstOrDefaultAsync(x => x.Id == _firstTestMovie.Id);
         
         responseDb.Should().NotBeNull();
-        TitleAssertions.AssertMovie(responseDb, responseDto);
+        TitleAssertions.AssertTitle(responseDb, responseDto);
     }
     
     [Fact]
@@ -700,13 +700,13 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         
         // So the provider is hardcoded so we just validate whatever we have
         var responseDb = await Context.Titles
-            .Where(x => x.Type == TitleType.Movie)
+            .Where(x => x.Type.Equals(_baseType))
             .ToListAsync();
         
         responseDb.Should().NotBeNull();
         foreach (var item in responseDb)
         {
-            TitleAssertions.AssertMovie(item, responseDto);
+            TitleAssertions.AssertTitle(item, responseDto);
         }
     }
     
@@ -727,13 +727,13 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         responseDto.Should().NotBeNull();
         
         var responseDb = await Context.Titles
-            .Where(x => x.Type == TitleType.Movie)
+            .Where(x => x.Type.Equals(_baseType))
             .ToListAsync();
         
         responseDb.Should().NotBeNull();
         foreach (var item in responseDb)
         {
-            TitleAssertions.AssertMovie(item, responseDto);
+            TitleAssertions.AssertTitle(item, responseDto);
         }
     }
     
@@ -766,13 +766,13 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
             .Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromSeconds(5));
         
         var responseDb = await Context.Titles
-            .Where(x => x.Type == TitleType.Movie)
+            .Where(x => x.Type.Equals(_baseType))
             .ToListAsync();
         
         responseDb.Should().NotBeNull();
         foreach (var item in responseDb)
         {
-            TitleAssertions.AssertMovie(item, responseDto);
+            TitleAssertions.AssertTitle(item, responseDto);
         }
     }
     
@@ -805,13 +805,13 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
             .Should().NotBeCloseTo(DateTime.UtcNow, TimeSpan.FromSeconds(5));
         
         var responseDb = await Context.Titles
-            .Where(x => x.Type == TitleType.Movie)
+            .Where(x => x.Type.Equals(_baseType))
             .ToListAsync();
         
         responseDb.Should().NotBeNull();
         foreach (var item in responseDb)
         {
-            TitleAssertions.AssertMovie(item, responseDto);
+            TitleAssertions.AssertTitle(item, responseDto);
         }
     }
     
@@ -832,13 +832,13 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         
         // So the provider is hardcoded so we just validate whatever we have
         var responseDb = await Context.Titles
-            .Where(x => x.Type == TitleType.Movie)
+            .Where(x => x.Type.Equals(_baseType))
             .ToListAsync();
         
         responseDb.Should().NotBeNull();
         foreach (var item in responseDb)
         {
-            TitleAssertions.AssertMovie(item, responseDto);
+            TitleAssertions.AssertTitle(item, responseDto);
         }
     }
     
@@ -859,13 +859,13 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         responseDto.Should().NotBeNull();
         
         var responseDb = await Context.Titles
-            .Where(x => x.Type == TitleType.Movie)
+            .Where(x => x.Type.Equals(_baseType))
             .ToListAsync();
         
         responseDb.Should().NotBeNull();
         foreach (var item in responseDb)
         {
-            TitleAssertions.AssertMovie(item, responseDto);
+            TitleAssertions.AssertTitle(item, responseDto);
         }
     }
     
@@ -898,13 +898,13 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
             .Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromSeconds(5));
         
         var responseDb = await Context.Titles
-            .Where(x => x.Type == TitleType.Movie)
+            .Where(x => x.Type.Equals(_baseType))
             .ToListAsync();
         
         responseDb.Should().NotBeNull();
         foreach (var item in responseDb)
         {
-            TitleAssertions.AssertMovie(item, responseDto);
+            TitleAssertions.AssertTitle(item, responseDto);
         }
     }
     
@@ -937,13 +937,13 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
             .Should().NotBeCloseTo(DateTime.UtcNow, TimeSpan.FromSeconds(5));
         
         var responseDb = await Context.Titles
-            .Where(x => x.Type == TitleType.Movie)
+            .Where(x => x.Type.Equals(_baseType))
             .ToListAsync();
         
         responseDb.Should().NotBeNull();
         foreach (var item in responseDb)
         {
-            TitleAssertions.AssertMovie(item, responseDto);
+            TitleAssertions.AssertTitle(item, responseDto);
         }
     }
     
@@ -964,13 +964,13 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         
         // So the provider is hardcoded so we just validate whatever we have
         var responseDb = await Context.Titles
-            .Where(x => x.Type == TitleType.Movie)
+            .Where(x => x.Type.Equals(_baseType))
             .ToListAsync();
         
         responseDb.Should().NotBeNull();
         foreach (var item in responseDb)
         {
-            TitleAssertions.AssertMovie(item, responseDto);
+            TitleAssertions.AssertTitle(item, responseDto);
         }
     }
     
@@ -991,13 +991,13 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         responseDto.Should().NotBeNull();
         
         var responseDb = await Context.Titles
-            .Where(x => x.Type == TitleType.Movie)
+            .Where(x => x.Type.Equals(_baseType))
             .ToListAsync();
         
         responseDb.Should().NotBeNull();
         foreach (var item in responseDb)
         {
-            TitleAssertions.AssertMovie(item, responseDto);
+            TitleAssertions.AssertTitle(item, responseDto);
         }
     }
     
@@ -1030,13 +1030,13 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
             .Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromSeconds(5));
         
         var responseDb = await Context.Titles
-            .Where(x => x.Type == TitleType.Movie)
+            .Where(x => x.Type.Equals(_baseType))
             .ToListAsync();
         
         responseDb.Should().NotBeNull();
         foreach (var item in responseDb)
         {
-            TitleAssertions.AssertMovie(item, responseDto);
+            TitleAssertions.AssertTitle(item, responseDto);
         }
     }
     
@@ -1069,13 +1069,13 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
             .Should().NotBeCloseTo(DateTime.UtcNow, TimeSpan.FromSeconds(5));
         
         var responseDb = await Context.Titles
-            .Where(x => x.Type == TitleType.Movie)
+            .Where(x => x.Type.Equals(_baseType))
             .ToListAsync();
         
         responseDb.Should().NotBeNull();
         foreach (var item in responseDb)
         {
-            TitleAssertions.AssertMovie(item, responseDto);
+            TitleAssertions.AssertTitle(item, responseDto);
         }
     }
     
@@ -1096,13 +1096,13 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         
         // So the provider is hardcoded so we just validate whatever we have
         var responseDb = await Context.Titles
-            .Where(x => x.Type == TitleType.Movie)
+            .Where(x => x.Type.Equals(_baseType))
             .ToListAsync();
         
         responseDb.Should().NotBeNull();
         foreach (var item in responseDb)
         {
-            TitleAssertions.AssertMovie(item, responseDto);
+            TitleAssertions.AssertTitle(item, responseDto);
         }
     }
     
@@ -1123,13 +1123,13 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         responseDto.Should().NotBeNull();
         
         var responseDb = await Context.Titles
-            .Where(x => x.Type == TitleType.Movie)
+            .Where(x => x.Type.Equals(_baseType))
             .ToListAsync();
         
         responseDb.Should().NotBeNull();
         foreach (var item in responseDb)
         {
-            TitleAssertions.AssertMovie(item, responseDto);
+            TitleAssertions.AssertTitle(item, responseDto);
         }
     }
     
@@ -1162,13 +1162,13 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
             .Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromSeconds(5));
         
         var responseDb = await Context.Titles
-            .Where(x => x.Type == TitleType.Movie)
+            .Where(x => x.Type.Equals(_baseType))
             .ToListAsync();
         
         responseDb.Should().NotBeNull();
         foreach (var item in responseDb)
         {
-            TitleAssertions.AssertMovie(item, responseDto);
+            TitleAssertions.AssertTitle(item, responseDto);
         }
     }
     
@@ -1201,13 +1201,13 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
             .Should().NotBeCloseTo(DateTime.UtcNow, TimeSpan.FromSeconds(5));
         
         var responseDb = await Context.Titles
-            .Where(x => x.Type == TitleType.Movie)
+            .Where(x => x.Type.Equals(_baseType))
             .ToListAsync();
         
         responseDb.Should().NotBeNull();
         foreach (var item in responseDb)
         {
-            TitleAssertions.AssertMovie(item, responseDto);
+            TitleAssertions.AssertTitle(item, responseDto);
         }
     }
 }
