@@ -22,13 +22,13 @@ public static class AnimeTestData
             originalLanguage: "ja",
             externalScore: 8.59f,
             externalScoreCount: 25634,
-            releaseDate: DateTime.Parse("2026-10-02"),
+            releaseDate: DateTime.Parse("2026-10-02").ToUniversalTime(),
             externalPopularity: 1201m,
             runtime: null,
             episodes: 12,
             mediaType: "TV",
             averageRuntime: 24,
-            aired: AiredData.New(DateTime.Parse("2026-10-02"), null),
+            aired: AiredData.New(DateTime.Parse("2026-10-02").ToUniversalTime(), null),
             broadcast: BroadcastData.New(WeekDay.Friday, "23:00"),
             alternativeLinks:
             [
@@ -69,13 +69,13 @@ public static class AnimeTestData
             originalLanguage: "ja",
             externalScore: 8.89f,
             externalScoreCount: 27014,
-            releaseDate: DateTime.Parse("2026-10-03"),
+            releaseDate: DateTime.Parse("2026-10-03").ToUniversalTime(),
             externalPopularity: 1502m,
             runtime: null,
             episodes: null,
             mediaType: "TV",
             averageRuntime: 23,
-            aired: AiredData.New(DateTime.Parse("2026-10-03"), null),
+            aired: AiredData.New(DateTime.Parse("2026-10-03").ToUniversalTime(), null),
             broadcast: BroadcastData.New(WeekDay.Saturday, "23:00"),
             alternativeLinks:
             [

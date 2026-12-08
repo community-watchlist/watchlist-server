@@ -31,7 +31,7 @@ public static class AnimeProviderTestData
         OriginalLanguage: null,
         ExternalScore: 8.59f,
         ExternalScoreCount: 245038,
-        ReleaseDate: DateTime.ParseExact("20261002", "yyyyMMdd", null),
+        ReleaseDate: DateTime.ParseExact("20261002", "yyyyMMdd", null).ToUniversalTime(),
         Episodes: 12,
         MediaType: "TV"
     );
@@ -51,7 +51,7 @@ public static class AnimeProviderTestData
         OriginalLanguage: null,
         ExternalScore: 8.89f,
         ExternalScoreCount: 190809,
-        ReleaseDate: DateTime.ParseExact("20261003", "yyyyMMdd", null),
+        ReleaseDate: DateTime.ParseExact("20261003", "yyyyMMdd", null).ToUniversalTime(),
         Episodes: null,
         MediaType: "TV"
     );
@@ -71,7 +71,7 @@ public static class AnimeProviderTestData
         OriginalLanguage: null,
         ExternalScore: 7.48f,
         ExternalScoreCount: 122405,
-        ReleaseDate: DateTime.ParseExact("20261008", "yyyyMMdd", null),
+        ReleaseDate: DateTime.ParseExact("20261008", "yyyyMMdd", null).ToUniversalTime(),
         Episodes: 12,
         MediaType: "TV"
     );
@@ -91,7 +91,7 @@ public static class AnimeProviderTestData
         OriginalLanguage: null,
         ExternalScore: 8.27f,
         ExternalScoreCount: 113605,
-        ReleaseDate: DateTime.ParseExact("20261004", "yyyyMMdd", null),
+        ReleaseDate: DateTime.ParseExact("20261004", "yyyyMMdd", null).ToUniversalTime(),
         Episodes: 12,
         MediaType: "TV"
     );
@@ -114,20 +114,20 @@ public static class AnimeProviderTestData
             "https://cdn.myanimelist.net/images/anime/1028/160277.jpg"
         ),
         TitleReleaseStatus: TitleReleaseStatus.Releasing,
-        FetchedAt: DateTime.Parse("2026-12-07T17:30:03.284Z"),
+        FetchedAt: DateTime.Parse("2026-12-07T17:30:03.284Z").ToUniversalTime(),
         Rating: TitleRating.PG13,
         BackdropImageUrl: null,
         OriginalLanguage: "ja",
         ExternalScore: 8.59f,
         ExternalScoreCount: 25634,
-        ReleaseDate: DateTime.Parse("2026-10-02"),
+        ReleaseDate: DateTime.Parse("2026-10-02").ToUniversalTime(),
         ExternalPopularity: 1201m,
         Runtime: null,
         Episodes: 12,
         MediaType: "TV",
         AverageRuntime: 24,
         Aired: AiredData.New(
-            DateTime.Parse("2026-10-02"),
+            DateTime.Parse("2026-10-02").ToUniversalTime(),
             null
         ),
         Broadcast: BroadcastData.New(
@@ -169,20 +169,20 @@ public static class AnimeProviderTestData
             "https://cdn.myanimelist.net/images/anime/1857/160133.jpg"
         ),
         TitleReleaseStatus: TitleReleaseStatus.Releasing,
-        FetchedAt: DateTime.Parse("2026-12-07T14:15:07.717Z"),
+        FetchedAt: DateTime.Parse("2026-12-07T14:15:07.717Z").ToUniversalTime(),
         Rating: TitleRating.PG13,
         BackdropImageUrl: null,
         OriginalLanguage: "ja",
         ExternalScore: 8.89f,
         ExternalScoreCount: 27014,
-        ReleaseDate: DateTime.Parse("2026-10-03"),
+        ReleaseDate: DateTime.Parse("2026-10-03").ToUniversalTime(),
         ExternalPopularity: 1502m,
         Runtime: null,
         Episodes: null,
         MediaType: "TV",
         AverageRuntime: 23,
         Aired: AiredData.New(
-            DateTime.Parse("2026-10-03"),
+            DateTime.Parse("2026-10-03").ToUniversalTime(),
             null
         ),
         Broadcast: BroadcastData.New(
