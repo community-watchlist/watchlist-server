@@ -13,7 +13,7 @@ public static class AnimeEpisodesTestData
         externalId: "61987@1",
         originalTitle: "Locusts",
         overview:
-        "A locust plague is looming, and mysteriously, a book on insects belonging to the Shi clan appears.\n\n(Source: Crunchyroll)",
+        "A locust plague is looming, and mysteriously, a book on insects belonging to the Shi clan appears.",
         position: 1,
         fetchedAt: DateTime.UtcNow,
         attributes: EpisodeAttributes.New(
