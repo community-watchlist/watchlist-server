@@ -344,7 +344,7 @@ public class AdminTitlesTests : BaseIntegrationTest, IAsyncLifetime
         response.StatusCode.Should().Be(HttpStatusCode.NoContent);
 
         var responseDb = await Context.Titles
-            .SingleOrDefaultAsync(x => x.Id == _firstTestTitle.Id);
+            .SingleOrDefaultAsync(x => x.Id == titleId);
 
         responseDb.Should().BeNull();
     }

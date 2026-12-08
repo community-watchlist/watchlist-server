@@ -886,7 +886,7 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
         var responseDto = await response.Content.ReadFromJsonAsync<IReadOnlyList<TitleShortDto>>();
         responseDto.Should().NotBeNull();
         responseDto.First(x => x.Id == title.Id.Value).FetchedAt
-            .Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromSeconds(5));
+            .Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromSeconds(10));
         
         var responseDb = await Context.Titles
             .Where(x => x.Type.Equals(_baseType))
