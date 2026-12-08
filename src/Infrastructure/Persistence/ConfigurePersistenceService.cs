@@ -1,7 +1,4 @@
 using Application.Common.Interfaces.Queries.Episodes;
-using Application.Common.Interfaces.Integrations.Titles.Anime;
-using Application.Common.Interfaces.Integrations.Titles.Movies;
-using Application.Common.Interfaces.Queries.Episodes;
 using Application.Common.Interfaces.Queries.Genres;
 using Application.Common.Interfaces.Queries.Languages;
 using Application.Common.Interfaces.Queries.Titles;
@@ -13,12 +10,6 @@ using Application.Common.Interfaces.Repositories.Users;
 using Application.Common.Interfaces.Repositories.Watchlists;
 using Infrastructure.Persistence.Repositories.Episodes;
 using Application.Common.Interfaces.Repositories.Genres;
-using Application.Common.Interfaces.Repositories.Titles;
-using Application.Common.Interfaces.Repositories.Users;
-using Application.Common.Interfaces.Repositories.Watchlists;
-using Infrastructure.Integrations.Jikan;
-using Infrastructure.Integrations.TMDB;
-using Infrastructure.Persistence.Repositories.Episodes;
 using Infrastructure.Persistence.Repositories.Genres;
 using Infrastructure.Persistence.Repositories.Languages;
 using Infrastructure.Persistence.Repositories.Titles;
@@ -56,7 +47,6 @@ public static class ConfigurePersistenceServices
         services.AddScoped<LanguageSeeder>();
         services.AddScoped<ApplicationDbContextInitialiser>();
         services.AddRepositories();
-        services.AddProviders();
     }
 
     private static void AddRepositories(this IServiceCollection services)
@@ -126,14 +116,5 @@ public static class ConfigurePersistenceServices
         services.AddScoped<EpisodeRepository>();
         services.AddScoped<IEpisodeQueries>(provider => provider.GetRequiredService<EpisodeRepository>());
         services.AddScoped<IEpisodeRepository>(provider => provider.GetRequiredService<EpisodeRepository>());
-    }
-
-    private static void AddProviders(this IServiceCollection services)
-    {
-        services.AddScoped<JikanAnimeProvider>();
-        services.AddScoped<IAnimeProvider>(provider => provider.GetRequiredService<JikanAnimeProvider>());
-        
-        services.AddScoped<TmdbMovieProvider>();
-        services.AddScoped<IMovieProvider>(provider => provider.GetRequiredService<TmdbMovieProvider>());
     }
 }

@@ -19,7 +19,7 @@ public class TmdbMovieProvider(TmdbMovieHttpClient movieHttpClient, TmdbSearchHt
         var response = await movieHttpClient.GetPopular(cancellationToken);
         
         if (response == null)
-            return [];
+            return new ProviderReturnedNoDataException(Provider);
 
         var results = new List<TitleMetadata>();
         foreach (var item in response.Results.Take(QueryLimit))
@@ -39,7 +39,7 @@ public class TmdbMovieProvider(TmdbMovieHttpClient movieHttpClient, TmdbSearchHt
         var response = await movieHttpClient.GetTopRated(cancellationToken);
         
         if (response == null)
-            return [];
+            return new ProviderReturnedNoDataException(Provider);
 
         var results = new List<TitleMetadata>();
         foreach (var item in response.Results.Take(QueryLimit))
@@ -59,7 +59,7 @@ public class TmdbMovieProvider(TmdbMovieHttpClient movieHttpClient, TmdbSearchHt
         var response = await movieHttpClient.GetUpcoming(cancellationToken);
         
         if (response == null)
-            return [];
+            return new ProviderReturnedNoDataException(Provider);
 
         var results = new List<TitleMetadata>();
         foreach (var item in response.Results.Take(QueryLimit))
@@ -79,7 +79,7 @@ public class TmdbMovieProvider(TmdbMovieHttpClient movieHttpClient, TmdbSearchHt
         var response = await searchHttpClient.SearchMovie(query, cancellationToken);
         
         if (response == null)
-            return [];
+            return new ProviderReturnedNoDataException(Provider);
 
         var results = new List<TitleMetadata>();
         foreach (var item in response.Results.Take(QueryLimit))
@@ -100,7 +100,7 @@ public class TmdbMovieProvider(TmdbMovieHttpClient movieHttpClient, TmdbSearchHt
         var response = await movieHttpClient.GetById(movieId, cancellationToken);
         
         if (response == null)
-            return [];
+            return new ProviderReturnedNoDataException(Provider);
         
         var ratingResponse = await movieHttpClient.GetReleaseDatesById(movieId, cancellationToken);
         var rating = ratingResponse == null 

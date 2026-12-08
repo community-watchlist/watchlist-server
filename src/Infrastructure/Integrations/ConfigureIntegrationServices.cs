@@ -1,6 +1,10 @@
 ﻿using System.Threading.RateLimiting;
+using Application.Common.Interfaces.Integrations.Titles.Anime;
+using Application.Common.Interfaces.Integrations.Titles.Movies;
 using Infrastructure.Integrations.Common.RateLimiting;
+using Infrastructure.Integrations.Jikan;
 using Infrastructure.Integrations.Jikan.Clients;
+using Infrastructure.Integrations.TMDB;
 using Infrastructure.Integrations.TMDB.Clients;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -13,8 +17,18 @@ public static class ConfigureIntegrationServices
     {
         services.AddJikanHttpClients(configuration);
         services.AddTmdbHttpClients(configuration);
+        services.AddProviders();
     }
 
+    private static void AddProviders(this IServiceCollection services)
+    {
+        services.AddScoped<JikanAnimeProvider>();
+        services.AddScoped<IAnimeProvider>(provider => provider.GetRequiredService<JikanAnimeProvider>());
+        
+        services.AddScoped<TmdbMovieProvider>();
+        services.AddScoped<IMovieProvider>(provider => provider.GetRequiredService<TmdbMovieProvider>());
+    }
+    
     private static void AddJikanHttpClients(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddKeyedSingleton<RateLimiter>("JikanBurst",
