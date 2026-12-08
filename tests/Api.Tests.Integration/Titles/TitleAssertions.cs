@@ -68,8 +68,14 @@ public static class TitleAssertions
         left.Attributes?.Broadcast?.WeekDay.ToString().Should().Be(right.Broadcast?.WeekDay);
         left.Attributes?.Broadcast?.Time.Should().Be(right.Broadcast?.Time);
         left.Attributes?.AlternativeLinks?.Count.Should().Be(right.AlternativeLinks?.Count);
-        left.Attributes?.StreamingLinks?.Count.Should().Be(right.StreamingLinks?.Count);
+        foreach (var link in right.AlternativeLinks ?? [])
+            AssertLinks(left.Attributes!.AlternativeLinks!, link);
         left.Attributes?.SocialLinks?.Count.Should().Be(right.SocialLinks?.Count);
+        foreach (var link in right.SocialLinks ?? [])
+            AssertLinks(left.Attributes!.SocialLinks!, link);
+        left.Attributes?.StreamingLinks?.Count.Should().Be(right.StreamingLinks?.Count);
+        foreach (var link in right.StreamingLinks ?? [])
+            AssertLinks(left.Attributes!.StreamingLinks!, link);
         left.Attributes?.Relations?.Count.Should().Be(right.Relations?.Count);
     }
     
