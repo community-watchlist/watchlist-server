@@ -67,10 +67,16 @@ public class TitlesController(ISender sender, ITitleQueries titleQueries) : Cont
         if (!IsValid(type)) return NotFound();
         var parsedType = TitleType.From(type);
         
-        var title = await titleQueries.GetById(new TitleId(titleId), parsedType, cancellationToken);
-        return title.Match<ActionResult<TitleDto>>(
+        var input = new GetTitleWithProviderCommand
+        {
+            TitleId = titleId,
+            TitleType = type
+        };
+        var result = await sender.Send(input, cancellationToken);
+        
+        return result.Match<ActionResult<TitleDto>>(
             t => TitleDto.FromDomainModel(t),
-            () => NotFound());
+            e => e.ToObjectResult());
     }
     
     [Tags("Titles")]
