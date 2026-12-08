@@ -6,7 +6,7 @@ using Domain.Titles.Attributes;
 
 namespace Tests.Data.Titles;
 
-public static class AnimeProviderTestData
+public static class AnimeTitlesProviderTestData
 {
     public static List<TitleMetadata> GetMultiple() =>
     [

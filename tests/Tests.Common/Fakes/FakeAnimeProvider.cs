@@ -12,34 +12,34 @@ public class FakeAnimeProvider : IAnimeProvider
     public const string Provider = "jikan-edge";
     public async Task<Either<ProviderException, IReadOnlyList<TitleMetadata>>> GetCurrentSeason(CancellationToken cancellationToken)
     {
-        return AnimeProviderTestData.GetMultiple();
+        return AnimeTitlesProviderTestData.GetMultiple();
     }
 
     public async Task<Either<ProviderException, IReadOnlyList<TitleMetadata>>> GetAnimeBySeason(string year, string season, CancellationToken cancellationToken)
     {
-        return AnimeProviderTestData.GetMultiple();
+        return AnimeTitlesProviderTestData.GetMultiple();
     }
 
     public async Task<Either<ProviderException, IReadOnlyList<TitleMetadata>>> GetTopRated(CancellationToken cancellationToken)
     {
-        return AnimeProviderTestData.GetMultiple();
+        return AnimeTitlesProviderTestData.GetMultiple();
     }
 
     public async Task<Either<ProviderException, IReadOnlyList<TitleMetadata>>> GetUpcomingSeason(CancellationToken cancellationToken)
     {
-        return AnimeProviderTestData.GetMultiple();
+        return AnimeTitlesProviderTestData.GetMultiple();
     }
 
     public async Task<Either<ProviderException, IReadOnlyList<TitleMetadata>>> GetBySearch(string query, CancellationToken cancellationToken)
     {
-        return AnimeProviderTestData.GetMultiple();
+        return AnimeTitlesProviderTestData.GetMultiple();
     }
 
     public async Task<Either<ProviderException, TitleDetailsMetadata>> GetAnimeById(string animeId, string provider, CancellationToken cancellationToken)
     {
         if (provider != Provider) return new ProviderNotSupportedException(Provider, provider);
 
-        var result = AnimeProviderTestData.GetMultipleDetails()
+        var result = AnimeTitlesProviderTestData.GetMultipleDetails()
             .FirstOrDefault(x => x.ExternalId == animeId);
         
         if (result == null)

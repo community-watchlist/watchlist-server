@@ -5,7 +5,7 @@ using Domain.Titles.Attributes;
 
 namespace Tests.Data.Titles;
 
-public static class MovieProviderTestData
+public static class MovieTiltesProviderTestData
 {
     public static List<TitleMetadata> GetMultipleTitles() =>
     [
