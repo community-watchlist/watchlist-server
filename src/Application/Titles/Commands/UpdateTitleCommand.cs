@@ -57,25 +57,25 @@ public class UpdateTitleCommandHandler(ITitleRepository titleRepository)
         {
             var titleType = TitleType.From(request.TitleType);
             var titleReleaseStatus = TitleReleaseStatus.From(request.TitleReleaseStatus);
-
+            
             var attributes = TitleAttributes.New(
-                request.Attributes!.Rating,
-                request.Attributes.BackdropImageUrl,
-                request.Attributes.OriginalLanguage,
-                request.Attributes.ExternalScore,
-                request.Attributes.ExternalScoreCount,
-                request.Attributes.ReleaseDate,
-                request.Attributes.ExternalPopularity,
-                request.Attributes.Runtime,
-                request.Attributes.Episodes,
-                request.Attributes.MediaType,
-                request.Attributes.AverageRuntime,
-                request.Attributes.Aired,
-                request.Attributes.Broadcast,
-                request.Attributes.AlternativeLinks,
-                request.Attributes.SocialLinks,
-                request.Attributes.StreamingLinks,
-                request.Attributes.Relations
+                request.Attributes?.Rating,
+                request.Attributes?.BackdropImageUrl,
+                request.Attributes?.OriginalLanguage,
+                request.Attributes?.ExternalScore,
+                request.Attributes?.ExternalScoreCount,
+                request.Attributes?.ReleaseDate,
+                request.Attributes?.ExternalPopularity,
+                request.Attributes?.Runtime,
+                request.Attributes?.Episodes,
+                request.Attributes?.MediaType,
+                request.Attributes?.AverageRuntime,
+                request.Attributes?.Aired,
+                request.Attributes?.Broadcast,
+                request.Attributes?.AlternativeLinks,
+                request.Attributes?.SocialLinks,
+                request.Attributes?.StreamingLinks,
+                request.Attributes?.Relations
             );
                 
             title.Update(
