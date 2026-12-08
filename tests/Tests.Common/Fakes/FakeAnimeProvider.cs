@@ -51,20 +51,32 @@ public class FakeAnimeProvider : IAnimeProvider
     {
         if (provider != Provider) return new ProviderNotSupportedException(Provider, provider);
         
-        throw new NotImplementedException();
+        return AnimeEpisodesProviderTestData.GetMultipleEpisodes()
+            .Where(x => x.ExternalId.StartsWith(animeId))
+            .ToList();
     }
 
     public async Task<Either<ProviderException, EpisodeMetadata>> GetEpisodeByPosition(string animeId, string position, string provider, CancellationToken cancellationToken)
     {
         if (provider != Provider) return new ProviderNotSupportedException(Provider, provider);
+
+        var result = AnimeEpisodesProviderTestData.GetMultipleEpisodes()
+            .FirstOrDefault(x => x.ExternalId == $"{animeId}@{position}");
         
-        throw new NotImplementedException();
+        if (result == null)
+            return new ProviderReturnedNoDataException(provider);
+        return result;
     }
 
     public async Task<Either<ProviderException, EpisodeMetadata>> GetEpisodeById(string episodeId, string provider, CancellationToken cancellationToken)
     {
         if (provider != Provider) return new ProviderNotSupportedException(Provider, provider);
         
-        throw new NotImplementedException();
+        var result = AnimeEpisodesProviderTestData.GetMultipleEpisodes()
+            .FirstOrDefault(x => x.ExternalId == episodeId);
+        
+        if (result == null)
+            return new ProviderReturnedNoDataException(provider);
+        return result;
     }
 }
