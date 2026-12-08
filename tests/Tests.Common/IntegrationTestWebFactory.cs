@@ -1,3 +1,4 @@
+using Application.Common.Interfaces.Integrations.Titles.Anime;
 using Application.Common.Interfaces.Integrations.Titles.Movies;
 using Infrastructure.Persistence;
 using Microsoft.AspNetCore.Hosting;
@@ -59,7 +60,9 @@ public class IntegrationTestWebFactory : WebApplicationFactory<Program>, IAsyncL
         services.AddScoped<FakeMovieProvider>();
         services.AddScoped<IMovieProvider>(provider => provider.GetRequiredService<FakeMovieProvider>());
         
-        
+        services.RemoveServiceByType(typeof(FakeAnimeProvider));
+        services.AddScoped<FakeAnimeProvider>();
+        services.AddScoped<IAnimeProvider>(provider => provider.GetRequiredService<FakeAnimeProvider>());
     }
 
     public Task InitializeAsync()
