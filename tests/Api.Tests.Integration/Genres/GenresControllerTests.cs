@@ -1,4 +1,5 @@
 using System.Net;
+using Api.Dtos;
 using Api.Dtos.Genres;
 using Domain.Genres;
 using FluentAssertions;
@@ -82,15 +83,26 @@ public class GenresControllerTests : BaseIntegrationTest, IAsyncLifetime
     }
 
     [Fact]
-    public async Task ShouldGetAllLanguagesWithoutToken()
+    public async Task ShouldGetAllGenresWithoutToken()
     {
         // Arrange
-        var client = Factory.CreateClient();
+        var client = Factory.WithWebHostBuilderMock().CreateClient();
 
         // Act
         var response = await client.GetAsync(_baseRoute);
 
         // Assert
         response.StatusCode.Should().Be(HttpStatusCode.OK);
+
+        var dtos = await ReadFromJsonAsync<List<GenreDto>>(response);
+        dtos.Should().NotBeNull();
+
+        var dbGenres = await Context.Genres
+            .AsNoTracking()
+            .ToListAsync();
+
+        dtos.Should().NotBeEmpty();
+        dtos.Should().HaveCount(dbGenres.Count);
+        dtos.Should().BeEquivalentTo(dbGenres.Select(GenreDto.FromDomainModel));
     }
 }
