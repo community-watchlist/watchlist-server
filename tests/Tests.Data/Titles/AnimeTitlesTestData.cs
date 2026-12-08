@@ -4,7 +4,7 @@ using Domain.Titles.Attributes;
 
 namespace Tests.Data.Titles;
 
-public static class AnimeTestData
+public static class AnimeTitlesTestData
 {
     public static Title FirstTestAnime() => Title.New(
         id: TitleId.New(),

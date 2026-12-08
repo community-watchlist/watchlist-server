@@ -3,7 +3,7 @@ using Domain.Titles.Attributes;
 
 namespace Tests.Data.Titles;
 
-public static class MovieTestData
+public static class MovieTitlesTestData
 {
     public static Title FirstTestMovie() => Title.New(
         id: TitleId.New(),

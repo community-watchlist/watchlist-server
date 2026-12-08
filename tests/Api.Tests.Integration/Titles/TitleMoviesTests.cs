@@ -24,9 +24,9 @@ public class TitleMoviesTests : BaseIntegrationTest, IAsyncLifetime
     public TitleMoviesTests(IntegrationTestWebFactory factory) : base(factory)
     {
         _baseType = TitleType.Movie;
-        _firstTestMovie = MovieTestData.FirstTestMovie();
-        _secondTestMovie = MovieTestData.SecondTestMovie();
-        _firstTestAnime = AnimeTestData.FirstTestAnime();
+        _firstTestMovie = MovieTitlesTestData.FirstTestMovie();
+        _secondTestMovie = MovieTitlesTestData.SecondTestMovie();
+        _firstTestAnime = AnimeTitlesTestData.FirstTestAnime();
 
         _moviesBaseRoute = "titles/movie";
         _movieByIdRoute = $"{_moviesBaseRoute}/{_firstTestMovie.Id}";

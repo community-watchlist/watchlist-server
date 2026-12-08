@@ -21,7 +21,7 @@ public static class AnimeEpisodesProviderTestData
         OriginalTitle: "Locusts",
         Overview: "A locust plague is looming, and mysteriously, a book on insects belonging to the Shi clan appears.",
         Position: 1,
-        FetchedAt: DateTime.Parse("2026-12-08T07:18:45.699Z").ToUniversalTime(),
+        FetchedAt: DateTime.UtcNow,
         Runtime: 24,
         PosterUrl: null,
         ReleaseDate: DateTime.Parse("2026-10-02").ToUniversalTime(),
@@ -90,7 +90,7 @@ public static class AnimeEpisodesProviderTestData
         PosterUrl: null,
         ReleaseDate: DateTime.Parse("2026-10-03"),
         ExternalScore: 4.46f,
-        ExternalScoreCount: null,
+        ExternalScoreCount: 188,
         AlternativeLinks:
         [
             LinkData.New("MyAnimeList", "https://myanimelist.net/anime/61967/Black_Clover_2nd_Season/episode/1")
@@ -110,7 +110,7 @@ public static class AnimeEpisodesProviderTestData
         PosterUrl: null,
         ReleaseDate: DateTime.Parse("2026-10-10"),
         ExternalScore: 4.45f,
-        ExternalScoreCount: null,
+        ExternalScoreCount: 128,
         AlternativeLinks:
         [
             LinkData.New("MyAnimeList", "https://myanimelist.net/anime/61967/Black_Clover_2nd_Season/episode/2")
