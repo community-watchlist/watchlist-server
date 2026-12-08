@@ -44,7 +44,6 @@ public class EpisodeRepository(ApplicationDbContext context) : IEpisodeRepositor
     public async Task<Option<Episode>> GetByExternalId(string externalId, string provider, CancellationToken cancellationToken)
     {
         var entity = await context.Episodes
-            .AsNoTracking()
             .FirstOrDefaultAsync(x => x.ExternalId == externalId && x.Provider == provider, cancellationToken);
         return entity ?? Option<Episode>.None;
     }
