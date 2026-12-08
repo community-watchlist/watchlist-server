@@ -114,7 +114,7 @@ public static class AnimeTitlesProviderTestData
             "https://cdn.myanimelist.net/images/anime/1028/160277.jpg"
         ),
         TitleReleaseStatus: TitleReleaseStatus.Releasing,
-        FetchedAt: DateTime.Parse("2026-12-07T17:30:03.284Z").ToUniversalTime(),
+        FetchedAt: DateTime.UtcNow,
         Rating: TitleRating.PG13,
         BackdropImageUrl: null,
         OriginalLanguage: "ja",
@@ -169,7 +169,7 @@ public static class AnimeTitlesProviderTestData
             "https://cdn.myanimelist.net/images/anime/1857/160133.jpg"
         ),
         TitleReleaseStatus: TitleReleaseStatus.Releasing,
-        FetchedAt: DateTime.Parse("2026-12-07T14:15:07.717Z").ToUniversalTime(),
+        FetchedAt: DateTime.UtcNow,
         Rating: TitleRating.PG13,
         BackdropImageUrl: null,
         OriginalLanguage: "ja",
