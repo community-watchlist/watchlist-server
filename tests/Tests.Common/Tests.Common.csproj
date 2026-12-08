@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Api\Api.csproj" />
+    <ProjectReference Include="..\Tests.Data\Tests.Data.csproj" />
   </ItemGroup>
 
   <ItemGroup>

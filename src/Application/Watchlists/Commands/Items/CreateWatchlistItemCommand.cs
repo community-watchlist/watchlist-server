@@ -1,3 +1,4 @@
+using Application.Common.Interfaces.Queries.Watchlists;
 using Application.Common.Interfaces.Repositories.Titles;
 using Application.Common.Interfaces.Repositories.Watchlists;
 using Application.Watchlists.Exceptions;
@@ -26,6 +27,7 @@ public record CreateWatchlistItemCommand : IRequest<Either<WatchlistException, W
 
 public class CreateWatchlistItemCommandHandler(
     IWatchlistItemRepository watchlistItemRepository,
+    IWatchlistItemQueries watchlistItemQueries,
     IWatchlistRepository watchlistRepository,
     ITitleRepository titleRepository)
     : IRequestHandler<CreateWatchlistItemCommand, Either<WatchlistException, WatchlistItem>>
@@ -41,7 +43,8 @@ public class CreateWatchlistItemCommandHandler(
         return await existingWatchlist.MatchAsync(
             watchlist => CheckTitleExists(watchlist.Id, titleId, cancellationToken)
                 .BindAsync(_ => CheckDuplicate(watchlist.Id, titleId, cancellationToken))
-                .BindAsync(_ => CreateEntity(watchlist.Id, titleId, request, cancellationToken)),
+                .BindAsync(_ => CreateEntity(watchlist.Id, titleId, request, cancellationToken))
+                .BindAsync(item => LoadCreatedItem(watchlist.Id, item.Id, cancellationToken)),
             () => new WatchlistUnhandledException(WatchlistId.Empty()));
     }
 
@@ -102,5 +105,17 @@ public class CreateWatchlistItemCommandHandler(
         {
             return new WatchlistUnhandledException(watchlistId, exception);
         }
+    }
+
+    private async Task<Either<WatchlistException, WatchlistItem>> LoadCreatedItem(
+        WatchlistId watchlistId,
+        WatchlistItemId itemId,
+        CancellationToken cancellationToken)
+    {
+        var item = await watchlistItemQueries.GetById(itemId, cancellationToken);
+
+        return item.Match<Either<WatchlistException, WatchlistItem>>(
+            i => i,
+            () => new WatchlistItemNotFoundException(watchlistId, itemId));
     }
 }

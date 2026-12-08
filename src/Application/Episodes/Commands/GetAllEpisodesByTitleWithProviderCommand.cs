@@ -93,7 +93,7 @@ public class GetAllEpisodesByTitleWithProviderCommandHandler(
         foreach (var episode in episodeMetadata)
         {
             var existingEpisode = 
-                await episodeRepository.GetByExternalId(episode.ExternalId, episode.Provider, cancellationToken);
+                await episodeRepository.GetByExternalIdWithTracking(episode.ExternalId, episode.Provider, cancellationToken);
 
             if (existingEpisode.IsSome && !existingEpisode.ValueUnsafe().IsStale)
             {

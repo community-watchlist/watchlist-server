@@ -48,6 +48,13 @@ public class EpisodeRepository(ApplicationDbContext context) : IEpisodeRepositor
             .FirstOrDefaultAsync(x => x.ExternalId == externalId && x.Provider == provider, cancellationToken);
         return entity ?? Option<Episode>.None;
     }
+    
+    public async Task<Option<Episode>> GetByExternalIdWithTracking(string externalId, string provider, CancellationToken cancellationToken)
+    {
+        var entity = await context.Episodes
+            .FirstOrDefaultAsync(x => x.ExternalId == externalId && x.Provider == provider, cancellationToken);
+        return entity ?? Option<Episode>.None;
+    }
 
     public async Task<Option<Episode>> GetByIdWithDetails(EpisodeId episodeId, CancellationToken cancellationToken)
     {

@@ -88,6 +88,7 @@ public class WatchlistItemRepository(ApplicationDbContext context) : IWatchlistI
         CancellationToken cancellationToken)
     {
         var entity = await context.WatchlistItems
+            .AsNoTracking()
             .Include(x => x.Title)
             .FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
 
