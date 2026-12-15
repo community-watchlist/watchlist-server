@@ -27,6 +27,9 @@ public static class DateMapper
             if (!int.TryParse(value.Substring(0, 4), out int year)) return null;
             if (!int.TryParse(value.Substring(4, 2), out int month)) return null;
             if (!int.TryParse(value.Substring(6, 2), out int day)) return null;
+
+            month = month != 0 ? month : 1;
+            day = day != 0 ? day : 1;
             
             return new DateTime(year, month, day, 0, 0, 0, DateTimeKind.Utc);
         }
@@ -35,6 +38,8 @@ public static class DateMapper
         {
             if (!int.TryParse(value.Substring(0, 4), out int year)) return null;
             if (!int.TryParse(value.Substring(5, 2), out int month)) return null;
+            
+            month = month != 0 ? month : 1;
             
             return new DateTime(year, month, 1, 0, 0, 0, DateTimeKind.Utc);
         }
