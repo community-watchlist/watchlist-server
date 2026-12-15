@@ -56,10 +56,12 @@ public class WatchlistItemConfiguration : IEntityTypeConfiguration<WatchlistItem
             attributesBuilder.ToJson("attributes");
             
             attributesBuilder.Property(x => x.StartedAt)
-                .HasJsonPropertyName("started_at");
+                .HasJsonPropertyName("started_at")
+                .HasConversion(new DateTimeUtcConverter());
             
             attributesBuilder.Property(x => x.FinishedAt)
-                .HasJsonPropertyName("finished_at");
+                .HasJsonPropertyName("finished_at")
+                .HasConversion(new DateTimeUtcConverter());
         });
         
         builder.HasOne(x => x.Watchlist)
